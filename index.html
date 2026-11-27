@@ -1,0 +1,859 @@
+<title>多電子原子 Ch7 學習站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky chapter rail on the left (top strip on phones), one reading column; each section = 白話 → 公式 → 換你講 → 小測驗 */
+:root{
+  --bg:#f5f4ed; --surface:#fbfaf6; --ink:#2b2a26; --muted:#6b675c; --line:#e2ddd0;
+  --accent:#c15f3c; --accent-soft:#f3e3da;
+  --amber:#86691c; --amber-soft:#f1ead3;
+  --good:#3f7a4a; --good-soft:#e3eedd; --bad:#b0402b; --bad-soft:#f6e1da;
+  --strip:#1f1e1b;
+  --f-display:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --f-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.rail .brand{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:10px;letter-spacing:.02em}
+nav.rail a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.rail a:hover{background:var(--accent-soft);color:var(--ink)}
+nav.rail a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+nav.rail a.done .dot{background:var(--good);border-color:var(--good)}
+nav.rail a .hwtag{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--amber)}
+nav.rail .prog{margin-top:14px;font-size:12px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+h2{font-size:26px;margin:0 0 4px}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{padding-top:56px;scroll-margin-top:16px}
+section+section{border-top:1px solid var(--line);margin-top:48px}
+.lead{color:var(--muted);font-size:17px}
+.strip{background:var(--strip);border-radius:8px;height:64px;position:relative;margin:22px 0 6px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;width:2px;background:#ff5a4e;box-shadow:0 0 12px #ff5a4e}
+.strip span{position:absolute;bottom:6px;font-family:var(--f-mono);font-size:11px;color:#c9cbe0}
+.cap{font-size:13px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.map a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.map a b{font-family:var(--f-mono);color:var(--amber);font-size:13px;display:block}
+.map a small{color:var(--muted);font-size:13px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+.formula .tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);float:right}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.tbl{overflow-x:auto;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.link{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+/* tool + feynman + quiz blocks */
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px 18px;margin:22px 0}
+.box>.hd{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;margin-bottom:10px}
+.box>.hd .k{font-family:var(--f-mono);font-size:11px;font-weight:400;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.box.feyn>.hd .k{background:var(--amber-soft);color:var(--amber)}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{width:100%;min-height:96px;resize:vertical}
+input[type=text],input[type=number]{width:110px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;padding:7px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.row label{font-size:14px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.checks input{margin-top:6px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .stem{font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{margin-top:8px;font-size:15px;padding:8px 12px;border-radius:6px}
+.fb.ok{background:var(--good-soft);color:var(--ink)}
+.fb.no{background:var(--bad-soft);color:var(--ink)}
+.out{font-family:var(--f-mono);font-size:14px;margin-top:10px;line-height:1.9;overflow-x:auto}
+.out b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--f-mono);font-size:13px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+.chip.outer{border-color:var(--amber);background:var(--amber-soft)}
+.svgbox{overflow-x:auto}
+svg text{font-family:var(--f-mono)}
+/* homework */
+.hw{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:22px 0;overflow:hidden}
+.hw .top{padding:14px 18px;border-bottom:1px solid var(--line)}
+.hw .top .no{font-family:var(--f-mono);color:var(--amber);font-size:13px}
+.hw .steps{padding:6px 18px 16px}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step:first-child{border-top:0}
+.step .sh{display:flex;align-items:center;gap:10px}
+.step .sh span{font-size:14px;color:var(--muted)}
+.step .body{margin-top:8px}
+.ok-t{color:var(--good);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  nav.rail .brand,nav.rail .prog{display:none}
+  nav.rail a .hwtag{margin-left:4px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<nav class="rail" id="rail">
+  <div class="brand">Ch7 多電子原子</div>
+  <a href="#start" data-sec="start"><span class="dot"></span>怎麼用這頁</a>
+  <a href="#spin" data-sec="spin"><span class="dot"></span>電子自旋<span class="hwtag">HW1</span></a>
+  <a href="#pauli" data-sec="pauli"><span class="dot"></span>包立不相容</a>
+  <a href="#shells" data-sec="shells"><span class="dot"></span>殼層與屏蔽<span class="hwtag">HW2</span></a>
+  <a href="#ls" data-sec="ls"><span class="dot"></span>角動量相加<span class="hwtag">HW3</span></a>
+  <a href="#term" data-sec="term"><span class="dot"></span>項符號<span class="hwtag">HW4</span></a>
+  <a href="#lande" data-sec="lande"><span class="dot"></span>朗德 g 因子<span class="hwtag">HW5</span></a>
+  <a href="#hw" data-sec="hw"><span class="dot"></span>作業 7 實戰</a>
+  <a href="#extra" data-sec="extra"><span class="dot"></span>其他（考試用）</a>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 7</span><div class="bar"><i id="progBar"></i></div></div>
+</nav>
+
+<main>
+<!-- ============ START ============ -->
+<section id="start" style="padding-top:8px">
+  <div class="eyebrow">Modern Physics EE3015 · Chapter 7</div>
+  <h1>多電子原子：從一條「多出來的光譜線」開始</h1>
+  <p class="lead">第六章的氫原子模型預測 n=3→2 只有一條 656.3 nm 的線。實際上仔細看是兩條，相差 0.14 nm。這一章要解釋多出來的東西從哪來：電子自己會「轉」（自旋），而且多個電子會互相影響。</p>
+  <div class="strip" aria-label="H-alpha 精細結構示意：兩條相距很近的紅線">
+    <i style="left:48%"></i><i style="left:51%"></i>
+    <span style="left:12px">Hα 精細結構（示意，間距放大）</span><span style="right:12px">656.3 nm</span>
+  </div>
+  <p class="cap">只靠 n、l、m<sub>l</sub> 解釋不了這種分裂，也解釋不了「異常塞曼效應」。</p>
+
+  <h3>這頁怎麼用（費曼學習法）</h3>
+  <p>每一段都照同一個順序走：</p>
+  <ol>
+    <li><b>白話講解</b>：先用你第六章已經會的東西（氫原子、n l m<sub>l</sub>、正常塞曼效應）接上去。</li>
+    <li><b>公式卡</b>：只放寫作業真的會用到的。</li>
+    <li><b>換你講</b>：把概念用自己的話打出來，像在教一個學弟妹。打完再按「對照重點」，勾出你有講到的。沒講到的就是漏洞，回去補。</li>
+    <li><b>小測驗 / 互動工具</b>：馬上檢查自己是不是真的懂。</li>
+  </ol>
+  <p>每段的「換你講」重點全勾完，左邊的點會變綠。最後到 <a href="#hw">作業 7 實戰</a>，每題有分層提示，先自己算，卡住再一層一層打開。</p>
+
+  <h3>作業對應地圖</h3>
+  <div class="map">
+    <a href="#spin"><b>HW 1</b>電子在磁場中的能量差、翻轉波長<br><small>7.1 電子自旋</small></a>
+    <a href="#shells"><b>HW 2</b>Ca、S 外層電子的有效核電荷<br><small>7.5–7.6 殼層、屏蔽</small></a>
+    <a href="#ls"><b>HW 3</b>l₁=1, l₂=3 的 L、S、J<br><small>7.8 LS 耦合</small></a>
+    <a href="#term"><b>HW 4</b>從項符號讀出 S、L、J<br><small>7.8 項符號</small></a>
+    <a href="#lande"><b>HW 5</b>推導朗德 g 因子、塞曼子能階<br><small>7.8 + 第六章塞曼效應</small></a>
+  </div>
+  <div class="note">截止日 <b>2026/12/1</b>，上傳 NTU Cool，檔名 <code>學號_hw7.pdf</code>，要寫推導過程，不能只寫答案。</div>
+</section>
+
+<!-- ============ SPIN ============ -->
+<section id="spin">
+  <div class="eyebrow">7.1 · 作業第 1 題要用</div>
+  <h2>電子自旋</h2>
+  <p>第六章你學過：電子繞原子核轉，有<b>軌道角動量</b> \(L=\sqrt{l(l+1)}\,\hbar\)，也因此像一個小電流圈，有磁矩，放進磁場會分裂（正常塞曼效應）。</p>
+  <p>第七章加一件事：電子<b>本身</b>就帶有一份固定的角動量，叫<b>自旋</b>。它不是真的在轉（例 7.1 算過，如果是小球自轉，赤道速度要超過光速一萬倍，不可能），而是電子天生的性質，就像電荷、質量一樣。</p>
+
+  <div class="link">跟 \(l\) 對照著記：軌道有 \(l, m_l\)；自旋有 \(s, m_s\)。差別是 \(s\) 永遠固定是 \(\tfrac12\)，所以 \(m_s\) 只能是 \(+\tfrac12\) 或 \(-\tfrac12\)（「上」或「下」）。</div>
+
+  <div class="formula"><span class="tag">(7.1)(7.2)</span>
+  \[ S=\sqrt{s(s+1)}\,\hbar=\frac{\sqrt3}{2}\hbar,\qquad S_z=m_s\hbar=\pm\tfrac12\hbar \]</div>
+  <div class="formula"><span class="tag">(7.3)(7.4)</span>
+  \[ \boldsymbol{\mu}_s=-\frac{e}{m}\mathbf S,\qquad \mu_{s,z}=\pm\frac{e\hbar}{2m}=\pm\mu_B,\qquad \mu_B=9.274\times10^{-24}\ \text{J/T}=5.788\times10^{-5}\ \text{eV/T} \]</div>
+  <p>注意兩件事：</p>
+  <ul>
+    <li>自旋磁矩是 \(-\frac{e}{m}\mathbf S\)，比軌道的 \(-\frac{e}{2m}\mathbf L\) <b>多了 2 倍</b>（g<sub>s</sub> ≈ 2）。這個 2 在第 5 題推朗德 g 因子時會出現。</li>
+    <li>負號：電子帶負電，所以<b>磁矩方向和自旋方向相反</b>。</li>
+  </ul>
+
+  <h3>放進磁場：能量怎麼算</h3>
+  <p>磁矩在磁場中的能量 \(U=-\boldsymbol\mu\cdot\mathbf B=-\mu_z B\)。磁矩順著磁場能量最低，逆著磁場能量最高。</p>
+  <div class="formula"><span class="tag">(7.15)</span>\[ U=\pm\mu_B B \]</div>
+  <p>所以一個磁場會把電子分成兩個能階，相差 \(2\mu_B B\)。如果送進一個光子，能量剛好等於這個差 \(h c/\lambda=2\mu_B B\)，就能讓電子自旋翻過來（這就是電子自旋共振 ESR 的原理）。</p>
+
+  <div class="box" id="tool-spin">
+    <div class="hd"><span class="k">互動</span>拉磁場，看兩個能階分開</div>
+    <div class="row"><label for="bSlider">B =</label><input type="range" id="bSlider" min="0" max="3" step="0.05" value="0.5" style="flex:1;min-width:160px"><span id="bVal" class="chip">0.50 T</span></div>
+    <div class="svgbox"><svg id="spinSvg" viewBox="0 0 520 200" width="100%" style="max-width:520px" role="img" aria-label="自旋能階隨磁場分裂圖"></svg></div>
+    <div class="out" id="spinOut"></div>
+    <p class="cap">想一想：哪一條線是「自旋平行磁場」？（提示：先決定磁矩的方向。）</p>
+  </div>
+
+  <div class="box feyn" data-feyn="spin">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼電子在磁場中會有兩個能量？哪一個比較高？差多少？」</p>
+    <textarea id="fy-spin" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="spin">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">電子有自旋角動量，\(m_s=\pm\tfrac12\)，只有兩種取向</label></li>
+      <li><label><input type="checkbox">自旋帶來磁矩，z 分量是 \(\pm\mu_B\)</label></li>
+      <li><label><input type="checkbox">因為電子帶負電，磁矩方向和自旋相反</label></li>
+      <li><label><input type="checkbox">\(U=-\boldsymbol\mu\cdot\mathbf B\)：自旋平行 B → 磁矩反平行 → 能量較高</label></li>
+      <li><label><input type="checkbox">兩能階差 \(\Delta E=2\mu_B B\)，吸收/放出 \(hc/\lambda=\Delta E\) 的光子可翻轉</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>自旋</div><div data-quiz="spin"></div></div>
+</section>
+
+<!-- ============ PAULI ============ -->
+<section id="pauli">
+  <div class="eyebrow">7.2–7.3 · 後面所有東西的基礎</div>
+  <h2>包立不相容原理、對稱與反對稱波函數</h2>
+  <p>加上自旋之後，原子裡一個電子的狀態要用 <b>四個量子數</b> 描述：</p>
+  <div class="tbl"><table>
+    <tr><th>量子數</th><th>決定什麼</th><th>可能值</th></tr>
+    <tr><td>主量子數 n</td><td>能量、殼層（K L M N…）</td><td>1, 2, 3, …</td></tr>
+    <tr><td>軌道量子數 l</td><td>軌道角動量大小（s p d f…）</td><td>0, 1, …, n−1</td></tr>
+    <tr><td>磁量子數 m<sub>l</sub></td><td>L 的 z 分量</td><td>−l, …, 0, …, +l</td></tr>
+    <tr><td>自旋磁量子數 m<sub>s</sub></td><td>S 的 z 分量</td><td>+½, −½</td></tr>
+  </table></div>
+  <p><b>包立不相容原理</b>（1925）：一個原子裡，<b>不能有兩個電子的四個量子數完全相同</b>。</p>
+  <p>如果沒有這條，所有電子都會擠在能量最低的 1s，那所有元素化學性質都差不多。正因為電子要「排隊」往上填，才有週期表。</p>
+
+  <h3>它從哪來：反對稱波函數</h3>
+  <p>兩個電子是<b>完全一樣、分不出來</b>的粒子。交換它們，機率 \(|\psi|^2\) 不能變，所以 \(\psi\) 交換後只能 ×(+1) 或 ×(−1)：</p>
+  <div class="formula">\[ \psi_S=\tfrac{1}{\sqrt2}\big[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)\big],\qquad \psi_A=\tfrac{1}{\sqrt2}\big[\psi_a(1)\psi_b(2)-\psi_a(2)\psi_b(1)\big] \]</div>
+  <p>電子屬於<b>費米子</b>，用反對稱的 \(\psi_A\)。如果兩個電子放在同一個狀態 a=b，\(\psi_A=0\)，代表這件事根本不會發生。這就是不相容原理的來源。</p>
+  <div class="tbl"><table>
+    <tr><th></th><th>費米子 Fermion</th><th>玻色子 Boson</th></tr>
+    <tr><td>自旋</td><td>半整數 ½, 3/2, …</td><td>整數 0, 1, 2, …</td></tr>
+    <tr><td>波函數</td><td>反對稱</td><td>對稱</td></tr>
+    <tr><td>統計</td><td>Fermi–Dirac，遵守不相容</td><td>Bose–Einstein，可以擠同一態</td></tr>
+    <tr><td>例子</td><td>電子、質子、中子</td><td>光子、α 粒子</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="pauli">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼原子裡的電子不會全部掉到 1s？這跟波函數的反對稱有什麼關係？」</p>
+    <textarea id="fy-pauli"></textarea>
+    <div class="row"><button class="ghost" data-reveal="pauli">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">電子狀態要四個量子數 n, l, m<sub>l</sub>, m<sub>s</sub></label></li>
+      <li><label><input type="checkbox">包立：同一原子中沒有兩個電子四個量子數全同</label></li>
+      <li><label><input type="checkbox">電子是不可區分的費米子，總波函數交換兩電子要變號</label></li>
+      <li><label><input type="checkbox">兩電子同態時反對稱波函數 = 0 → 不可能發生</label></li>
+      <li><label><input type="checkbox">所以 1s 最多 2 個（自旋上下各一），其他的要往上填 → 造出週期表</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>包立原理</div><div data-quiz="pauli"></div></div>
+</section>
+
+<!-- ============ SHELLS ============ -->
+<section id="shells">
+  <div class="eyebrow">7.4–7.6 · 作業第 2 題要用</div>
+  <h2>殼層、填電子順序、屏蔽與有效核電荷</h2>
+  <p>決定多電子原子結構的只有兩條規則：(1) 總能量越低越穩定；(2) 包立原理。所以電子從能量最低的狀態往上填。</p>
+  <div class="formula"><span class="tag">(7.14)</span>
+  \[ \text{殼層 } n \text{ 最多可裝 } N_{\max}=2n^2 \text{ 個電子；子殼層 } l \text{ 最多 } 2(2l+1) \text{ 個} \]</div>
+  <p>所以 s 裝 2、p 裝 6、d 裝 10、f 裝 14。填的順序（注意 4s 比 3d 先填，從鉀 K 開始）：</p>
+  <div class="formula" style="font-family:var(--f-mono);font-size:14px">1s 2s 2p 3s 3p <b style="color:var(--amber)">4s 3d</b> 4p 5s 4d 5p 6s 4f 5d 6p 7s …</div>
+  <p><b>洪德規則</b>：同一子殼層裡，電子先各自佔不同的 m<sub>l</sub> 而且自旋平行，排滿一輪才開始配對（因為分開比較不互相排斥）。</p>
+
+  <h3>屏蔽與有效核電荷 Z<sub>eff</sub>：作業第 2 題的核心</h3>
+  <p>想像你是最外層的電子。原子核有 +Ze，但你和核之間還隔著一堆內層電子，它們的負電抵銷了一部分核電荷，這叫<b>屏蔽</b>。你實際「感覺到」的是：</p>
+  <div class="formula">\[ Z_{\text{eff}}\,e \approx \big(Z - \text{內層（較小 } n\text{）電子數}\big)\,e \]</div>
+  <p>這是課本圖 7.9 的粗略模型：鈉 Na 外面只有 1 個 3s 電子，內層 10 個，感覺到 +1e；氬 Ar 外層的 3p 電子，內層也是 10 個，但 Z=18，感覺到 +8e。所以 Ar 比 Na 小很多、也難游離很多（同層的電子彼此屏蔽很少，粗估時不扣）。</p>
+  <div class="link"><b>判斷好不好拔走的邏輯：</b>Z<sub>eff</sub> 小 + 離核遠（n 大）→ 被吸得弱 → 游離能低 → 容易失去電子（金屬，例如鹼金屬）。Z<sub>eff</sub> 大 → 吸得緊 → 難拔，反而傾向搶電子把殼層補滿（非金屬，例如鹵素）。</div>
+  <p><b>例 7.2</b> 的另一種算法：把外層電子當成「核電荷 Z<sub>eff</sub> 的類氫原子」，\(E_n=Z_{\text{eff}}^2E_1/n^2\)。鋰 2s 游離能 5.39 eV，得 \(Z_{\text{eff}}=2\sqrt{5.39/13.6}=1.26\)，比粗估的 1 大一點，因為 2s 電子有機會鑽進 1s 內側，屏蔽不完全。</p>
+
+  <div class="box" id="tool-cfg">
+    <div class="hd"><span class="k">互動</span>電子組態與粗估 Z<sub>eff</sub>（Z = 1–36）</div>
+    <div class="row"><label for="zSlider">Z =</label><input type="range" id="zSlider" min="1" max="36" value="11" style="flex:1;min-width:160px"><span class="chip" id="zName">11 Na</span></div>
+    <div class="chips" id="cfgChips"></div>
+    <div class="out" id="cfgOut"></div>
+    <p class="cap">橘色框 = 最外殼層（最大 n）。Cr、Cu 是例外組態（4s¹）。作業的 Ca（Z=20）和 S（Z=16）先自己算，再拉過去對答案。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="shells">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼鈉很容易變成 Na⁺，氯卻喜歡變成 Cl⁻？用屏蔽和有效核電荷講。」</p>
+    <textarea id="fy-shells"></textarea>
+    <div class="row"><button class="ghost" data-reveal="shells">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">先寫電子組態：Na = [Ne]3s¹，Cl = [Ne]3s²3p⁵</label></li>
+      <li><label><input type="checkbox">內層 10 個電子屏蔽核電荷</label></li>
+      <li><label><input type="checkbox">Na 外層 Z<sub>eff</sub> ≈ 11−10 = +1，Cl 外層 Z<sub>eff</sub> ≈ 17−10 = +7</label></li>
+      <li><label><input type="checkbox">Z<sub>eff</sub> 小 → 吸得弱 → 游離能低 → 容易失電子</label></li>
+      <li><label><input type="checkbox">Z<sub>eff</sub> 大 → 外層電子吸得緊，而且差 1 個就填滿，傾向得到電子</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>殼層與屏蔽</div><div data-quiz="shells"></div></div>
+</section>
+
+<!-- ============ LS ============ -->
+<section id="ls">
+  <div class="eyebrow">7.7–7.8 · 作業第 3 題要用</div>
+  <h2>自旋–軌道耦合與角動量相加</h2>
+  <h3>先懂「為什麼要把 L 和 S 加起來」</h3>
+  <p>站在電子身上看，是原子核繞著電子轉，等於一個電流圈，在電子位置產生磁場（例 7.3 估出氫 2p 大約 0.4 T）。電子的自旋磁矩在這個磁場裡有能量 \(\pm\mu_B B\)，所以 2p 分成兩個能階。這就是開頭那條 656.3 nm 分成兩條的原因，叫<b>自旋–軌道耦合</b>。</p>
+  <p>因為 L 和 S 互相作用，各自不再守恆，守恆的是它們的和，<b>總角動量</b> \(\mathbf J=\mathbf L+\mathbf S\)。</p>
+
+  <h3>量子力學的角動量加法規則（記這一條就夠）</h3>
+  <div class="formula">\[ \text{兩個角動量量子數 } a,\ b \text{ 相加，結果可以是：}\quad |a-b|,\ |a-b|+1,\ \dots,\ a+b \quad(\text{每次差 } 1) \]</div>
+  <p>大小用 \(\sqrt{X(X+1)}\,\hbar\)，z 分量用 \(M_X\hbar\)，\(M_X=-X,\dots,+X\)，共 \(2X+1\) 個。</p>
+  <div class="tbl"><table>
+    <tr><th>情況</th><th>怎麼加</th><th>例子</th></tr>
+    <tr><td>單電子</td><td>\(j=l\pm\tfrac12\)</td><td>l=1 → j = 1/2, 3/2（例 7.4）</td></tr>
+    <tr><td>多電子 LS 耦合</td><td>先 \(\mathbf L=\sum\mathbf L_i\)，\(\mathbf S=\sum\mathbf S_i\)，再 \(\mathbf J=\mathbf L+\mathbf S\)</td><td>l₁=1, l₂=2 → L=1,2,3；S=0,1；J=0…4（例 7.5）</td></tr>
+  </table></div>
+  <div class="note"><b>常見錯：</b>只寫 J 的最小和最大值。要對<b>每一組 (L, S)</b> 分別列出 J，最後取聯集。也別忘了兩個自旋 ½ 相加只能得到 S = 0 或 1。</div>
+
+  <div class="box" id="tool-ls">
+    <div class="hd"><span class="k">互動</span>兩電子 LS 耦合計算器</div>
+    <p class="cap" style="margin:0">先在紙上自己列，再按「算給我看」對答案。預設是例 7.5。</p>
+    <div class="row">
+      <label for="l1">l₁</label><select id="l1"><option value="0">0 (s)</option><option value="1" selected>1 (p)</option><option value="2">2 (d)</option><option value="3">3 (f)</option></select>
+      <label for="l2">l₂</label><select id="l2"><option value="0">0 (s)</option><option value="1">1 (p)</option><option value="2" selected>2 (d)</option><option value="3">3 (f)</option></select>
+      <button id="lsGo">算給我看</button>
+    </div>
+    <div class="out" id="lsOut"></div>
+    <p class="cap">這裡假設兩電子不在同一個子殼層（不同 n 或不同 l）。若是同一子殼層，包立原理會刪掉一些組合，課程這章不考。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="ls">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「l₁=1、l₂=1 的兩個電子，J 可能是多少？講出步驟。」</p>
+    <textarea id="fy-ls"></textarea>
+    <div class="row"><button class="ghost" data-reveal="ls">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">先加軌道：L 從 |1−1|=0 到 1+1=2，所以 L = 0, 1, 2</label></li>
+      <li><label><input type="checkbox">再加自旋：½ + ½ → S = 0, 1</label></li>
+      <li><label><input type="checkbox">對每組 (L,S) 列 J 從 |L−S| 到 L+S</label></li>
+      <li><label><input type="checkbox">取聯集：J = 0, 1, 2, 3</label></li>
+      <li><label><input type="checkbox">知道為什麼要 J：自旋軌道耦合讓 L、S 各自不守恆，只有 J 守恆</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>角動量相加</div><div data-quiz="ls"></div></div>
+</section>
+
+<!-- ============ TERM ============ -->
+<section id="term">
+  <div class="eyebrow">7.8 · 作業第 4 題要用</div>
+  <h2>項符號 Term symbol</h2>
+  <p>把一個原子狀態的 S、L、J 壓縮成一個符號：</p>
+  <div class="formula" style="text-align:center">\[ n\,^{2S+1}L_J \]</div>
+  <ul>
+    <li><b>左上角</b> 2S+1：多重度（multiplicity）。<b>要反推 S = (左上 − 1)/2</b>。</li>
+    <li><b>中間字母</b>：L 的值，用大寫字母：S P D F G H … 對應 L = 0 1 2 3 4 5 …（跟 s p d f 一樣，F 之後照字母順序 G H I，跳過 J）。</li>
+    <li><b>右下角</b>：J。</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>字母</th><td>S</td><td>P</td><td>D</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+    <tr><th>L</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+  </table></div>
+  <p><b>檢查合不合法：</b>J 一定要落在 |L−S| 到 L+S 之間（例 7.7：²P<sub>5/2</sub> 不存在，因為 S=½、L=1，J 最多 3/2）。另外 2S+1 是奇數時 J 是整數，偶數時 J 是半整數。</p>
+  <div class="link">例 7.6：鈉基態 3²S<sub>1/2</sub>：n=3，2S+1=2 → S=½，S → L=0，J=½。</div>
+
+  <div class="box" id="tool-term">
+    <div class="hd"><span class="k">互動</span>項符號解碼練習（無限題）</div>
+    <div style="font-size:34px;font-family:var(--f-display);text-align:center;margin:6px 0 10px" id="termShow"></div>
+    <div class="row" style="justify-content:center">
+      <label for="tS">S =</label><input type="text" id="tS" inputmode="decimal" placeholder="例 3/2">
+      <label for="tL">L =</label><input type="text" id="tL" inputmode="decimal">
+      <label for="tJ">J =</label><input type="text" id="tJ" inputmode="decimal">
+    </div>
+    <div class="row" style="justify-content:center"><button id="tCheck">檢查</button><button class="ghost" id="tNext">下一題</button></div>
+    <div class="out" id="tOut" style="text-align:center"></div>
+    <p class="cap" style="text-align:center">連續答對 <span id="tStreak">0</span> 題。分數可以打 3/2 或 1.5。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="term">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「看到 ⁴D<sub>7/2</sub>，你怎麼一步步讀出 S、L、J？它合法嗎？」</p>
+    <textarea id="fy-term"></textarea>
+    <div class="row"><button class="ghost" data-reveal="term">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">左上 4 = 2S+1 → S = 3/2</label></li>
+      <li><label><input type="checkbox">D → L = 2</label></li>
+      <li><label><input type="checkbox">右下 → J = 7/2</label></li>
+      <li><label><input type="checkbox">檢查：|2−3/2|=1/2 ≤ 7/2 ≤ 2+3/2=7/2，合法（剛好是最大值）</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>項符號</div><div data-quiz="term"></div></div>
+</section>
+
+<!-- ============ LANDE ============ -->
+<section id="lande">
+  <div class="eyebrow">7.8 + 6 章塞曼效應 · 作業第 5 題要用</div>
+  <h2>朗德 g 因子與異常塞曼效應</h2>
+  <p>這題是作業裡最難的，我們拆成三個想法。</p>
+
+  <h3>想法 1：兩種磁矩的「比例」不一樣</h3>
+  <div class="formula">\[ \boldsymbol\mu_L=-\frac{e}{2m}\mathbf L,\qquad \boldsymbol\mu_S=-\frac{e}{m}\mathbf S \;\;(\text{多 2 倍}) \]</div>
+  <p>如果兩個係數一樣，總磁矩就會乖乖跟 J 同方向。但自旋那份多了 2 倍，所以總磁矩 \(\boldsymbol\mu=\boldsymbol\mu_L+\boldsymbol\mu_S\) <b>不平行</b> J。</p>
+
+  <h3>想法 2：時間平均只剩沿著 J 的分量</h3>
+  <p>L 和 S 都繞著 J 快速進動（像陀螺），總磁矩也跟著繞。垂直 J 的部分轉一圈平均掉了，<b>只剩沿著 J 的投影</b>，這就是 \(\mu_J\)：</p>
+  <div class="formula">\[ \mu_J=\mu_L\cos\theta_1+\mu_S\cos\theta_2 \]</div>
+  <div class="svgbox"><svg viewBox="0 0 520 260" width="100%" style="max-width:520px" role="img" aria-label="向量三角形 J = L + S，θ1 是 L 與 J 夾角，θ2 是 S 與 J 夾角">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker>
+    <marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+    <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+    <line x1="120" y1="230" x2="120" y2="30" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/>
+    <text x="100" y="26" fill="var(--ink)" font-size="15">J</text>
+    <line x1="120" y1="230" x2="230" y2="110" stroke="var(--accent)" stroke-width="3" marker-end="url(#ahA)"/>
+    <text x="182" y="185" fill="var(--accent)" font-size="15">L</text>
+    <line x1="230" y1="110" x2="122" y2="33" stroke="var(--amber)" stroke-width="3" marker-end="url(#ahB)"/>
+    <text x="186" y="62" fill="var(--amber)" font-size="15">S</text>
+    <path d="M120,190 A40,40 0 0 1 147,200" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="130" y="182" fill="var(--accent)" font-size="13">θ₁</text>
+    <path d="M140,46 A26,26 0 0 1 120,58" fill="none" stroke="var(--amber)" stroke-width="1.5"/>
+    <text x="132" y="74" fill="var(--amber)" font-size="13">θ₂</text>
+    <line x1="230" y1="110" x2="120" y2="110" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>
+    <text x="270" y="60" fill="var(--muted)" font-size="13">餘弦定理（三角形三邊 L, S, J）：</text>
+    <text x="270" y="88" fill="var(--ink)" font-size="13">S² = L² + J² − 2LJ cosθ₁</text>
+    <text x="270" y="114" fill="var(--ink)" font-size="13">L² = S² + J² − 2SJ cosθ₂</text>
+    <text x="270" y="150" fill="var(--muted)" font-size="13">投影：</text>
+    <text x="270" y="176" fill="var(--accent)" font-size="13">μ_L ∝ L 往 J 投影 L cosθ₁</text>
+    <text x="270" y="202" fill="var(--amber)" font-size="13">μ_S ∝ 2·S cosθ₂（自旋 ×2）</text>
+  </svg></div>
+  <p>（圖上沒畫負號；μ 全部跟角動量反向，大小的計算不受影響。）</p>
+
+  <h3>想法 3：把 cos 換掉，再代入量子化的大小</h3>
+  <p>用餘弦定理把 cosθ 換成 L、S、J，然後用 \(L^2=L(L+1)\hbar^2\) 之類的量子化大小代入，就會得到作業給的式子：</p>
+  <div class="formula">\[ \mu_J=g_J\,\mu_B\sqrt{J(J+1)},\qquad g_J=1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)} \]</div>
+  <p>完整推導放在 <a href="#hw5">作業第 5 題</a>的分層提示裡，先自己試。</p>
+  <div class="link"><b>檢查直覺：</b>純軌道（S=0, J=L）→ g = 1，回到第六章的正常塞曼效應。純自旋（L=0, J=S）→ g = 2，回到自旋的 2 倍。</div>
+
+  <h3>放進弱磁場：能階分裂</h3>
+  <div class="formula">\[ U = M_J\,g_J\,\mu_B B,\qquad M_J=-J,\,-J+1,\,\dots,\,J\ \ (2J+1 \text{ 個}),\qquad \Delta E_{\text{相鄰}}=g_J\mu_B B \]</div>
+  <p>不同狀態的 g 不一樣，所以上下能階分裂的間距不同，光譜線就不再只是三條，這就是<b>異常塞曼效應</b>。</p>
+
+  <div class="box" id="tool-lande">
+    <div class="hd"><span class="k">互動</span>朗德 g 因子計算器 + 塞曼分裂</div>
+    <div class="row">
+      <label for="gS">S</label><select id="gS"></select>
+      <label for="gL">L</label><select id="gL"></select>
+      <label for="gJ">J</label><select id="gJ"></select>
+      <label for="gB">B (T)</label><input type="number" id="gB" value="1" step="0.1" min="0" style="width:80px">
+    </div>
+    <div class="out" id="gOut"></div>
+    <div class="svgbox"><svg id="gSvg" viewBox="0 0 520 180" width="100%" style="max-width:520px" role="img" aria-label="塞曼子能階圖"></svg></div>
+  </div>
+
+  <div class="box feyn" data-feyn="lande">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼原子的磁矩不是簡單地平行 J？為什麼要用時間平均？g 因子在 S=0 和 L=0 時各是多少，為什麼？」</p>
+    <textarea id="fy-lande"></textarea>
+    <div class="row"><button class="ghost" data-reveal="lande">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">μ<sub>S</sub>/S 的比例是 μ<sub>L</sub>/L 的 2 倍，所以總 μ 不平行 J</label></li>
+      <li><label><input type="checkbox">L、S 繞 J 進動，垂直 J 的分量平均為零，只剩沿 J 的投影</label></li>
+      <li><label><input type="checkbox">投影角用餘弦定理換成 L、S、J 的大小</label></li>
+      <li><label><input type="checkbox">S=0 → g=1（純軌道）；L=0 → g=2（純自旋）</label></li>
+      <li><label><input type="checkbox">磁場中 2J+1 個子能階，相鄰差 g<sub>J</sub>μ<sub>B</sub>B</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>朗德 g 因子</div><div data-quiz="lande"></div></div>
+</section>
+
+<!-- ============ HW ============ -->
+<section id="hw">
+  <div class="eyebrow">Homework 7 · 截止 2026/12/1</div>
+  <h2>作業 7 實戰</h2>
+  <p>每題先自己寫在紙上。卡住就打開下一層提示，<b>一次只開一層</b>。數值題可以輸入答案檢查。最後一層是完整解答，用來對照你的推導，寫作業時請用自己的話重寫。</p>
+
+  <div class="hw" id="hw1">
+    <div class="top"><div class="no">Problem 1</div>
+      A beam of electrons enters a uniform 1.20-T magnetic field. (a) Find the energy difference between electrons whose spins are parallel and antiparallel to the field. (b) Find the wavelength of the radiation that can cause the electrons whose spins are parallel to the field to flip so that their spins are antiparallel.</div>
+    <div class="steps">
+      <div class="row"><label for="h1a">(a) ΔE =</label><input type="text" id="h1a" placeholder="eV"><span class="cap">eV</span>
+        <label for="h1b">(b) λ =</label><input type="text" id="h1b" placeholder="mm"><span class="cap">mm</span>
+        <button data-check="1">檢查</button><span id="h1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>要用哪個公式？</span></div><div class="body" hidden>每個電子在磁場中的能量是 \(U=-\mu_z B=\pm\mu_B B\)（式 7.15）。兩個狀態差多少？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>哪個比較高？</span></div><div class="body" hidden>自旋平行 B 時，因為電子帶負電，磁矩反平行 B，\(U=+\mu_BB\)（較高）。反平行時 \(U=-\mu_BB\)。所以 \(\Delta E=2\mu_BB\)。記得 J 換成 eV 要除以 \(1.602\times10^{-19}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 怎麼接</span></div><div class="body" hidden>光子能量要剛好等於能階差：\(\dfrac{hc}{\lambda}=\Delta E\)，所以 \(\lambda=\dfrac{hc}{\Delta E}\)。算出來是什麼波段？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 電子自旋磁矩 z 分量 \(\mu_{s,z}=\pm\mu_B\)，在磁場中的能量 \(U=-\mu_{s,z}B\)。自旋平行 B → 磁矩反平行 → \(U_\uparrow=+\mu_BB\)；自旋反平行 → \(U_\downarrow=-\mu_BB\)。</p>
+        \[ \Delta E=2\mu_BB=2(9.274\times10^{-24}\,\text{J/T})(1.20\,\text{T})=2.23\times10^{-23}\,\text{J}=1.39\times10^{-4}\,\text{eV} \]
+        <p>(b) 能吸引翻轉的輻射，其光子能量等於 ΔE：</p>
+        \[ \lambda=\frac{hc}{\Delta E}=\frac{(6.626\times10^{-34})(2.998\times10^{8})}{2.23\times10^{-23}}=8.93\times10^{-3}\,\text{m}=8.93\ \text{mm} \]
+        <p>是微波。補充：自旋平行的狀態能量比較高，翻成反平行是往下掉，這個頻率的輻射會「誘發」這個躍遷（受激放射）；不論往上或往下，需要的頻率都一樣。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw2">
+    <div class="top"><div class="no">Problem 2</div>
+      (a) Make a rough estimate of the effective nuclear charge that acts on each electron in the outer shell of the calcium (Z=20) atom. Would you think that such an electron is relatively easy or relatively hard to detach from the atom? (b) Do the same for the sulfur (Z=16) atom.</div>
+    <div class="steps">
+      <div class="row"><label for="h2a">Ca: Z<sub>eff</sub> ≈ +</label><input type="text" id="h2a" style="width:60px"><span class="cap">e</span>
+        <label for="h2b">S: Z<sub>eff</sub> ≈ +</label><input type="text" id="h2b" style="width:60px"><span class="cap">e</span>
+        <button data-check="2">檢查</button><span id="h2r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>第一步</span></div><div class="body" hidden>先寫出電子組態，找出最外殼層（最大的 n）。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>組態</span></div><div class="body" hidden>Ca：1s² 2s² 2p⁶ 3s² 3p⁶ 4s²。S：1s² 2s² 2p⁶ 3s² 3p⁴。數一數最外殼層以內有幾個電子。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>判斷難易</span></div><div class="body" hidden>粗略模型：\(Z_{\text{eff}}\approx Z-(\text{內層電子數})\)，同一殼層的電子彼此屏蔽很少。Z<sub>eff</sub> 小、n 大 → 好拔；Z<sub>eff</sub> 大 → 難拔。可以拿課本圖 7.10 的游離能來佐證。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) Ca：1s² 2s² 2p⁶ 3s² 3p⁶ <b>4s²</b>。外層是 n=4 的兩個 4s 電子，內層 n=1,2,3 共 2+8+8 = 18 個電子把核電荷屏蔽掉。</p>
+        \[ Z_{\text{eff}}\approx 20-18=+2 \]
+        <p>外層電子只感受到約 +2e，而且在 n=4 離核較遠，束縛很弱，所以<b>相對容易拔走</b>（Ca 的第一游離能約 6.1 eV，偏低；Ca 是鹼土金屬，常以 Ca²⁺ 存在）。</p>
+        <p>(b) S：1s² 2s² 2p⁶ <b>3s² 3p⁴</b>。外層是 n=3 的 6 個電子，內層 n=1,2 共 10 個電子。</p>
+        \[ Z_{\text{eff}}\approx 16-10=+6 \]
+        <p>外層電子感受到約 +6e，被吸得比 Ca 緊很多，所以<b>相對難拔走</b>（第一游離能約 10.4 eV）。S 外層差 2 個就填滿，反而傾向得到電子成為 S²⁻（非金屬）。</p>
+        <p class="cap">這是粗估：同殼層電子其實會互相屏蔽一點，內層屏蔽也不完美，真實 Z<sub>eff</sub> 會不同，但作業要的是這個推理。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw3">
+    <div class="top"><div class="no">Problem 3</div>
+      (a) What are the possible values of L for a system of two electrons whose orbital quantum numbers are l₁ = 1 and l₂ = 3? (b) What are the possible values of S? (c) What are the possible values of J?</div>
+    <div class="steps">
+      <div class="row"><label for="h3">J 的所有可能值（用逗號分隔）</label><input type="text" id="h3" style="width:160px" placeholder="例 0,1,2"><button data-check="3">檢查</button><span id="h3r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>(a)</span></div><div class="body" hidden>L 從 |l₁−l₂| 到 l₁+l₂，每次加 1。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(b)</span></div><div class="body" hidden>兩個電子的自旋都是 ½：S 從 |½−½|=0 到 ½+½=1。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(c)</span></div><div class="body" hidden>做一張表：每一組 (L, S) 列出 J = |L−S| … L+S，最後取聯集。共有 3×2 = 6 組。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) \(L=|l_1-l_2|,\dots,l_1+l_2=2,3,4\)，大小 \(\sqrt{L(L+1)}\hbar=\sqrt6\hbar,\ \sqrt{12}\hbar,\ \sqrt{20}\hbar\)。</p>
+        <p>(b) \(s_1=s_2=\tfrac12\Rightarrow S=0,1\)，大小 \(0,\ \sqrt2\hbar\)。</p>
+        <p>(c) \(J=|L-S|,\dots,L+S\)：</p>
+        <div class="tbl"><table><tr><th></th><th>S = 0</th><th>S = 1</th></tr>
+          <tr><td>L = 2</td><td>J = 2</td><td>J = 1, 2, 3</td></tr>
+          <tr><td>L = 3</td><td>J = 3</td><td>J = 2, 3, 4</td></tr>
+          <tr><td>L = 4</td><td>J = 4</td><td>J = 3, 4, 5</td></tr></table></div>
+        <p>所以 \(J=1,2,3,4,5\)，大小 \(\sqrt{J(J+1)}\hbar=\sqrt2,\sqrt6,\sqrt{12},\sqrt{20},\sqrt{30}\ \hbar\)。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw4">
+    <div class="top"><div class="no">Problem 4</div>
+      Find the S, L, and J values that correspond to each of the following states: ¹S<sub>0</sub>, ³P<sub>2</sub>, ²D<sub>3/2</sub>, ⁵F<sub>5</sub>, ⁶H<sub>5/2</sub>.</div>
+    <div class="steps">
+      <div class="tbl"><table id="h4tbl"><tr><th>狀態</th><th>S</th><th>L</th><th>J</th><th></th></tr></table></div>
+      <div class="row"><button data-check="4">全部檢查</button><span id="h4r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>怎麼讀</span></div><div class="body" hidden>\(^{2S+1}L_J\)：左上 = 2S+1，所以 S = (左上−1)/2；字母 S P D F G H = L 0 1 2 3 4 5；右下就是 J。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <div class="tbl"><table><tr><th>狀態</th><th>2S+1</th><th>S</th><th>L</th><th>J</th><th>檢查 |L−S| ≤ J ≤ L+S</th></tr>
+          <tr><td>¹S<sub>0</sub></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0 ≤ 0 ≤ 0 ✓</td></tr>
+          <tr><td>³P<sub>2</sub></td><td>3</td><td>1</td><td>1</td><td>2</td><td>0 ≤ 2 ≤ 2 ✓</td></tr>
+          <tr><td>²D<sub>3/2</sub></td><td>2</td><td>1/2</td><td>2</td><td>3/2</td><td>3/2 ≤ 3/2 ≤ 5/2 ✓</td></tr>
+          <tr><td>⁵F<sub>5</sub></td><td>5</td><td>2</td><td>3</td><td>5</td><td>1 ≤ 5 ≤ 5 ✓</td></tr>
+          <tr><td>⁶H<sub>5/2</sub></td><td>6</td><td>5/2</td><td>5</td><td>5/2</td><td>5/2 ≤ 5/2 ≤ 15/2 ✓</td></tr></table></div>
+        <p>寫作業時每個都寫出「2S+1 = … ⇒ S = …；字母 … ⇒ L = …；J = …」這三步。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw5">
+    <div class="top"><div class="no">Problem 5</div>
+      The magnetic moment μ<sub>J</sub> of an atom in which LS coupling holds has the magnitude \(\mu_J=g_J\mu_B\sqrt{J(J+1)}\), where \(\mu_B=e\hbar/2m\) and \(g_J=1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)}\) is the Landé g factor. (a) Derive this result with the help of the law of cosines starting from the fact that averaged over time, only the components of μ<sub>L</sub> and μ<sub>S</sub> parallel to J contribute to μ<sub>J</sub>. (b) Consider an atom that obeys LS coupling that is in a weak magnetic field B in which the coupling is preserved. How many substates are there for a given value of J? What is the energy difference between different substates?</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>起點</span></div><div class="body" hidden>寫下 \(\mu_L=\frac{e}{2m}L\)、\(\mu_S=\frac{e}{m}S\)（大小），以及 \(\mu_J=\mu_L\cos\theta_1+\mu_S\cos\theta_2\)，θ₁ 是 L 和 J 的夾角，θ₂ 是 S 和 J 的夾角。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>餘弦定理</span></div><div class="body" hidden>\(\mathbf J=\mathbf L+\mathbf S\) 構成三角形。對 S 那條邊：\(S^2=L^2+J^2-2LJ\cos\theta_1\)；對 L 那條邊：\(L^2=S^2+J^2-2SJ\cos\theta_2\)。解出 \(L\cos\theta_1\) 和 \(S\cos\theta_2\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>整理</span></div><div class="body" hidden>代進去會得到 \(\mu_J=\frac{e}{2m}\cdot\frac{3J^2+S^2-L^2}{2J}\)。把它寫成 \(\frac{e}{2m}J\big[1+\frac{J^2+S^2-L^2}{2J^2}\big]\)，再把 \(J^2=J(J+1)\hbar^2\) 等代入。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 4</button><span>(b)</span></div><div class="body" hidden>磁場中只看 μ 沿 B 的分量；J 的 z 分量是 \(M_J\hbar\)。\(M_J\) 有幾個值？能量 \(U=-\mu_{J,z}B\) 怎麼寫？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p><b>(a)</b> 軌道與自旋磁矩（大小）：</p>
+        \[ \mu_L=\frac{e}{2m}L,\qquad \mu_S=\frac{e}{m}S \]
+        <p>L、S 繞 J 進動，時間平均後只有平行 J 的分量留下：</p>
+        \[ \mu_J=\mu_L\cos\theta_1+\mu_S\cos\theta_2=\frac{e}{2m}\left(L\cos\theta_1+2S\cos\theta_2\right) \]
+        <p>由 \(\mathbf J=\mathbf L+\mathbf S\) 構成的三角形，用餘弦定理：</p>
+        \[ S^2=L^2+J^2-2LJ\cos\theta_1\ \Rightarrow\ L\cos\theta_1=\frac{J^2+L^2-S^2}{2J} \]
+        \[ L^2=S^2+J^2-2SJ\cos\theta_2\ \Rightarrow\ S\cos\theta_2=\frac{J^2+S^2-L^2}{2J} \]
+        <p>代入：</p>
+        \[ \mu_J=\frac{e}{2m}\cdot\frac{(J^2+L^2-S^2)+2(J^2+S^2-L^2)}{2J}=\frac{e}{2m}\,J\left[1+\frac{J^2+S^2-L^2}{2J^2}\right] \]
+        <p>代入量子化大小 \(J^2=J(J+1)\hbar^2,\ L^2=L(L+1)\hbar^2,\ S^2=S(S+1)\hbar^2\)：</p>
+        \[ \mu_J=\frac{e\hbar}{2m}\sqrt{J(J+1)}\left[1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)}\right]=g_J\,\mu_B\sqrt{J(J+1)} \]
+        <p><b>(b)</b> 弱磁場不破壞 LS 耦合，J 對 B 進動。J 的 z 分量 \(J_z=M_J\hbar\)，\(M_J=-J,-J+1,\dots,J\)，所以有 <b>2J+1 個子能態</b>。對應磁矩 z 分量 \(\mu_{J,z}=-g_J\mu_BM_J\)，能量</p>
+        \[ U=-\mu_{J,z}B=g_J\,\mu_B\,B\,M_J \]
+        <p>相鄰子能態（\(\Delta M_J=1\)）的能量差 \(\Delta E=g_J\mu_BB\)；任兩個子能態差 \(g_J\mu_BB\,\Delta M_J\)。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="box feyn" data-feyn="hw">
+    <div class="hd"><span class="k">最後一關</span>寫完作業後</div>
+    <p>挑作業裡你覺得最難的一題，用三句話向沒上過課的人解釋它在算什麼、為什麼這樣算。</p>
+    <textarea id="fy-hw"></textarea>
+    <div class="row"><button class="ghost" data-reveal="hw">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">說得出這題對應的物理圖像（不是只有公式）</label></li>
+      <li><label><input type="checkbox">說得出每個公式從哪一節來</label></li>
+      <li><label><input type="checkbox">數值題有單位、有數量級的判斷（例如 8.93 mm 是微波）</label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXTRA ============ -->
+<section id="extra">
+  <div class="eyebrow">作業沒考，但在投影片裡</div>
+  <h2>其他重點速覽</h2>
+  <div class="tbl"><table>
+    <tr><th>主題</th><th>一句話</th><th>關鍵式</th></tr>
+    <tr><td>例 7.3 自旋軌道耦合估計</td><td>電子看到核繞它轉 → 電流圈磁場 \(B=\mu_0fe/2r\approx0.4\) T（氫 2p）</td><td>\(\Delta E=2\mu_BB\approx4.6\times10^{-5}\) eV</td></tr>
+    <tr><td>X 射線 Kα</td><td>內殼 K 層空了，L 層電子掉下來放 X 光；內層電子看到的核電荷約 Z−1</td><td>\(\nu=\frac34cR(Z-1)^2\)</td></tr>
+    <tr><td>例 7.8</td><td>Kα 0.180 nm → Z−1=26 → Z=27 鈷</td><td>\(Z-1=\sqrt{4\nu/3cR}\)</td></tr>
+    <tr><td>歐傑效應</td><td>能量不放 X 光，改踢出另一個外層電子</td><td>—</td></tr>
+    <tr><td>選擇規則</td><td>單電子 \(\Delta l=\pm1\)；LS 耦合 \(\Delta L=0,\pm1\)、\(\Delta J=0,\pm1\)（J=0→0 禁止）、\(\Delta S=0\)</td><td>—</td></tr>
+    <tr><td>氦的能階</td><td>單態（仲氦 S=0）和三重態（正氦 S=1）分兩套，因 \(\Delta S=0\) 彼此幾乎不躍遷；沒有 1³S</td><td>—</td></tr>
+  </table></div>
+  <div class="box feyn" data-feyn="extra">
+    <div class="hd"><span class="k">換你講</span>快速自我檢查</div>
+    <p>「為什麼 Kα 的公式裡是 (Z−1) 而不是 Z？」</p>
+    <textarea id="fy-extra"></textarea>
+    <div class="row"><button class="ghost" data-reveal="extra">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">Kα 是 L(n=2) → K(n=1) 的躍遷</label></li>
+      <li><label><input type="checkbox">K 層原本 2 個電子，空了一個，剩下 1 個屏蔽核電荷</label></li>
+      <li><label><input type="checkbox">所以掉下來的電子感受到約 (Z−1)e，套類氫公式 \(E\propto(Z-1)^2(1-\tfrac14)\)</label></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+const store={get(k,d){try{const v=localStorage.getItem('ch7:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('ch7:'+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MUB=9.274e-24, MUB_EV=5.788e-5, H=6.626e-34, C=2.998e8, EV=1.602e-19;
+const fmt=(x,d=3)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));const m=x/Math.pow(10,e);return m.toFixed(d-1)+'×10^'+e};
+const sup=s=>String(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>');
+function frac(x){ // half-integers and simple fractions
+  if(Number.isInteger(x))return String(x);
+  if(Number.isInteger(2*x))return (2*x)+'/2';
+  return x.toFixed(3);
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;
+  if(s.includes('/')){const [a,b]=s.split('/');return parseFloat(a)/parseFloat(b)}
+  s=s.replace(/[×x]10\^?/i,'e').replace(/\*10\^/,'e');return parseFloat(s)}
+
+/* ---------- Feynman boxes ---------- */
+const FEYN=['spin','pauli','shells','ls','term','lande','extra'];
+function updateProgress(){
+  let n=0;
+  FEYN.concat(['hw']).forEach(k=>{
+    const box=document.querySelector('[data-feyn="'+k+'"]');if(!box)return;
+    const cb=[...box.querySelectorAll('.checks input')];
+    const done=cb.length&&cb.every(c=>c.checked);
+    const a=document.querySelector('nav.rail a[data-sec="'+k+'"]');if(a)a.classList.toggle('done',done);
+    if(done&&FEYN.includes(k))n++;
+  });
+  $('#progTxt').textContent=n+' / '+FEYN.length;$('#progBar').style.width=(100*n/FEYN.length)+'%';
+}
+$$('[data-feyn]').forEach(box=>{
+  const k=box.dataset.feyn, ta=box.querySelector('textarea'), list=box.querySelector('.checks'), btn=box.querySelector('[data-reveal]');
+  ta.value=store.get('fy-'+k,'');ta.addEventListener('input',()=>store.set('fy-'+k,ta.value));
+  const saved=store.get('ck-'+k,[]);const cbs=[...list.querySelectorAll('input')];
+  cbs.forEach((c,i)=>{c.id='ck-'+k+'-'+i;c.checked=!!saved[i];c.addEventListener('change',()=>{store.set('ck-'+k,cbs.map(x=>x.checked));updateProgress()})});
+  if(saved.some(Boolean)||store.get('rv-'+k,false)){list.hidden=false;btn.textContent='收起重點'}
+  btn.addEventListener('click',()=>{
+    if(list.hidden&&!ta.value.trim()){btn.textContent='先寫幾句再對照（再按一次強制打開）';if(!btn.dataset.warned){btn.dataset.warned=1;return}}
+    list.hidden=!list.hidden;store.set('rv-'+k,!list.hidden);btn.textContent=list.hidden?'對照重點':'收起重點';
+  });
+});
+updateProgress();
+
+/* ---------- Quizzes ---------- */
+const QUIZ={
+ spin:[
+  {q:'電子自旋角動量的大小 S 是多少？',o:['\\(\\hbar/2\\)','\\(\\frac{\\sqrt3}{2}\\hbar\\)','\\(\\hbar\\)','\\(\\sqrt2\\,\\hbar\\)'],a:1,e:'大小用 \\(\\sqrt{s(s+1)}\\hbar\\)，s=½ 得 \\(\\frac{\\sqrt3}{2}\\hbar\\)。\\(\\hbar/2\\) 是 z 分量 \\(S_z\\)。'},
+  {q:'磁場 B 指向 +z。電子自旋朝 +z（平行 B），它的磁能是？',o:['\\(-\\mu_BB\\)，比較低','\\(+\\mu_BB\\)，比較高','0','\\(-2\\mu_BB\\)'],a:1,e:'電子帶負電，自旋朝 +z 時磁矩朝 −z，\\(U=-\\mu_zB=+\\mu_BB\\)。作業第 1 題就是用這個。'},
+  {q:'為什麼「電子是自轉的小球」這個模型不行？',o:['因為電子沒有質量','因為算出的表面速度遠超過光速','因為電子不帶電','因為角動量必須是整數'],a:1,e:'例 7.1：用 \\(I=\\tfrac25mr^2\\) 硬湊出 \\(\\frac{\\sqrt3}{2}\\hbar\\)，赤道速度約 \\(10^4c\\)。自旋是內稟性質。'}
+ ],
+ pauli:[
+  {q:'n = 3 殼層最多可以放幾個電子？',o:['8','9','18','32'],a:2,e:'\\(2n^2=18\\)：3s(2) + 3p(6) + 3d(10)。'},
+  {q:'下列哪一組量子數 (n, l, m_l, m_s) 不可能存在？',o:['(2, 1, −1, +½)','(3, 2, 2, −½)','(2, 2, 0, +½)','(1, 0, 0, −½)'],a:2,e:'l 最大是 n−1。n=2 時 l 只能是 0 或 1。'},
+  {q:'光子可以很多個處在同一個狀態（雷射），電子不行。原因是？',o:['光子沒有質量','光子是玻色子（整數自旋），波函數對稱','光子不帶電','光子速度是 c'],a:1,e:'整數自旋 → 玻色子 → 對稱波函數，可以同態；半整數自旋 → 費米子 → 反對稱，不能同態。'}
+ ],
+ shells:[
+  {q:'鉀 K (Z=19) 最後一個電子填在哪裡？',o:['3d','4s','4p','3p'],a:1,e:'4s 能量比 3d 低（4s 軌道會鑽進內層，屏蔽較少），所以 K 是 [Ar]4s¹。'},
+  {q:'用粗略屏蔽模型，鋁 Al (Z=13, [Ne]3s²3p¹) 外層電子的 Z_eff ≈ ?',o:['+1','+3','+11','+13'],a:1,e:'內層 [Ne] 有 10 個電子，13 − 10 = +3。'},
+  {q:'同一週期從左到右（Na → Ar），原子半徑變小。主要原因是？',o:['電子數變少','外層 Z_eff 越來越大，把電子拉近','n 變小','中子變多'],a:1,e:'內層電子數不變（都是 10），Z 一直加，所以 Z_eff 從 +1 增到 +8，拉得更緊。'}
+ ],
+ ls:[
+  {q:'單電子 l = 2，j 可能是？',o:['2','3/2, 5/2','1, 2, 3','1/2, 3/2, 5/2'],a:1,e:'\\(j=l\\pm\\tfrac12=\\tfrac32,\\tfrac52\\)。'},
+  {q:'l₁ = 0, l₂ = 2 兩電子，L 可以是？',o:['0, 1, 2','2','0, 2','1, 2, 3'],a:1,e:'|0−2| 到 0+2，只有 L=2。'},
+  {q:'L = 1, S = 1，J 可以是？',o:['2','0, 2','0, 1, 2','1'],a:2,e:'|1−1|=0 到 1+1=2，每次加 1：0, 1, 2。'}
+ ],
+ term:[
+  {q:'²P_{5/2} 為什麼不存在？',o:['P 不能配 2','S=½、L=1，J 最大只有 3/2','J 不能是分數','多重度必須是奇數'],a:1,e:'例 7.7。J 範圍 |1−½| 到 1+½，即 ½ 到 3/2。'},
+  {q:'³D 狀態可以有哪些 J？',o:['1, 2, 3','2','3/2, 5/2','0, 1, 2'],a:0,e:'S=1, L=2：J = 1, 2, 3。所以有 ³D₁ ³D₂ ³D₃ 三個。'},
+  {q:'多重度 2S+1 = 4，S 是多少？',o:['2','4','3/2','3'],a:2,e:'2S+1=4 → S=3/2。'}
+ ],
+ lande:[
+  {q:'²S_{1/2} 狀態（例如鈉基態）的 g_J 是？',o:['1','2','2/3','4/3'],a:1,e:'L=0 → 純自旋，\\(g=1+\\frac{3/4-0+3/4}{2\\cdot3/4}=2\\)。'},
+  {q:'¹P₁ 狀態的 g_J 是？',o:['1','2','3/2','0'],a:0,e:'S=0 → 純軌道，g=1，跟第六章正常塞曼效應一樣分三條。'},
+  {q:'J = 3/2 的狀態放進弱磁場，分裂成幾個子能階？',o:['2','3','4','5'],a:2,e:'2J+1 = 4：\\(M_J=-\\tfrac32,-\\tfrac12,\\tfrac12,\\tfrac32\\)。'}
+ ]
+};
+$$('[data-quiz]').forEach(host=>{
+  const k=host.dataset.quiz;
+  QUIZ[k].forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<div class="stem">'+(qi+1)+'. '+it.q+'</div><div class="opts"></div><div class="fb" hidden></div>';
+    const opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+    it.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;
+      b.addEventListener('click',()=>{
+        [...opts.children].forEach(x=>x.classList.remove('right','wrong'));
+        const ok=i===it.a;b.classList.add(ok?'right':'wrong');
+        fb.hidden=false;fb.className='fb '+(ok?'ok':'no');
+        fb.querySelector('.r').textContent=ok?'答對了。':'再想想。';
+        fb.querySelector('.ex').hidden=!ok;
+      });opts.appendChild(b)});
+    fb.innerHTML='<span class="r"></span> <span class="ex">'+it.e+'</span>';
+    host.appendChild(d);
+  });
+});
+
+/* ---------- Spin tool ---------- */
+function drawSpin(){
+  const B=parseFloat($('#bSlider').value);$('#bVal').textContent=B.toFixed(2)+' T';
+  const W=520,Hh=200,x0=60,x1=500,y0=100,maxB=3,scale=70/(MUB_EV*maxB);
+  const yB=x=>x0+(x1-x0)*B/maxB;
+  const dy=MUB_EV*B*scale; const xb=yB();
+  const s=$('#spinSvg');
+  s.innerHTML=`
+   <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="var(--line)" stroke-dasharray="4 4"/>
+   <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0-70}" stroke="var(--bad)" stroke-width="2"/>
+   <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0+70}" stroke="var(--accent)" stroke-width="2"/>
+   <line x1="${xb}" y1="${y0-dy}" x2="${xb}" y2="${y0+dy}" stroke="var(--amber)" stroke-width="2.5"/>
+   <circle cx="${xb}" cy="${y0-dy}" r="4" fill="var(--bad)"/><circle cx="${xb}" cy="${y0+dy}" r="4" fill="var(--accent)"/>
+   <text x="${x1-4}" y="${y0-76}" text-anchor="end" fill="var(--bad)" font-size="12">U = +μB·B</text>
+   <text x="${x1-4}" y="${y0+86}" text-anchor="end" fill="var(--accent)" font-size="12">U = −μB·B</text>
+   <text x="${Math.min(xb+8,x1-90)}" y="${y0+4}" fill="var(--amber)" font-size="12">ΔE</text>
+   <text x="${x0}" y="${Hh-4}" fill="var(--muted)" font-size="11">B = 0</text>
+   <text x="${x1}" y="${Hh-4}" text-anchor="end" fill="var(--muted)" font-size="11">3 T</text>
+   <text x="4" y="${y0+4}" fill="var(--muted)" font-size="11">E</text>`;
+  const dE=2*MUB*B;
+  $('#spinOut').innerHTML=B===0?'B = 0：兩個自旋態能量相同（簡併）。':
+   'ΔE = 2μ<sub>B</sub>B = <b>'+sup(fmt(dE))+' J</b> = <b>'+sup(fmt(dE/EV))+' eV</b><br>λ = hc/ΔE = <b>'+sup(fmt(H*C/dE))+' m</b>';
+}
+$('#bSlider').addEventListener('input',drawSpin);drawSpin();
+
+/* ---------- Config tool ---------- */
+const SYM=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr'];
+const IE=[0,13.60,24.59,5.39,9.32,8.30,11.26,14.53,13.62,17.42,21.56,5.14,7.65,5.99,8.15,10.49,10.36,12.97,15.76,4.34,6.11,6.56,6.83,6.75,6.77,7.43,7.90,7.88,7.64,7.73,9.39,6.00,7.90,9.79,9.75,11.81,14.00];
+const ORDER=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1]];const LL='spdf';
+const SUPD={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const supn=n=>String(n).split('').map(c=>SUPD[c]).join('');
+function config(Z){let left=Z;const out=[];for(const [n,l] of ORDER){if(left<=0)break;const c=Math.min(left,2*(2*l+1));out.push({n,l,e:c});left-=c}
+  if(Z===24||Z===29){const s4=out.find(x=>x.n===4&&x.l===0);const d3=out.find(x=>x.n===3&&x.l===2);s4.e=1;d3.e+=1}
+  return out}
+function drawCfg(){
+  const Z=+$('#zSlider').value;$('#zName').textContent=Z+' '+SYM[Z];
+  const cf=config(Z);const nmax=Math.max(...cf.map(x=>x.n));
+  const inner=cf.filter(x=>x.n<nmax).reduce((a,x)=>a+x.e,0);const outer=Z-inner;
+  $('#cfgChips').innerHTML=[...cf].sort((a,b)=>a.n-b.n||a.l-b.l).map(x=>'<span class="chip'+(x.n===nmax?' outer':'')+'">'+x.n+LL[x.l]+supn(x.e)+'</span>').join('');
+  const zeff=Z-inner;
+  let judge=zeff<=2?'Z<sub>eff</sub> 小 → 外層電子被吸得弱 → <b>容易</b>失去（偏金屬）':zeff>=5?'Z<sub>eff</sub> 大 → 外層電子被吸得緊 → <b>難</b>拔走（偏非金屬）':'介於中間';
+  if(Z===2||Z===10||Z===18||Z===36)judge='殼層填滿的惰性氣體，非常難游離';
+  $('#cfgOut').innerHTML='最外殼層 n = <b>'+nmax+'</b>，外層電子 '+outer+' 個，內層（n &lt; '+nmax+'）電子 '+inner+' 個<br>'+
+   '粗估 Z<sub>eff</sub> ≈ '+Z+' − '+inner+' = <b>+'+zeff+'e</b><br>'+judge+'<br>實際第一游離能：<b>'+IE[Z].toFixed(2)+' eV</b>';
+}
+$('#zSlider').addEventListener('input',drawCfg);drawCfg();
+
+/* ---------- LS tool ---------- */
+const LET='SPDFGHIK';
+const range=(a,b)=>{const r=[];for(let x=a;x<=b+1e-9;x++)r.push(x);return r};
+function termHTML(S,L,J){return '<sup>'+(2*S+1)+'</sup>'+LET[L]+'<sub>'+frac(J)+'</sub>'}
+$('#lsGo').addEventListener('click',()=>{
+  const a=+$('#l1').value,b=+$('#l2').value;
+  const Ls=range(Math.abs(a-b),a+b),Ss=[0,1];const all=new Set();
+  let rows='';
+  Ls.forEach(L=>Ss.forEach(S=>{const Js=range(Math.abs(L-S),L+S);Js.forEach(j=>all.add(j));
+    rows+='<tr><td>L='+L+'</td><td>S='+S+'</td><td>J = '+Js.join(', ')+'</td><td>'+Js.map(j=>termHTML(S,L,j)).join(' ')+'</td></tr>'}));
+  $('#lsOut').innerHTML='L = |'+a+'−'+b+'| … '+(a+b)+' → <b>'+Ls.join(', ')+'</b><br>S = <b>0, 1</b><div class="tbl"><table><tr><th>L</th><th>S</th><th>J</th><th>項符號</th></tr>'+rows+'</table></div>J 的聯集：<b>'+[...all].sort((x,y)=>x-y).join(', ')+'</b>';
+});
+
+/* ---------- Term drill ---------- */
+let cur=null,streak=0;
+function newTerm(){
+  const S=[0,.5,1,1.5,2,2.5][Math.floor(Math.random()*6)],L=Math.floor(Math.random()*6);
+  const Js=range(Math.abs(L-S),L+S);const J=Js[Math.floor(Math.random()*Js.length)];
+  cur={S,L,J};$('#termShow').innerHTML=termHTML(S,L,J);['#tS','#tL','#tJ'].forEach(s=>$(s).value='');$('#tOut').textContent='';
+}
+$('#tNext').addEventListener('click',newTerm);
+$('#tCheck').addEventListener('click',()=>{
+  const v=[parseNum($('#tS').value),parseNum($('#tL').value),parseNum($('#tJ').value)];
+  const want=[cur.S,cur.L,cur.J],names=['S','L','J'];
+  const bad=names.filter((n,i)=>!(Math.abs(v[i]-want[i])<1e-6));
+  if(!bad.length){streak++;$('#tOut').innerHTML='<span class="ok-t">全對。</span> S='+frac(cur.S)+', L='+cur.L+', J='+frac(cur.J);}
+  else{streak=0;$('#tOut').innerHTML='<span class="no-t">'+bad.join('、')+' 不對。</span> 提示：S=(左上−1)/2，字母 S P D F G H = 0…5。';}
+  $('#tStreak').textContent=streak;
+});
+newTerm();
+
+/* ---------- Lande tool ---------- */
+const gS=$('#gS'),gL=$('#gL'),gJ=$('#gJ');
+[0,.5,1,1.5,2,2.5].forEach(s=>gS.add(new Option(frac(s),s)));
+for(let l=0;l<=5;l++)gL.add(new Option(l+' ('+LET[l]+')',l));
+gS.value=1;gL.value=1;
+function fillJ(keep){const S=+gS.value,L=+gL.value;const prev=keep?gJ.value:null;gJ.innerHTML='';
+  range(Math.abs(L-S),L+S).forEach(j=>gJ.add(new Option(frac(j),j)));
+  if(prev!==null&&[...gJ.options].some(o=>o.value===prev))gJ.value=prev;else gJ.selectedIndex=gJ.options.length-1}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+function drawG(){
+  const S=+gS.value,L=+gL.value,J=+gJ.value,B=Math.max(0,parseFloat($('#gB').value)||0);
+  const svg=$('#gSvg');
+  if(J===0){$('#gOut').innerHTML='項符號 '+termHTML(S,L,J)+'：J = 0，μ<sub>J</sub> = 0，不分裂（只有 1 個態）。';svg.innerHTML='';return}
+  const j2=2*J,l2=2*L,s2=2*S,a=j2*(j2+2),b=l2*(l2+2),c=s2*(s2+2);
+  let num=3*a-b+c,den=2*a;const g0=gcd(num,den);num/=g0;den/=g0;const g=num/den;
+  const gtxt=den===1?String(num):num+'/'+den;
+  const n=Math.round(2*J+1);
+  $('#gOut').innerHTML='項符號 '+termHTML(S,L,J)+'　g<sub>J</sub> = 1 + ['+frac(J)+'·'+frac(J+1)+' − '+L+'·'+(L+1)+' + '+frac(S)+'·'+frac(S+1)+'] / [2·'+frac(J)+'·'+frac(J+1)+'] = <b>'+gtxt+'</b> ≈ '+g.toFixed(3)+
+   '<br>μ<sub>J</sub> = g√(J(J+1)) μ<sub>B</sub> = <b>'+(g*Math.sqrt(J*(J+1))).toFixed(3)+' μ<sub>B</sub></b>'+
+   '<br>子能階數 2J+1 = <b>'+n+'</b>，相鄰間距 g<sub>J</sub>μ<sub>B</sub>B = <b>'+sup(fmt(g*MUB_EV*B))+' eV</b>';
+  // diagram
+  const W=520,Hh=180,cx=110,yc=90,span=Math.min(70,16*n);
+  let h=`<line x1="20" y1="${yc}" x2="${cx}" y2="${yc}" stroke="var(--ink)" stroke-width="2"/>
+   <text x="20" y="${yc-8}" fill="var(--muted)" font-size="11">B = 0</text>`;
+  for(let k=0;k<n;k++){const M=-J+k;const y=yc-(n===1?0:(M/J)*span*(g>=0?1:-1));
+    h+=`<line x1="${cx}" y1="${yc}" x2="${cx+80}" y2="${y}" stroke="var(--line)"/>
+     <line x1="${cx+80}" y1="${y}" x2="${cx+220}" y2="${y}" stroke="var(--accent)" stroke-width="2"/>
+     <text x="${cx+228}" y="${y+4}" fill="var(--ink)" font-size="11">M_J = ${frac(M)}   U = ${frac(M)}·(${gtxt})μ_B B</text>`}
+  svg.innerHTML=h;
+}
+gS.addEventListener('change',()=>{fillJ(true);drawG()});gL.addEventListener('change',()=>{fillJ(true);drawG()});
+gJ.addEventListener('change',drawG);$('#gB').addEventListener('input',drawG);
+fillJ(false);gJ.value='2';drawG();
+
+/* ---------- Homework ---------- */
+$$('.hw [data-hint]').forEach(b=>b.addEventListener('click',()=>{const body=b.closest('.step').querySelector('.body');body.hidden=!body.hidden;b.classList.toggle('ghost',body.hidden)}));
+const H4=[['¹S₀',0,0,0],['³P₂',1,1,2],['²D₃/₂',.5,2,1.5],['⁵F₅',2,3,5],['⁶H₅/₂',2.5,5,2.5]];
+H4.forEach((r,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td>'+[0,1,2].map(j=>'<td><input type="text" id="h4-'+i+'-'+j+'" style="width:64px" aria-label="'+r[0]+' '+'SLJ'[j]+'"></td>').join('')+'<td id="h4m-'+i+'"></td>';$('#h4tbl').appendChild(tr)});
+const near=(v,t,tol)=>Math.abs(v-t)<=Math.abs(t)*tol;
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.check;const ok='<span class="ok-t">✓</span>',no='<span class="no-t">✗</span>';
+  if(k==='1'){const a=parseNum($('#h1a').value),c=parseNum($('#h1b').value);
+    let m=(near(a,1.39e-4,.02)?ok:no)+' (a)　'+(near(c,8.93,.02)?ok:no)+' (b)';
+    if(near(a,6.95e-5,.03))m+='　(a) 少了 2 倍？兩個能階各離中間 μ<sub>B</sub>B。';
+    if(near(c,8.93e-3,.03))m+='　(b) 單位是 mm 喔。';
+    $('#h1r').innerHTML=m}
+  if(k==='2'){const a=parseNum($('#h2a').value),c=parseNum($('#h2b').value);
+    let m=(a===2?ok:no)+' Ca　'+(c===6?ok:no)+' S';if(a===20||c===16)m+='　沒扣掉內層屏蔽。';if(a===10||c===14)m+='　同殼層電子粗估時不算屏蔽。';
+    $('#h2r').innerHTML=m}
+  if(k==='3'){const v=$('#h3').value.split(/[,，\s]+/).filter(Boolean).map(parseNum).sort((x,y)=>x-y);
+    const want=[1,2,3,4,5];const same=v.length===5&&v.every((x,i)=>x===want[i]);
+    $('#h3r').innerHTML=same?ok+' 對了':no+(v.includes(0)?' J=0 需要 L=S，但 L 最小 2、S 最大 1。':v.length<5?' 少了，記得每組 (L,S) 都要列。':' 再檢查一次。')}
+  if(k==='4'){let all=true;H4.forEach((r,i)=>{let rowok=true;[0,1,2].forEach(j=>{const v=parseNum($('#h4-'+i+'-'+j).value);if(!(Math.abs(v-r[j+1])<1e-6))rowok=false});
+      $('#h4m-'+i).innerHTML=rowok?ok:no;if(!rowok)all=false});
+    $('#h4r').innerHTML=all?ok+' 全對':'看 ✗ 那一列：S = (左上−1)/2'}
+}));
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
