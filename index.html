@@ -109,6 +109,18 @@ svg text{font-family:var(--f-mono)}
 .step .body{margin-top:8px}
 .ok-t{color:var(--good);font-weight:700}.no-t{color:var(--bad);font-weight:700}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.tldr{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:14px 0 20px;font-size:16.5px}
+.tldr .t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:2px;font-weight:600}
+details.deep{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:18px 0;background:var(--surface)}
+details.deep summary{cursor:pointer;font-weight:500;color:var(--muted)}
+details.deep[open] summary{margin-bottom:10px}
+ol.steps-list{counter-reset:s;list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:12px}
+ol.steps-list>li{counter-increment:s;position:relative;padding-left:40px}
+ol.steps-list>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;display:grid;place-items:center;font-family:var(--f-mono)}
+dl.gloss{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;margin:12px 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}}
 @media (max-width:860px){
   .wrap{grid-template-columns:minmax(0,1fr);gap:0}
   nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -157,6 +169,17 @@ html{scroll-behavior:smooth}
   </ol>
   <p>每段的「換你講」重點全勾完，左邊的點會變綠。最後到 <a href="#hw">作業 7 實戰</a>，每題有分層提示，先自己算，卡住再一層一層打開。</p>
 
+  <h3>開始前：五個基本名詞</h3>
+  <p>這章一直出現這幾個詞。看不懂的時候回來這裡查。</p>
+  <dl class="gloss">
+    <dt>角動量</dt><dd>「轉動的量」。東西在繞圈或旋轉，就有角動量。原子裡的電子繞著原子核跑，所以有角動量。</dd>
+    <dt>量子化</dt><dd>只能是某些特定的值，不能隨便取。像樓梯只能站在某一階，不能站在兩階中間。</dd>
+    <dt>量子數</dt><dd>標示「站在第幾階」的整數或半整數，例如 n、l、m<sub>l</sub>。這章會多一個 s（自旋）和 J（總角動量）。</dd>
+    <dt>\(\hbar\)（h-bar）</dt><dd>量子世界角動量的基本單位，\(\hbar=h/2\pi\)。角動量都寫成「幾倍的 \(\hbar\)」。</dd>
+    <dt>磁矩 μ</dt><dd>一個東西「像磁鐵的程度」，有方向。磁矩放進磁場 B，會有能量 \(U=-\mu B\cos\theta\)：順著磁場能量低，逆著磁場能量高。</dd>
+  </dl>
+  <div class="link">每段開頭都有淺橘底的「一句話版」。先只看那一句，懂了再往下讀。灰色虛線框「想深入再看」寫作業不需要，可以跳過。</div>
+
   <h3>作業對應地圖</h3>
   <div class="map">
     <a href="#spin"><b>HW 1</b>電子在磁場中的能量差、翻轉波長<br><small>7.1 電子自旋</small></a>
@@ -172,25 +195,29 @@ html{scroll-behavior:smooth}
 <section id="spin">
   <div class="eyebrow">7.1 · 作業第 1 題要用</div>
   <h2>電子自旋</h2>
-  <p>第六章你學過：電子繞原子核轉，有<b>軌道角動量</b> \(L=\sqrt{l(l+1)}\,\hbar\)，也因此像一個小電流圈，有磁矩，放進磁場會分裂（正常塞曼效應）。</p>
-  <p>第七章加一件事：電子<b>本身</b>就帶有一份固定的角動量，叫<b>自旋</b>。它不是真的在轉（例 7.1 算過，如果是小球自轉，赤道速度要超過光速一萬倍，不可能），而是電子天生的性質，就像電荷、質量一樣。</p>
+  <div class="tldr"><span class="t">一句話版</span>每個電子都像一根超小的磁針，只能「朝上」或「朝下」。放進磁場後，這兩種方向的能量不一樣，相差 \(2\mu_B B\)。</div>
 
-  <div class="link">跟 \(l\) 對照著記：軌道有 \(l, m_l\)；自旋有 \(s, m_s\)。差別是 \(s\) 永遠固定是 \(\tfrac12\)，所以 \(m_s\) 只能是 \(+\tfrac12\) 或 \(-\tfrac12\)（「上」或「下」）。</div>
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>電子像一個小磁鐵。</b>第六章說電子繞原子核跑，像一圈電流，所以有磁性。但實驗（史坦–格拉克實驗）發現：電子就算不繞圈，自己也帶著一點磁性。這份「自帶的」角動量叫<b>自旋</b>。</li>
+    <li><b>它不是真的在自轉。</b>名字叫自旋，但如果真把電子當成自轉的小球，表面速度要超過光速一萬倍（例 7.1），不可能。把它當成電子天生的性質就好，跟電荷一樣。</li>
+    <li><b>只有兩種方向。</b>自旋量子數 \(s\) 永遠是 ½。它在 z 方向的值 \(m_s\) 只能是 \(+\tfrac12\)（上）或 \(-\tfrac12\)（下），沒有中間值。</li>
+    <li><b>磁針在磁場中有能量。</b>想像指南針：指針順著磁場最舒服（能量低），被扳到反方向最不舒服（能量高）。電子這根小磁針的強度是一個固定的數，叫<b>波耳磁子</b> \(\mu_B\)。所以能量只有 \(-\mu_B B\) 和 \(+\mu_B B\) 兩種，相差 \(2\mu_B B\)。</li>
+    <li><b>小陷阱：負號。</b>電子帶負電，所以它的「磁針方向」和「自旋方向」剛好<b>相反</b>。自旋朝上（順著 B）時，磁針其實朝下（逆著 B），所以能量是<b>高</b>的那個。</li>
+    <li><b>光可以讓它翻面。</b>給它一個光子，能量剛好等於兩個能階的差：\(hc/\lambda = 2\mu_B B\)，電子就能翻到另一個方向。這就是作業第 1 題。</li>
+  </ol>
 
-  <div class="formula"><span class="tag">(7.1)(7.2)</span>
-  \[ S=\sqrt{s(s+1)}\,\hbar=\frac{\sqrt3}{2}\hbar,\qquad S_z=m_s\hbar=\pm\tfrac12\hbar \]</div>
-  <div class="formula"><span class="tag">(7.3)(7.4)</span>
-  \[ \boldsymbol{\mu}_s=-\frac{e}{m}\mathbf S,\qquad \mu_{s,z}=\pm\frac{e\hbar}{2m}=\pm\mu_B,\qquad \mu_B=9.274\times10^{-24}\ \text{J/T}=5.788\times10^{-5}\ \text{eV/T} \]</div>
-  <p>注意兩件事：</p>
-  <ul>
-    <li>自旋磁矩是 \(-\frac{e}{m}\mathbf S\)，比軌道的 \(-\frac{e}{2m}\mathbf L\) <b>多了 2 倍</b>（g<sub>s</sub> ≈ 2）。這個 2 在第 5 題推朗德 g 因子時會出現。</li>
-    <li>負號：電子帶負電，所以<b>磁矩方向和自旋方向相反</b>。</li>
-  </ul>
+  <h3>要記的公式（就這些）</h3>
+  <div class="formula"><span class="tag">(7.15)</span>\[ U=\pm\mu_B B,\qquad \Delta E = 2\mu_B B,\qquad \mu_B = 9.274\times10^{-24}\ \text{J/T}=5.788\times10^{-5}\ \text{eV/T} \]</div>
+  <div class="formula">\[ \text{光子能量}=\frac{hc}{\lambda}\quad\Rightarrow\quad \lambda=\frac{hc}{\Delta E} \]</div>
 
-  <h3>放進磁場：能量怎麼算</h3>
-  <p>磁矩在磁場中的能量 \(U=-\boldsymbol\mu\cdot\mathbf B=-\mu_z B\)。磁矩順著磁場能量最低，逆著磁場能量最高。</p>
-  <div class="formula"><span class="tag">(7.15)</span>\[ U=\pm\mu_B B \]</div>
-  <p>所以一個磁場會把電子分成兩個能階，相差 \(2\mu_B B\)。如果送進一個光子，能量剛好等於這個差 \(h c/\lambda=2\mu_B B\)，就能讓電子自旋翻過來（這就是電子自旋共振 ESR 的原理）。</p>
+  <details class="deep"><summary>想深入再看：自旋角動量和磁矩的完整公式（課本式 7.1–7.4）</summary>
+    <div class="formula"><span class="tag">(7.1)(7.2)</span>
+    \[ S=\sqrt{s(s+1)}\,\hbar=\frac{\sqrt3}{2}\hbar,\qquad S_z=m_s\hbar=\pm\tfrac12\hbar \]</div>
+    <div class="formula"><span class="tag">(7.3)(7.4)</span>
+    \[ \boldsymbol{\mu}_s=-\frac{e}{m}\mathbf S,\qquad \mu_{s,z}=\pm\frac{e\hbar}{2m}=\pm\mu_B \]</div>
+    <p>和軌道磁矩 \(\boldsymbol\mu_L=-\frac{e}{2m}\mathbf L\) 比，自旋磁矩<b>多了 2 倍</b>。這個 2 到第 5 題（朗德 g 因子）會再出現。</p>
+  </details>
 
   <div class="box" id="tool-spin">
     <div class="hd"><span class="k">互動</span>拉磁場，看兩個能階分開</div>
@@ -219,22 +246,34 @@ html{scroll-behavior:smooth}
 <!-- ============ PAULI ============ -->
 <section id="pauli">
   <div class="eyebrow">7.2–7.3 · 後面所有東西的基礎</div>
-  <h2>包立不相容原理、對稱與反對稱波函數</h2>
-  <p>加上自旋之後，原子裡一個電子的狀態要用 <b>四個量子數</b> 描述：</p>
-  <div class="tbl"><table>
-    <tr><th>量子數</th><th>決定什麼</th><th>可能值</th></tr>
-    <tr><td>主量子數 n</td><td>能量、殼層（K L M N…）</td><td>1, 2, 3, …</td></tr>
-    <tr><td>軌道量子數 l</td><td>軌道角動量大小（s p d f…）</td><td>0, 1, …, n−1</td></tr>
-    <tr><td>磁量子數 m<sub>l</sub></td><td>L 的 z 分量</td><td>−l, …, 0, …, +l</td></tr>
-    <tr><td>自旋磁量子數 m<sub>s</sub></td><td>S 的 z 分量</td><td>+½, −½</td></tr>
-  </table></div>
-  <p><b>包立不相容原理</b>（1925）：一個原子裡，<b>不能有兩個電子的四個量子數完全相同</b>。</p>
-  <p>如果沒有這條，所有電子都會擠在能量最低的 1s，那所有元素化學性質都差不多。正因為電子要「排隊」往上填，才有週期表。</p>
+  <h2>包立不相容原理</h2>
+  <div class="tldr"><span class="t">一句話版</span>同一個原子裡，<b>不會有兩個電子處在完全相同的狀態</b>。所以電子不能全擠在最低的 1s，只能一層一層往上排。週期表就是這樣來的。</div>
 
-  <h3>它從哪來：反對稱波函數</h3>
-  <p>兩個電子是<b>完全一樣、分不出來</b>的粒子。交換它們，機率 \(|\psi|^2\) 不能變，所以 \(\psi\) 交換後只能 ×(+1) 或 ×(−1)：</p>
+  <h3>先搞懂「狀態」：電子的地址</h3>
+  <p>把原子想成一間旅館。每個電子的「狀態」就是它的房間地址，由四個數字組成：</p>
+  <div class="tbl"><table>
+    <tr><th>量子數</th><th>白話</th><th>可以是</th></tr>
+    <tr><td>n</td><td>住幾樓（殼層 K L M N…）</td><td>1, 2, 3, …</td></tr>
+    <tr><td>l</td><td>房型（s p d f）</td><td>0 到 n−1</td></tr>
+    <tr><td>m<sub>l</sub></td><td>同一房型裡的第幾間</td><td>−l 到 +l</td></tr>
+    <tr><td>m<sub>s</sub></td><td>自旋朝上還是朝下</td><td>+½ 或 −½</td></tr>
+  </table></div>
+
+  <h3>包立原理：地址不能重複</h3>
+  <p>兩個電子的四個數字<b>不能全部一樣</b>，至少要有一個不同。</p>
+  <div class="link"><b>例子：</b>1s 的電子，n=1、l=0、m<sub>l</sub>=0 都被固定了，只剩 m<sub>s</sub> 能選 +½ 或 −½。所以 1s <b>最多 2 個電子</b>。第 3 個電子沒位置，只好去 2s。</div>
+  <p>如果沒有這條規則，所有電子都會掉到能量最低的 1s，每種元素都差不多，就不會有各式各樣的化學性質。</p>
+
+  <details class="deep"><summary>想深入再看：這條規則從哪來？（對稱/反對稱波函數，作業不考）</summary>
+  <ol class="steps-list">
+    <li><b>電子分不出誰是誰。</b>兩顆電子一模一樣，沒辦法在上面寫「1 號」「2 號」。把它們對調，物理上什麼都不會變。</li>
+    <li><b>對調後，波函數只有兩種可能。</b>能觀測的是機率 \(|\psi|^2\)，對調後不能變。所以 \(\psi\) 對調後只能「完全不變」（叫對稱），或「多一個負號」（叫反對稱，負號平方後就不見了）。</li>
+    <li><b>電子是「多一個負號」那種。</b>這種粒子叫費米子。</li>
+    <li><b>關鍵一步。</b>如果兩顆電子在完全相同的狀態，對調前後根本一模一樣，\(\psi\) 不會變。但規則又說要多一個負號，所以 \(\psi=-\psi\)。什麼數等於自己的負號？只有 0。\(\psi=0\) 代表機率是零，不可能發生。</li>
+  </ol>
+  <p>課本的寫法（a、b 是兩個狀態，1、2 是兩個電子）：</p>
   <div class="formula">\[ \psi_S=\tfrac{1}{\sqrt2}\big[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)\big],\qquad \psi_A=\tfrac{1}{\sqrt2}\big[\psi_a(1)\psi_b(2)-\psi_a(2)\psi_b(1)\big] \]</div>
-  <p>電子屬於<b>費米子</b>，用反對稱的 \(\psi_A\)。如果兩個電子放在同一個狀態 a=b，\(\psi_A=0\)，代表這件事根本不會發生。這就是不相容原理的來源。</p>
+  <p>把 a 換成 b 代進 \(\psi_A\)，兩項剛好相消變成 0。</p>
   <div class="tbl"><table>
     <tr><th></th><th>費米子 Fermion</th><th>玻色子 Boson</th></tr>
     <tr><td>自旋</td><td>半整數 ½, 3/2, …</td><td>整數 0, 1, 2, …</td></tr>
@@ -242,18 +281,18 @@ html{scroll-behavior:smooth}
     <tr><td>統計</td><td>Fermi–Dirac，遵守不相容</td><td>Bose–Einstein，可以擠同一態</td></tr>
     <tr><td>例子</td><td>電子、質子、中子</td><td>光子、α 粒子</td></tr>
   </table></div>
+  </details>
 
   <div class="box feyn" data-feyn="pauli">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
-    <p>「為什麼原子裡的電子不會全部掉到 1s？這跟波函數的反對稱有什麼關係？」</p>
+    <p>「為什麼原子裡的電子不會全部掉到 1s？1s 最多可以放幾個，為什麼？」</p>
     <textarea id="fy-pauli"></textarea>
     <div class="row"><button class="ghost" data-reveal="pauli">對照重點</button></div>
     <ul class="checks" hidden>
-      <li><label><input type="checkbox">電子狀態要四個量子數 n, l, m<sub>l</sub>, m<sub>s</sub></label></li>
-      <li><label><input type="checkbox">包立：同一原子中沒有兩個電子四個量子數全同</label></li>
-      <li><label><input type="checkbox">電子是不可區分的費米子，總波函數交換兩電子要變號</label></li>
-      <li><label><input type="checkbox">兩電子同態時反對稱波函數 = 0 → 不可能發生</label></li>
-      <li><label><input type="checkbox">所以 1s 最多 2 個（自旋上下各一），其他的要往上填 → 造出週期表</label></li>
+      <li><label><input type="checkbox">電子的狀態用四個數字 n, l, m<sub>l</sub>, m<sub>s</sub> 描述（像地址）</label></li>
+      <li><label><input type="checkbox">包立原理：同一原子裡沒有兩個電子四個數字全部一樣</label></li>
+      <li><label><input type="checkbox">1s 的 n, l, m<sub>l</sub> 都固定，只剩 m<sub>s</sub> = ±½ 兩種，所以最多 2 個</label></li>
+      <li><label><input type="checkbox">其他電子只能往更高的能階填 → 才有週期表和不同的化學性質</label></li>
     </ul>
   </div>
   <div class="box"><div class="hd"><span class="k">小測驗</span>包立原理</div><div data-quiz="pauli"></div></div>
@@ -262,20 +301,46 @@ html{scroll-behavior:smooth}
 <!-- ============ SHELLS ============ -->
 <section id="shells">
   <div class="eyebrow">7.4–7.6 · 作業第 2 題要用</div>
-  <h2>殼層、填電子順序、屏蔽與有效核電荷</h2>
-  <p>決定多電子原子結構的只有兩條規則：(1) 總能量越低越穩定；(2) 包立原理。所以電子從能量最低的狀態往上填。</p>
-  <div class="formula"><span class="tag">(7.14)</span>
-  \[ \text{殼層 } n \text{ 最多可裝 } N_{\max}=2n^2 \text{ 個電子；子殼層 } l \text{ 最多 } 2(2l+1) \text{ 個} \]</div>
-  <p>所以 s 裝 2、p 裝 6、d 裝 10、f 裝 14。填的順序（注意 4s 比 3d 先填，從鉀 K 開始）：</p>
-  <div class="formula" style="font-family:var(--f-mono);font-size:14px">1s 2s 2p 3s 3p <b style="color:var(--amber)">4s 3d</b> 4p 5s 4d 5p 6s 4f 5d 6p 7s …</div>
-  <p><b>洪德規則</b>：同一子殼層裡，電子先各自佔不同的 m<sub>l</sub> 而且自旋平行，排滿一輪才開始配對（因為分開比較不互相排斥）。</p>
+  <h2>殼層與屏蔽</h2>
+  <div class="tldr"><span class="t">一句話版</span>電子從能量最低的位置開始，一個一個往上填。外層電子被裡面的電子「擋住」一部分原子核的吸引力，它真正感覺到的電荷叫<b>有效核電荷 Z<sub>eff</sub></b>。</div>
 
-  <h3>屏蔽與有效核電荷 Z<sub>eff</sub>：作業第 2 題的核心</h3>
-  <p>想像你是最外層的電子。原子核有 +Ze，但你和核之間還隔著一堆內層電子，它們的負電抵銷了一部分核電荷，這叫<b>屏蔽</b>。你實際「感覺到」的是：</p>
-  <div class="formula">\[ Z_{\text{eff}}\,e \approx \big(Z - \text{內層（較小 } n\text{）電子數}\big)\,e \]</div>
-  <p>這是課本圖 7.9 的粗略模型：鈉 Na 外面只有 1 個 3s 電子，內層 10 個，感覺到 +1e；氬 Ar 外層的 3p 電子，內層也是 10 個，但 Z=18，感覺到 +8e。所以 Ar 比 Na 小很多、也難游離很多（同層的電子彼此屏蔽很少，粗估時不扣）。</p>
-  <div class="link"><b>判斷好不好拔走的邏輯：</b>Z<sub>eff</sub> 小 + 離核遠（n 大）→ 被吸得弱 → 游離能低 → 容易失去電子（金屬，例如鹼金屬）。Z<sub>eff</sub> 大 → 吸得緊 → 難拔，反而傾向搶電子把殼層補滿（非金屬，例如鹵素）。</div>
-  <p><b>例 7.2</b> 的另一種算法：把外層電子當成「核電荷 Z<sub>eff</sub> 的類氫原子」，\(E_n=Z_{\text{eff}}^2E_1/n^2\)。鋰 2s 游離能 5.39 eV，得 \(Z_{\text{eff}}=2\sqrt{5.39/13.6}=1.26\)，比粗估的 1 大一點，因為 2s 電子有機會鑽進 1s 內側，屏蔽不完全。</p>
+  <h3>1. 每一種房型能住幾個電子</h3>
+  <div class="tbl"><table>
+    <tr><th>子殼層</th><td>s</td><td>p</td><td>d</td><td>f</td></tr>
+    <tr><th>最多幾個</th><td>2</td><td>6</td><td>10</td><td>14</td></tr>
+  </table></div>
+  <p>（第 n 層全部加起來最多 \(2n^2\) 個，例如第 3 層：2+6+10 = 18。）</p>
+
+  <h3>2. 填的順序：照這張表背</h3>
+  <div class="formula" style="font-family:var(--f-mono);font-size:14px">1s → 2s → 2p → 3s → 3p → <b style="color:var(--amber)">4s → 3d</b> → 4p → 5s → …</div>
+  <p>唯一要特別記的：<b>4s 比 3d 先填</b>（從鉀 K 開始）。上面數字右上角寫電子數，例如鈉 Na（11 個電子）寫成 1s² 2s² 2p⁶ 3s¹。</p>
+
+  <h3>3. 屏蔽：被前排擋住</h3>
+  <p>想像原子核是舞台上的明星，電子是觀眾。坐後排的觀眾（外層電子）被前排的人（內層電子）擋住，只看得到明星的一部分。</p>
+  <p>換成物理：原子核有 +Z 的電荷，但內層電子帶負電，抵銷掉一部分。外層電子實際感覺到的是：</p>
+  <div class="formula">\[ Z_{\text{eff}} \approx Z - (\text{內層電子的數目}) \]</div>
+  <p>「內層」= 比最外層 n 小的那些電子。跟自己同一層的電子坐在同一排，彼此不太擋，粗估時不扣。</p>
+
+  <h3>4. 照著做一次：鈉 Na（Z = 11）</h3>
+  <ol class="steps-list">
+    <li>寫組態：1s² 2s² 2p⁶ <b>3s¹</b></li>
+    <li>找最外層：n = 3（只有 1 個電子）</li>
+    <li>數內層（n = 1, 2）：2 + 2 + 6 = 10 個</li>
+    <li>算：Z<sub>eff</sub> ≈ 11 − 10 = <b>+1</b></li>
+    <li>判斷：只被 +1 吸著，很鬆 → <b>容易拔走</b>，所以鈉很容易變成 Na⁺</li>
+  </ol>
+
+  <h3>5. Z<sub>eff</sub> 告訴你什麼</h3>
+  <div class="tbl"><table>
+    <tr><th>Z<sub>eff</sub></th><th>外層電子被吸得</th><th>拔走它</th><th>像誰</th></tr>
+    <tr><td>小（+1、+2）</td><td>很鬆</td><td>容易（游離能低）</td><td>金屬，例如 Na、K</td></tr>
+    <tr><td>大（+6、+7）</td><td>很緊</td><td>困難（游離能高），反而想搶電子</td><td>非金屬，例如 O、Cl</td></tr>
+  </table></div>
+
+  <details class="deep"><summary>想深入再看：例 7.2 用游離能反推 Z<sub>eff</sub>、洪德規則</summary>
+    <p>把外層電子當成「核電荷 Z<sub>eff</sub> 的氫原子」，\(E_n=Z_{\text{eff}}^2E_1/n^2\)。鋰 2s 的游離能 5.39 eV，得 \(Z_{\text{eff}}=2\sqrt{5.39/13.6}=1.26\)，比粗估的 1 大一點，因為 2s 電子有時會鑽到 1s 裡面，沒被擋好。</p>
+    <p><b>洪德規則</b>：同一個子殼層裡，電子先分開住不同房間而且自旋同方向，住滿一輪才開始兩人一間（分開比較不互相排斥）。</p>
+  </details>
 
   <div class="box" id="tool-cfg">
     <div class="hd"><span class="k">互動</span>電子組態與粗估 Z<sub>eff</sub>（Z = 1–36）</div>
@@ -304,20 +369,42 @@ html{scroll-behavior:smooth}
 <!-- ============ LS ============ -->
 <section id="ls">
   <div class="eyebrow">7.7–7.8 · 作業第 3 題要用</div>
-  <h2>自旋–軌道耦合與角動量相加</h2>
-  <h3>先懂「為什麼要把 L 和 S 加起來」</h3>
-  <p>站在電子身上看，是原子核繞著電子轉，等於一個電流圈，在電子位置產生磁場（例 7.3 估出氫 2p 大約 0.4 T）。電子的自旋磁矩在這個磁場裡有能量 \(\pm\mu_B B\)，所以 2p 分成兩個能階。這就是開頭那條 656.3 nm 分成兩條的原因，叫<b>自旋–軌道耦合</b>。</p>
-  <p>因為 L 和 S 互相作用，各自不再守恆，守恆的是它們的和，<b>總角動量</b> \(\mathbf J=\mathbf L+\mathbf S\)。</p>
+  <h2>角動量相加</h2>
+  <div class="tldr"><span class="t">一句話版</span>兩個角動量相加，答案不是一個數，而是一串數：<b>從「相減」到「相加」，每次加 1</b>。例如 1 和 2 相加 → 1, 2, 3。</div>
 
-  <h3>量子力學的角動量加法規則（記這一條就夠）</h3>
-  <div class="formula">\[ \text{兩個角動量量子數 } a,\ b \text{ 相加，結果可以是：}\quad |a-b|,\ |a-b|+1,\ \dots,\ a+b \quad(\text{每次差 } 1) \]</div>
-  <p>大小用 \(\sqrt{X(X+1)}\,\hbar\)，z 分量用 \(M_X\hbar\)，\(M_X=-X,\dots,+X\)，共 \(2X+1\) 個。</p>
+  <h3>為什麼要相加？</h3>
+  <p>電子同時有「繞圈的角動量」（軌道，L）和「自帶的角動量」（自旋，S）。這兩個會互相影響（叫<b>自旋–軌道耦合</b>，開頭那條光譜線分成兩條就是它造成的）。互相影響之後，L 和 S 各自會一直變，只有它們的<b>總和 J</b> 保持固定。所以我們要會算總和。</p>
+
+  <h3>加法規則（整章最重要的工具）</h3>
+  <p>想像兩根箭頭，長度是 a 和 b：</p>
+  <ul>
+    <li>同方向放：總長最長，是 a + b</li>
+    <li>反方向放：總長最短，是 |a − b|</li>
+    <li>斜著放：介於中間。但量子力學只准你取中間的「整數步」</li>
+  </ul>
+  <div class="formula">\[ a \text{ 和 } b \text{ 相加的結果：}\quad |a-b|,\ \ |a-b|+1,\ \ \dots,\ \ a+b \]</div>
+  <div class="link">練習：3 和 1 相加 → 從 3−1=2 到 3+1=4 → <b>2, 3, 4</b>。½ 和 ½ 相加 → 從 0 到 1 → <b>0, 1</b>。</div>
+
+  <h3>兩個電子：三步驟食譜</h3>
+  <ol class="steps-list">
+    <li><b>加軌道：</b>l₁ 和 l₂ 相加，得到所有可能的 <b>L</b>。</li>
+    <li><b>加自旋：</b>兩個電子的自旋都是 ½，½ + ½ 永遠得到 <b>S = 0 或 1</b>。</li>
+    <li><b>加總和：</b>每一組 (L, S) 都算一次 L 和 S 相加，得到 J。最後把全部的 J 收集起來（重複的只寫一次）。</li>
+  </ol>
+  <p>課本例 7.5（l₁ = 1、l₂ = 2）：</p>
   <div class="tbl"><table>
-    <tr><th>情況</th><th>怎麼加</th><th>例子</th></tr>
-    <tr><td>單電子</td><td>\(j=l\pm\tfrac12\)</td><td>l=1 → j = 1/2, 3/2（例 7.4）</td></tr>
-    <tr><td>多電子 LS 耦合</td><td>先 \(\mathbf L=\sum\mathbf L_i\)，\(\mathbf S=\sum\mathbf S_i\)，再 \(\mathbf J=\mathbf L+\mathbf S\)</td><td>l₁=1, l₂=2 → L=1,2,3；S=0,1；J=0…4（例 7.5）</td></tr>
+    <tr><th>步驟</th><th>算式</th><th>結果</th></tr>
+    <tr><td>1. L</td><td>從 |1−2| 到 1+2</td><td>L = 1, 2, 3</td></tr>
+    <tr><td>2. S</td><td>½ + ½</td><td>S = 0, 1</td></tr>
+    <tr><td>3. J</td><td>L=1,S=0→1；L=1,S=1→0,1,2；L=2,S=0→2；L=2,S=1→1,2,3；L=3,S=0→3；L=3,S=1→2,3,4</td><td>J = 0, 1, 2, 3, 4</td></tr>
   </table></div>
-  <div class="note"><b>常見錯：</b>只寫 J 的最小和最大值。要對<b>每一組 (L, S)</b> 分別列出 J，最後取聯集。也別忘了兩個自旋 ½ 相加只能得到 S = 0 或 1。</div>
+  <div class="note"><b>常見錯：</b>只寫 J 的最小和最大值，或只算其中一組。第 3 步要<b>每一組 (L, S) 都算</b>。</div>
+
+  <details class="deep"><summary>想深入再看：單電子的 j、角動量的大小、自旋–軌道耦合的磁場</summary>
+    <p>單一電子：l 和 s=½ 相加，\(j=l\pm\tfrac12\)。例 7.4：l=1 → j = ½, 3/2。</p>
+    <p>量子數 X 對應的角動量大小是 \(\sqrt{X(X+1)}\,\hbar\)，z 分量是 \(M_X\hbar\)，\(M_X=-X,\dots,+X\)，共 \(2X+1\) 個。</p>
+    <p>例 7.3：站在電子上看，原子核繞著電子轉，像一圈電流，在電子位置產生約 0.4 T 的磁場（氫 2p）。自旋在這個磁場裡有 \(\pm\mu_BB\) 兩種能量，所以 2p 分成兩個能階。</p>
+  </details>
 
   <div class="box" id="tool-ls">
     <div class="hd"><span class="k">互動</span>兩電子 LS 耦合計算器</div>
@@ -350,20 +437,27 @@ html{scroll-behavior:smooth}
 <!-- ============ TERM ============ -->
 <section id="term">
   <div class="eyebrow">7.8 · 作業第 4 題要用</div>
-  <h2>項符號 Term symbol</h2>
-  <p>把一個原子狀態的 S、L、J 壓縮成一個符號：</p>
-  <div class="formula" style="text-align:center">\[ n\,^{2S+1}L_J \]</div>
-  <ul>
-    <li><b>左上角</b> 2S+1：多重度（multiplicity）。<b>要反推 S = (左上 − 1)/2</b>。</li>
-    <li><b>中間字母</b>：L 的值，用大寫字母：S P D F G H … 對應 L = 0 1 2 3 4 5 …（跟 s p d f 一樣，F 之後照字母順序 G H I，跳過 J）。</li>
-    <li><b>右下角</b>：J。</li>
-  </ul>
-  <div class="tbl"><table>
-    <tr><th>字母</th><td>S</td><td>P</td><td>D</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
-    <tr><th>L</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-  </table></div>
-  <p><b>檢查合不合法：</b>J 一定要落在 |L−S| 到 L+S 之間（例 7.7：²P<sub>5/2</sub> 不存在，因為 S=½、L=1，J 最多 3/2）。另外 2S+1 是奇數時 J 是整數，偶數時 J 是半整數。</p>
-  <div class="link">例 7.6：鈉基態 3²S<sub>1/2</sub>：n=3，2S+1=2 → S=½，S → L=0，J=½。</div>
+  <h2>項符號</h2>
+  <div class="tldr"><span class="t">一句話版</span>項符號是把 S、L、J 三個數字寫成一個縮寫，例如 ³P₂。<b>左上 → S，中間字母 → L，右下 → J。</b></div>
+
+  <div class="formula" style="text-align:center">\[ ^{2S+1}L_J \]</div>
+
+  <h3>讀法：三步驟</h3>
+  <ol class="steps-list">
+    <li><b>左上的數字 = 2S+1。</b>所以 S = (左上 − 1) ÷ 2。左上是 3 → S = 1；左上是 2 → S = ½。</li>
+    <li><b>中間的字母換成數字，就是 L：</b>
+      <div class="tbl"><table>
+        <tr><th>字母</th><td>S</td><td>P</td><td>D</td><td>F</td><td>G</td><td>H</td></tr>
+        <tr><th>L</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      </table></div>
+      （前四個跟 s p d f 一樣，F 之後照字母順序 G、H。注意中間字母 S 是「L=0」，跟自旋 S 不是同一個東西。）</li>
+    <li><b>右下角就是 J。</b></li>
+  </ol>
+  <div class="link"><b>做一次：³P₂</b><br>左上 3 = 2S+1 → S = 1；字母 P → L = 1；右下 → J = 2。</div>
+
+  <h3>怎麼判斷一個項符號合不合法</h3>
+  <p>J 是 L 和 S 相加的結果，所以 J 一定要在 <b>|L − S| 到 L + S</b> 之間（就是上一段的加法規則）。</p>
+  <p>例 7.7：²P<sub>5/2</sub> 存在嗎？S = ½、L = 1，J 只能是 ½ 或 3/2。5/2 太大，<b>不存在</b>。</p>
 
   <div class="box" id="tool-term">
     <div class="hd"><span class="k">互動</span>項符號解碼練習（無限題）</div>
@@ -396,15 +490,32 @@ html{scroll-behavior:smooth}
 <!-- ============ LANDE ============ -->
 <section id="lande">
   <div class="eyebrow">7.8 + 6 章塞曼效應 · 作業第 5 題要用</div>
-  <h2>朗德 g 因子與異常塞曼效應</h2>
-  <p>這題是作業裡最難的，我們拆成三個想法。</p>
+  <h2>朗德 g 因子</h2>
+  <div class="tldr"><span class="t">一句話版</span>g 因子是一個「放大倍率」，告訴你原子放進磁場後，能階分得多開。只有軌道時 g = 1，只有自旋時 g = 2，兩種都有就介於中間，用公式算。</div>
 
-  <h3>想法 1：兩種磁矩的「比例」不一樣</h3>
-  <div class="formula">\[ \boldsymbol\mu_L=-\frac{e}{2m}\mathbf L,\qquad \boldsymbol\mu_S=-\frac{e}{m}\mathbf S \;\;(\text{多 2 倍}) \]</div>
-  <p>如果兩個係數一樣，總磁矩就會乖乖跟 J 同方向。但自旋那份多了 2 倍，所以總磁矩 \(\boldsymbol\mu=\boldsymbol\mu_L+\boldsymbol\mu_S\) <b>不平行</b> J。</p>
+  <h3>先回想第六章</h3>
+  <p>正常塞曼效應：只有軌道角動量的原子放進磁場，分成好幾條能階，間距都是 \(\mu_B B\)。用這章的話說，就是 <b>g = 1</b>。</p>
 
-  <h3>想法 2：時間平均只剩沿著 J 的分量</h3>
-  <p>L 和 S 都繞著 J 快速進動（像陀螺），總磁矩也跟著繞。垂直 J 的部分轉一圈平均掉了，<b>只剩沿著 J 的投影</b>，這就是 \(\mu_J\)：</p>
+  <h3>加上自旋之後哪裡不一樣？</h3>
+  <p>自旋的磁性「特別強」：同樣大小的角動量，自旋產生的磁性是軌道的 <b>2 倍</b>。現在原子同時有軌道和自旋，總磁性就是「1 倍」和「2 倍」的混合，混合比例看 L 和 S 各佔多少。這個混合後的倍率就是 g<sub>J</sub>：</p>
+  <div class="formula">\[ g_J=1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)} \]</div>
+  <p>不用背推導，只要會代數字。檢查一下：S = 0 時分子 J(J+1) − L(L+1) = 0（因為 J = L），g = 1；L = 0 時 g = 2。跟上面說的一樣。</p>
+
+  <h3>放進磁場：照著做（作業 5(b)）</h3>
+  <ol class="steps-list">
+    <li><b>算 g<sub>J</sub>：</b>把 J、L、S 代進公式。</li>
+    <li><b>數有幾條：</b>M<sub>J</sub> 從 −J 到 +J，每次加 1，共 <b>2J + 1</b> 條能階。</li>
+    <li><b>算能量：</b>每條能階 \(U=M_J\,g_J\,\mu_B B\)，相鄰兩條差 \(\Delta E=g_J\,\mu_B B\)。</li>
+  </ol>
+  <div class="link"><b>做一次：³P₂</b>（S = 1, L = 1, J = 2）<br>
+    g = 1 + (2·3 − 1·2 + 1·2) / (2·2·3) = 1 + 6/12 = <b>3/2</b><br>
+    能階數 = 2·2 + 1 = <b>5</b>（M<sub>J</sub> = −2, −1, 0, 1, 2），間距 = <b>1.5 μ<sub>B</sub>B</b></div>
+  <p>不同狀態的 g 不一樣，所以躍遷前後兩個能階分得不一樣開，光譜線就不只三條。這就是投影片一開始說的<b>異常塞曼效應</b>。</p>
+
+  <h3>這個公式怎麼來的（作業 5(a) 要推）</h3>
+  <p>只需要三個想法，詳細步驟在 <a href="#hw5">作業第 5 題</a>的提示裡。</p>
+  <p><b>想法 1：</b>自旋的磁性多 2 倍：\(\mu_L=\frac{e}{2m}L\)，\(\mu_S=\frac{e}{m}S\)。所以總磁性的方向會跟 J 歪一點，不是剛好平行。</p>
+  <p><b>想法 2：</b>L 和 S 會繞著 J 一直轉（像陀螺），歪掉的部分轉一圈平均起來抵消，<b>只剩沿著 J 方向的部分</b>：</p>
   <div class="formula">\[ \mu_J=\mu_L\cos\theta_1+\mu_S\cos\theta_2 \]</div>
   <div class="svgbox"><svg viewBox="0 0 520 260" width="100%" style="max-width:520px" role="img" aria-label="向量三角形 J = L + S，θ1 是 L 與 J 夾角，θ2 是 S 與 J 夾角">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker>
@@ -428,17 +539,8 @@ html{scroll-behavior:smooth}
     <text x="270" y="176" fill="var(--accent)" font-size="13">μ_L ∝ L 往 J 投影 L cosθ₁</text>
     <text x="270" y="202" fill="var(--amber)" font-size="13">μ_S ∝ 2·S cosθ₂（自旋 ×2）</text>
   </svg></div>
-  <p>（圖上沒畫負號；μ 全部跟角動量反向，大小的計算不受影響。）</p>
-
-  <h3>想法 3：把 cos 換掉，再代入量子化的大小</h3>
-  <p>用餘弦定理把 cosθ 換成 L、S、J，然後用 \(L^2=L(L+1)\hbar^2\) 之類的量子化大小代入，就會得到作業給的式子：</p>
-  <div class="formula">\[ \mu_J=g_J\,\mu_B\sqrt{J(J+1)},\qquad g_J=1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)} \]</div>
-  <p>完整推導放在 <a href="#hw5">作業第 5 題</a>的分層提示裡，先自己試。</p>
-  <div class="link"><b>檢查直覺：</b>純軌道（S=0, J=L）→ g = 1，回到第六章的正常塞曼效應。純自旋（L=0, J=S）→ g = 2，回到自旋的 2 倍。</div>
-
-  <h3>放進弱磁場：能階分裂</h3>
-  <div class="formula">\[ U = M_J\,g_J\,\mu_B B,\qquad M_J=-J,\,-J+1,\,\dots,\,J\ \ (2J+1 \text{ 個}),\qquad \Delta E_{\text{相鄰}}=g_J\mu_B B \]</div>
-  <p>不同狀態的 g 不一樣，所以上下能階分裂的間距不同，光譜線就不再只是三條，這就是<b>異常塞曼效應</b>。</p>
+  <p class="cap">（圖上沒畫負號。電子的磁矩跟角動量反方向，但算大小時不影響。）</p>
+  <p><b>想法 3：</b>L、S、J 三根箭頭圍成一個三角形。高中學的<b>餘弦定理</b>可以把 cosθ 換成三邊長度，再把長度換成 \(\sqrt{L(L+1)}\hbar\) 這種量子化的大小，整理後就得到 \(\mu_J=g_J\,\mu_B\sqrt{J(J+1)}\)。</p>
 
   <div class="box" id="tool-lande">
     <div class="hd"><span class="k">互動</span>朗德 g 因子計算器 + 塞曼分裂</div>
