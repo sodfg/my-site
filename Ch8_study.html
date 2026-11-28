@@ -1,0 +1,808 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分子 Ch8 學習站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky chapter rail on the left (top strip on phones), one reading column; each section = 白話 → 公式 → 換你講 → 小測驗 */
+:root{
+  --bg:#f5f4ed; --surface:#fbfaf6; --ink:#2b2a26; --muted:#6b675c; --line:#e2ddd0;
+  --accent:#c15f3c; --accent-soft:#f3e3da;
+  --amber:#86691c; --amber-soft:#f1ead3;
+  --good:#3f7a4a; --good-soft:#e3eedd; --bad:#b0402b; --bad-soft:#f6e1da;
+  --strip:#1f1e1b;
+  --f-display:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --f-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.rail .brand{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:10px;letter-spacing:.02em}
+nav.rail a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.rail a:hover{background:var(--accent-soft);color:var(--ink)}
+nav.rail a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+nav.rail a.done .dot{background:var(--good);border-color:var(--good)}
+nav.rail a .hwtag{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--amber)}
+nav.rail .prog{margin-top:14px;font-size:12px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+h2{font-size:26px;margin:0 0 4px}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{padding-top:56px;scroll-margin-top:16px}
+section+section{border-top:1px solid var(--line);margin-top:48px}
+.lead{color:var(--muted);font-size:17px}
+.strip{background:var(--strip);border-radius:8px;height:64px;position:relative;margin:22px 0 6px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;width:2px;background:#ff5a4e;box-shadow:0 0 12px #ff5a4e}
+.strip span{position:absolute;bottom:6px;font-family:var(--f-mono);font-size:11px;color:#c9cbe0}
+.cap{font-size:13px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.map a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.map a b{font-family:var(--f-mono);color:var(--amber);font-size:13px;display:block}
+.map a small{color:var(--muted);font-size:13px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+.formula .tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);float:right}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.tbl{overflow-x:auto;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.link{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+/* tool + feynman + quiz blocks */
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px 18px;margin:22px 0}
+.box>.hd{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;margin-bottom:10px}
+.box>.hd .k{font-family:var(--f-mono);font-size:11px;font-weight:400;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.box.feyn>.hd .k{background:var(--amber-soft);color:var(--amber)}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{width:100%;min-height:96px;resize:vertical}
+input[type=text],input[type=number]{width:110px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;padding:7px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.row label{font-size:14px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.checks input{margin-top:6px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .stem{font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{margin-top:8px;font-size:15px;padding:8px 12px;border-radius:6px}
+.fb.ok{background:var(--good-soft);color:var(--ink)}
+.fb.no{background:var(--bad-soft);color:var(--ink)}
+.out{font-family:var(--f-mono);font-size:14px;margin-top:10px;line-height:1.9;overflow-x:auto}
+.out b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--f-mono);font-size:13px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+.chip.outer{border-color:var(--amber);background:var(--amber-soft)}
+.svgbox{overflow-x:auto}
+svg text{font-family:var(--f-mono)}
+/* homework */
+.hw{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:22px 0;overflow:hidden}
+.hw .top{padding:14px 18px;border-bottom:1px solid var(--line)}
+.hw .top .no{font-family:var(--f-mono);color:var(--amber);font-size:13px}
+.hw .steps{padding:6px 18px 16px}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step:first-child{border-top:0}
+.step .sh{display:flex;align-items:center;gap:10px}
+.step .sh span{font-size:14px;color:var(--muted)}
+.step .body{margin-top:8px}
+.ok-t{color:var(--good);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.tldr{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:14px 0 20px;font-size:16.5px}
+.tldr .t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:2px;font-weight:600}
+details.deep{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:18px 0;background:var(--surface)}
+details.deep summary{cursor:pointer;font-weight:500;color:var(--muted)}
+details.deep[open] summary{margin-bottom:10px}
+ol.steps-list{counter-reset:s;list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:12px}
+ol.steps-list>li{counter-increment:s;position:relative;padding-left:40px}
+ol.steps-list>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;display:grid;place-items:center;font-family:var(--f-mono)}
+dl.gloss{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;margin:12px 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  nav.rail .brand,nav.rail .prog{display:none}
+  nav.rail a .hwtag{margin-left:4px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+/* chapter switcher + plots (Ch8/Ch9 additions) */
+nav.rail .chap{display:flex;gap:4px;margin-bottom:12px}
+nav.rail .chap a{padding:3px 8px;border:1px solid var(--line);border-radius:5px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+nav.rail .chap a.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.plot{width:100%;max-width:560px;display:block}
+.plot .ax{stroke:var(--muted);stroke-width:1}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot text{fill:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+input[type=range]{accent-color:var(--accent)}
+.exam-tag{font-family:var(--f-mono);font-size:11px;color:var(--bad);margin-left:6px}
+@media (max-width:860px){nav.rail .chap{margin:0 8px 0 0}}
+ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+<nav class="rail" id="rail">
+  <div class="chap"><a href="Ch7_study.html">Ch7</a><a href="Ch8_study.html" class="on">Ch8</a><a href="Ch9_study.html">Ch9</a></div>
+  <div class="brand">Ch8 分子</div>
+  <a href="#start" data-sec="start"><span class="dot"></span>怎麼用這頁</a>
+  <a href="#bond" data-sec="bond"><span class="dot"></span>鍵結與對稱<span class="hwtag">HW1</span></a>
+  <a href="#h2" data-sec="h2"><span class="dot"></span>H₂⁺ 與 H₂<span class="hwtag">HW1</span></a>
+  <a href="#complex" data-sec="complex"><span class="dot"></span>複雜分子</a>
+  <a href="#rot" data-sec="rot"><span class="dot"></span>轉動能階<span class="hwtag">HW2·3</span></a>
+  <a href="#vib" data-sec="vib"><span class="dot"></span>振動能階<span class="hwtag">HW4·5</span></a>
+  <a href="#elec" data-sec="elec"><span class="dot"></span>螢光與磷光</a>
+  <a href="#hw" data-sec="hw"><span class="dot"></span>作業 8 實戰</a>
+  <a href="#exam" data-sec="exam"><span class="dot"></span>考古題</a>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 6</span><div class="bar"><i id="progBar"></i></div></div>
+</nav>
+
+<main>
+<!-- ============ START ============ -->
+<section id="start" style="padding-top:8px">
+  <div class="eyebrow">Modern Physics EE3015 · Chapter 8</div>
+  <h1>分子：兩顆原子靠近之後，會發生什麼事</h1>
+  <p class="lead">第七章處理一顆原子裡的很多電子。這一章把兩顆（或更多）原子放在一起：電子要怎麼分配，原子才會黏住？黏住之後，整個分子還能<b>轉</b>、能<b>振動</b>，這兩種運動也都是量子化的，各自對應一段光譜。</p>
+  <div class="strip" aria-label="分子三種能階對應的光譜區：微波、紅外、可見紫外">
+    <i style="left:12%;background:#7aa7ff;box-shadow:0 0 12px #7aa7ff"></i><i style="left:46%;background:#ff7a4e;box-shadow:0 0 12px #ff7a4e"></i><i style="left:82%;background:#c58bff;box-shadow:0 0 12px #c58bff"></i>
+    <span style="left:8px">轉動·微波</span><span style="left:38%">振動·紅外</span><span style="right:8px">電子·可見/UV</span>
+  </div>
+  <p class="cap">同一顆分子有三層能階，能量差一層比一層大約 100 倍。這張圖整章都會用到。</p>
+
+  <h3>這頁怎麼用（費曼學習法）</h3>
+  <ol>
+    <li><b>一句話版</b>：先看淺橘底那一句，懂了再往下。</li>
+    <li><b>白話講解 + 公式卡</b>：公式只放作業和考試真的會用到的。</li>
+    <li><b>換你講</b>：用自己的話打出來，再按「對照重點」勾出有講到的。全勾完左邊的點變綠。</li>
+    <li><b>小測驗 / 互動工具</b>：馬上檢查自己。</li>
+  </ol>
+  <p>最後兩段是 <a href="#hw">作業 8</a> 和 <a href="#exam">期末考古題</a>，都是分層提示，先自己算，卡住再一層一層打開。</p>
+
+  <h3>開始前：五個名詞</h3>
+  <dl class="gloss">
+    <dt>鍵結能</dt><dd>把分子拆回分開的原子需要的能量。越大越難拆。H₂ 是 4.5 eV。</dd>
+    <dt>縮減質量 m′</dt><dd>兩顆東西一起轉或一起振動時，可以假裝成「一顆質量 \(m'=\frac{m_1m_2}{m_1+m_2}\) 的東西」在動。H₂ 的 m′ 是一顆氫原子質量的一半。</dd>
+    <dt>轉動慣量 I</dt><dd>「轉動版的質量」：越大越難轉快。雙原子分子 \(I=m'R^2\)，R 是鍵長。</dd>
+    <dt>諧振子</dt><dd>彈簧上的質點。第五章算過它的量子版：能量 \((\upsilon+\tfrac12)\hbar\omega\)，間距固定、最低能量不是 0。</dd>
+    <dt>選擇規則</dt><dd>哪些躍遷「准許」放光。轉動 \(\Delta J=\pm1\)，振動 \(\Delta\upsilon=\pm1\)，電子態 \(\Delta S=0\)。</dd>
+  </dl>
+  <div class="link"><b>和前面章節的連結：</b>本章用到三個舊工具。第五章的<b>箱中粒子與諧振子</b>、第六章的<b>角動量量子化</b> \(\sqrt{l(l+1)}\hbar\)、第七章的<b>對稱/反對稱波函數與包立原理</b>。看到它們就回想一下。</div>
+
+  <h3>作業對應地圖</h3>
+  <div class="map">
+    <a href="#h2"><b>HW 1</b>H₂⁺ 中間放多少負電荷，鍵結能一樣<br><small>8.3 H₂⁺ 分子離子</small></a>
+    <a href="#rot"><b>HW 2</b>H₂、D₂ 最低四個轉動能量<br><small>8.6 轉動能階</small></a>
+    <a href="#rot"><b>HW 3</b>轉動的對應原理<br><small>8.6 + 第四章 4.6</small></a>
+    <a href="#vib"><b>HW 4</b>H₂ 當諧振子：能量、解離量子數<br><small>8.7 振動能階</small></a>
+    <a href="#vib"><b>HW 5</b>NaCl 振動間距 → 力常數<br><small>8.7 振動能階</small></a>
+  </div>
+  <div class="note">截止日 <b>2026/12/5</b>，上傳 NTU Cool，檔名 <code>學號_hw8.pdf</code>，要寫推導過程。</div>
+</section>
+
+<!-- ============ BOND ============ -->
+<section id="bond">
+  <div class="eyebrow">8.1–8.2 · 鍵是怎麼形成的</div>
+  <h2>鍵結與波函數的對稱</h2>
+  <div class="tldr"><span class="t">一句話版</span>兩顆原子會黏住，是因為電子<b>花比較多時間待在兩個原子核中間</b>，同時吸住兩邊。要做到這件事，兩個原子的波函數必須「同號相加」（對稱）；「異號相減」（反對稱）的話，中間的電子反而變少，黏不住。</div>
+
+  <h3>兩種鍵</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>共價鍵 covalent</th><th>離子鍵 ionic</th></tr>
+    <tr><td>電子怎麼了</td><td>兩邊<b>共用</b>一對（或多對）電子</td><td>一邊把電子<b>送給</b>另一邊</td></tr>
+    <tr><td>吸力來源</td><td>中間的電子同時吸兩個原子核</td><td>正離子和負離子互相吸</td></tr>
+    <tr><td>例子</td><td>H₂、H₂O、CH₄</td><td>NaCl（Na⁺ Cl⁻）</td></tr>
+  </table></div>
+  <p>還有第三種結果：<b>不成鍵</b>（例如兩個 He 靠近，什麼都不會發生）。</p>
+
+  <h3>用量子力學看：一道牆隔開的兩個箱子</h3>
+  <ol class="steps-list">
+    <li><b>把每個原子核想成一個箱子。</b>電子在箱子裡有駐波（第五章箱中粒子）。兩個原子核之間的位能有一道「牆」，但牆不是無限高，電子可以穿隧過去。</li>
+    <li><b>兩個箱子的波函數可以兩種方式合起來。</b>同號相加 \(\psi_S=\psi_1+\psi_2\)（對稱），或異號相減 \(\psi_A=\psi_1-\psi_2\)（反對稱）。</li>
+    <li><b>對稱：中間電子多。</b>兩個波在中間疊加變大，\(|\psi_S|^2\) 在兩核之間很大，電子吸住兩邊 → 能量變低 → <b>成鍵</b>。</li>
+    <li><b>反對稱：中間有節點。</b>兩個波在正中間抵消成 0，電子都跑到外側，沒東西把兩核拉在一起 → <b>不成鍵</b>。</li>
+    <li><b>極端想像（R→0）。</b>把兩個質子壓在一起變成 He⁺：對稱態變成 He⁺ 的 1s（能量低），反對稱態變成 He⁺ 的 2p（能量高）。這是課本圖 8.5、8.6 的 (e)。</li>
+  </ol>
+  <div class="formula">\[ \psi_S=\psi_{1s}(\text{核 A})+\psi_{1s}(\text{核 B})\ \Rightarrow\ \text{成鍵},\qquad \psi_A=\psi_{1s}(\text{A})-\psi_{1s}(\text{B})\ \Rightarrow\ \text{不成鍵} \]</div>
+
+  <div class="box feyn" data-feyn="bond">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼兩個氫原子的波函數同號相加會成鍵，異號相減就不會？」</p>
+    <textarea id="fy-bond" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="bond">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">鍵結靠的是電子在兩核之間出現的機率比較高，同時吸住兩個核</label></li>
+      <li><label><input type="checkbox">對稱組合 \(\psi_1+\psi_2\) 在中間疊加變大</label></li>
+      <li><label><input type="checkbox">反對稱組合 \(\psi_1-\psi_2\) 在正中間有節點（機率 0）</label></li>
+      <li><label><input type="checkbox">所以對稱態能量有極小值（穩定），反對稱態沒有</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>鍵結</div><div data-quiz="bond"></div></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section id="h2">
+  <div class="eyebrow">8.3–8.4 · 作業第 1 題要用</div>
+  <h2>H₂⁺ 分子離子與 H₂ 分子</h2>
+  <div class="tldr"><span class="t">一句話版</span>H₂⁺ = 兩個質子 + 一個電子。總能量 = 電子能量 + 兩質子互斥的位能 \(\frac{e^2}{4\pi\varepsilon_0R}\)。兩者加起來在 R = 0.106 nm 有最低點，深 2.65 eV，那就是鍵。</div>
+
+  <h3>H₂⁺：一個電子撐起整個分子</h3>
+  <ol class="steps-list">
+    <li><b>兩個端點先記住。</b>R 很大時就是一顆氫原子加一顆孤單質子，電子能量 −13.6 eV。R→0 時變成 He⁺，電子能量 \(-13.6\times Z^2=-54.4\) eV。</li>
+    <li><b>電子的能量隨 R 變小而下降</b>（對稱態），對分子有利。</li>
+    <li><b>但質子互相排斥。</b>位能 \(U_p=\frac{e^2}{4\pi\varepsilon_0R}\)，R 越小越大。</li>
+    <li><b>兩者相加有一個谷底。</b>平衡距離 R = 0.106 nm，鍵結能 2.65 eV。反對稱態加起來沒有谷底（課本圖 8.7）。</li>
+  </ol>
+  <div class="formula"><span class="tag">(8.1)</span>\[ U_p=\frac{e^2}{4\pi\varepsilon_0R},\qquad \frac{e^2}{4\pi\varepsilon_0}=1.44\ \text{eV·nm} \]</div>
+  <div class="link"><b>好用的數字：</b>\(e^2/4\pi\varepsilon_0=1.44\) eV·nm。所以 R = 0.106 nm 時兩質子的互斥能 = 1.44/0.106 ≈ 13.6 eV。作業第 1 題會直接用到。</div>
+
+  <h3>H₂：多一個電子，為什麼不是兩倍強？</h3>
+  <ol class="steps-list">
+    <li><b>兩個電子都想住在中間的對稱軌道。</b>空間部分對稱 → 依照第七章，總波函數要反對稱，所以<b>自旋部分要反對稱：兩個自旋反平行</b>（S = 0）。這就是包立原理。</li>
+    <li><b>自旋平行會怎樣？</b>空間部分就得反對稱，電子不在中間，兩個 H 只會互相排斥（課本圖 8.8 上面那條線）。</li>
+    <li><b>鍵結能 4.5 eV，比 2 × 2.65 = 5.3 eV 小。</b>因為兩個電子之間也會互斥，扣掉一些。（投影片寫 2.56 是筆誤，H₂⁺ 是 2.65 eV。）</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th></th><th>H₂⁺</th><th>H₂</th></tr>
+    <tr><td>電子數</td><td>1</td><td>2（自旋反平行）</td></tr>
+    <tr><td>鍵長</td><td>0.106 nm</td><td>0.074 nm</td></tr>
+    <tr><td>鍵結能</td><td>2.65 eV</td><td>4.5 eV</td></tr>
+  </table></div>
+  <div class="note"><b>伏筆：</b>「為什麼兩個電子的總波函數一定要反對稱」是期末考兩年都考的題目。答法就是第七章那段：把兩個電子放進同一狀態，\(\psi_A\) 兩項相消變 0。第九章的費米–狄拉克統計也是從這裡來。</div>
+
+  <div class="box feyn" data-feyn="h2">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「H₂⁺ 為什麼會有一個最穩定的距離？H₂ 的兩個電子自旋為什麼要反平行？」</p>
+    <textarea id="fy-h2"></textarea>
+    <div class="row"><button class="ghost" data-reveal="h2">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">R 變小，電子的能量下降（−13.6 → −54.4 eV），有利成鍵</label></li>
+      <li><label><input type="checkbox">R 變小，質子互斥 \(e^2/4\pi\varepsilon_0R\) 變大，不利成鍵</label></li>
+      <li><label><input type="checkbox">兩者相加在 R = 0.106 nm 有最低點，深 2.65 eV</label></li>
+      <li><label><input type="checkbox">H₂ 兩電子都在對稱空間軌道 → 總波函數反對稱 → 自旋反平行</label></li>
+      <li><label><input type="checkbox">鍵結能 4.5 eV 小於 2×2.65，因為電子之間互斥</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>H₂⁺ 與 H₂</div><div data-quiz="h2"></div></div>
+</section>
+
+<!-- ============ COMPLEX ============ -->
+<section id="complex">
+  <div class="eyebrow">8.5 · 作業沒考，觀念題可能出現</div>
+  <h2>複雜分子：形狀從軌道來</h2>
+  <div class="tldr"><span class="t">一句話版</span>分子的形狀由外層電子的軌道決定。兩個軌道重疊就形成一個鍵；沿著兩核連線重疊叫 σ 鍵，從側面重疊叫 π 鍵。</div>
+  <div class="tbl"><table>
+    <tr><th>名詞</th><th>白話</th><th>例子</th></tr>
+    <tr><td>σ 鍵</td><td>兩個軌道「頭對頭」沿連線重疊，很穩</td><td>ssσ（H₂）、spσ（H₂O）、ppσ</td></tr>
+    <tr><td>π 鍵</td><td>兩個 p 軌道「肩並肩」從側面重疊</td><td>乙烯 C=C 的第二個鍵</td></tr>
+    <tr><td>sp³ 混成</td><td>1 個 s + 3 個 p 混成 4 個一樣的軌道，指向四面體頂點（109.5°）</td><td>CH₄ 甲烷</td></tr>
+    <tr><td>sp² 混成</td><td>1 個 s + 2 個 p 混成 3 個，在同一平面互成 120°，剩一個 p 拿去做 π 鍵</td><td>乙烯 C₂H₄、苯</td></tr>
+    <tr><td>非定域電子</td><td>苯的 6 個 p 電子不屬於任何一個鍵，繞著整個環跑</td><td>苯 C₆H₆</td></tr>
+  </table></div>
+  <div class="link"><b>H₂O 為什麼是 104.5°？</b>O 用兩個 p 軌道（p<sub>x</sub>、p<sub>y</sub>，本來互相 90°）各接一個 H。兩個 H 帶一點正電互相推開，角度被撐大到 104.5°。</div>
+  <div class="box feyn" data-feyn="complex">
+    <div class="hd"><span class="k">換你講</span>快速自我檢查</div>
+    <p>「σ 鍵和 π 鍵差在哪？為什麼甲烷的四個鍵一模一樣？」</p>
+    <textarea id="fy-complex"></textarea>
+    <div class="row"><button class="ghost" data-reveal="complex">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">σ：沿兩核連線重疊；π：兩個平行 p 軌道從側面重疊</label></li>
+      <li><label><input type="checkbox">C 的 2s 和三個 2p 混成四個等價的 sp³ 軌道</label></li>
+      <li><label><input type="checkbox">四個 sp³ 軌道指向四面體頂點，所以四個 C–H 鍵等價、夾角 109.5°</label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ROT ============ -->
+<section id="rot">
+  <div class="eyebrow">8.6 · 作業第 2、3 題要用</div>
+  <h2>轉動能階</h2>
+  <div class="tldr"><span class="t">一句話版</span>把雙原子分子當成一根會轉的啞鈴。角動量跟第六章一樣量子化 \(L=\sqrt{J(J+1)}\hbar\)，所以轉動能量 \(E_J=\frac{J(J+1)\hbar^2}{2I}\)，只能一階一階跳，每次 \(\Delta J=\pm1\)，對應微波。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>兩顆球繞質心轉。</b>轉動慣量 \(I=m_1r_1^2+m_2r_2^2\)，質心條件 \(m_1r_1=m_2r_2\)。</li>
+    <li><b>化簡成一顆球。</b>代進去整理，得到 \(I=m'R^2\)，\(m'\) 是縮減質量，R 是鍵長。你只要記這一行。</li>
+    <li><b>古典轉動能 \(E=\frac12I\omega^2=\frac{L^2}{2I}\)。</b>把 L 換成量子版 \(\sqrt{J(J+1)}\hbar\)。</li>
+    <li><b>能階間距越來越大。</b>J = 0, 1, 2, 3 的能量正比於 0, 2, 6, 12, 20 …。J = 0 是不轉，「最低的非零轉動能」是 J = 1。</li>
+    <li><b>放光：只能跳一階。</b>J → J+1 吸收的頻率 \(\nu=\frac{\hbar}{2\pi I}(J+1)\)。所以轉動光譜是一排<b>等間距</b>的線（間距 \(\hbar/2\pi I\)）。</li>
+  </ol>
+  <div class="formula"><span class="tag">(8.5)(8.6)</span>\[ I=m'R^2,\qquad m'=\frac{m_1m_2}{m_1+m_2} \]</div>
+  <div class="formula"><span class="tag">(8.9)</span>\[ E_J=\frac{J(J+1)\hbar^2}{2I},\qquad J=0,1,2,\dots \]</div>
+  <div class="formula"><span class="tag">(8.10)(8.11)</span>\[ \Delta J=\pm1,\qquad \nu_{J\to J+1}=\frac{\hbar}{2\pi I}(J+1) \]</div>
+  <div class="link"><b>例 8.1、8.2（CO）：</b>m′ = 1.14×10⁻²⁶ kg，R = 0.113 nm → I = 1.46×10⁻⁴⁶ kg·m²，E₁ = ħ²/I = 4.76×10⁻⁴ eV。室溫 kT ≈ 0.026 eV 比它大很多，所以<b>室溫下大部分分子都在轉</b>。反過來量到 J=0→1 線在 1.15×10¹¹ Hz，就能算出鍵長。</div>
+  <div class="note"><b>常見陷阱：</b>(1) m′ 要用<b>縮減質量</b>，不是總質量。H₂ 的 m′ = m<sub>H</sub>/2。(2) 「最低非零」是 J = 1，不是 J = 0。(3) J = 1 時 \(J(J+1)=2\)，所以 \(E_1=\hbar^2/I\)，不是 \(\hbar^2/2I\)。</div>
+
+  <div class="box" id="tool-mol">
+    <div class="hd"><span class="k">互動</span>分子能階計算器（轉動 + 振動）</div>
+    <div class="row"><label for="molSel">分子</label><select id="molSel"></select></div>
+    <div class="row">
+      <label for="mA">m₁ (u)</label><input type="number" id="mA" step="any">
+      <label for="mB">m₂ (u)</label><input type="number" id="mB" step="any">
+      <label for="mR">R (nm)</label><input type="number" id="mR" step="any">
+      <label for="mK">k (N/m)</label><input type="number" id="mK" step="any">
+    </div>
+    <div class="out" id="molOut"></div>
+    <div class="svgbox"><svg id="molSvg" class="plot" role="img" aria-label="振動能階與轉動子能階示意"></svg></div>
+    <p class="cap">圖：左邊是 υ = 0、1 兩個振動能階，每個上面疊著轉動子能階（真實比例：轉動間距通常小到看不見，所以這裡把轉動放大畫）。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="rot">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「轉動能量為什麼是 \(J(J+1)\hbar^2/2I\)？為什麼轉動光譜是等間距的一排線？」</p>
+    <textarea id="fy-rot"></textarea>
+    <div class="row"><button class="ghost" data-reveal="rot">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">雙原子分子轉動 = 一顆 m′ 的質點在距離 R 轉，\(I=m'R^2\)</label></li>
+      <li><label><input type="checkbox">古典 \(E=L^2/2I\)，L 量子化成 \(\sqrt{J(J+1)}\hbar\)</label></li>
+      <li><label><input type="checkbox">選擇規則 \(\Delta J=\pm1\)</label></li>
+      <li><label><input type="checkbox">\(E_{J+1}-E_J=(J+1)\hbar^2/I\)，隨 J 線性增加，所以相鄰譜線頻率差固定</label></li>
+      <li><label><input type="checkbox">能量 ~10⁻³ eV，在微波；比室溫 kT 小，室溫下多數分子在轉</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>轉動</div><div data-quiz="rot"></div></div>
+</section>
+
+<!-- ============ VIB ============ -->
+<section id="vib">
+  <div class="eyebrow">8.7 · 作業第 4、5 題 + 考古題必考</div>
+  <h2>振動能階</h2>
+  <div class="tldr"><span class="t">一句話版</span>兩個原子之間的鍵像一根彈簧。只要振幅小，任何位能谷底都長得像拋物線，所以就是第五章的諧振子：\(E_\upsilon=(\upsilon+\tfrac12)\hbar\sqrt{k/m'}\)，等間距，最低還有零點能。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>位能曲線有一個谷底。</b>R 太近互斥、太遠吸引，中間 R₀ 最低（課本圖 8.18）。</li>
+    <li><b>谷底附近看起來像拋物線。</b>在 R₀ 做泰勒展開：\[U(R)=U(R_0)+U'(R_0)(R-R_0)+\tfrac12U''(R_0)(R-R_0)^2+\dots\]谷底斜率 \(U'(R_0)=0\)，振幅小時三次方以後可以丟掉，剩下 \(U_0+\frac12k(R-R_0)^2\)，<b>k 就是 \(U''(R_0)\)</b>。這就是考古題「為什麼小振動都能當諧振子」的完整答案。</li>
+    <li><b>兩顆球對彈。</b>兩端都會動，但可以等效成一顆 m′ 接在牆上的彈簧（圖 8.19）：\(\nu_0=\frac{1}{2\pi}\sqrt{k/m'}\)。</li>
+    <li><b>量子化。</b>套第五章結果：\(E_\upsilon=(\upsilon+\tfrac12)h\nu_0\)。間距固定 \(h\nu_0=\hbar\sqrt{k/m'}\)，最低 \(\tfrac12h\nu_0\) 不是 0（零點能）。</li>
+    <li><b>放光：\(\Delta\upsilon=\pm1\)。</b>所以純振動吸收只有一個頻率 \(\nu_0\)，在紅外。</li>
+    <li><b>能量 ~0.1 eV 比室溫 kT（0.026 eV）大。</b>所以室溫下幾乎所有分子都在 υ = 0。剛好和轉動相反。</li>
+  </ol>
+  <div class="formula"><span class="tag">(8.12)</span>\[ U\approx U_0+\tfrac12k(R-R_0)^2,\qquad k=\left.\frac{d^2U}{dR^2}\right|_{R_0} \]</div>
+  <div class="formula"><span class="tag">(8.15)(8.17)</span>\[ \nu_0=\frac{1}{2\pi}\sqrt{\frac{k}{m'}},\qquad E_\upsilon=\left(\upsilon+\tfrac12\right)\hbar\sqrt{\frac{k}{m'}},\quad \upsilon=0,1,2,\dots \]</div>
+  <div class="formula"><span class="tag">(8.18)</span>\[ \Delta\upsilon=\pm1\quad\Rightarrow\quad k=m'(2\pi\nu_0)^2 \]</div>
+  <div class="link"><b>例 8.3（CO）：</b>吸收 6.42×10¹³ Hz → \(k=m'(2\pi\nu)^2\approx1.85\times10^3\) N/m（m′ = 1.14×10⁻²⁶ kg），間距 \(h\nu=0.27\) eV。</div>
+
+  <h3>考古題的位能：Lennard-Jones</h3>
+  <p>考古題兩年都出：\(U(r)=U_0\left[\left(\frac ar\right)^{12}-2\left(\frac ar\right)^6\right]\)。拉下面的振幅，看拋物線近似在多大振幅開始失準。</p>
+  <div class="box" id="tool-lj">
+    <div class="hd"><span class="k">互動</span>Lennard-Jones 位能 vs 拋物線近似</div>
+    <div class="row"><label for="ljA">看的範圍 ±</label><input type="range" id="ljA" min="0.02" max="0.3" step="0.01" value="0.08" style="flex:1;min-width:160px"><span class="chip" id="ljAv"></span></div>
+    <svg id="ljSvg" class="plot" role="img" aria-label="Lennard-Jones 位能與拋物線近似"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>U(r) 真實</span><span><i style="background:var(--amber)"></i>½k(r−a)² − U₀</span></div>
+    <div class="out" id="ljOut"></div>
+  </div>
+
+  <div class="box feyn" data-feyn="vib">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
+    <p>「為什麼任何位能的小振動都可以近似成簡諧振子？振動能階長什麼樣？」</p>
+    <textarea id="fy-vib"></textarea>
+    <div class="row"><button class="ghost" data-reveal="vib">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">在平衡點 R₀ 做泰勒展開</label></li>
+      <li><label><input type="checkbox">平衡點一次導數 = 0（力為零），所以一次項消失</label></li>
+      <li><label><input type="checkbox">振幅小時高次項可忽略，剩 \(\frac12k(R-R_0)^2\)，\(k=U''(R_0)\)</label></li>
+      <li><label><input type="checkbox">量子化 \(E_\upsilon=(\upsilon+\frac12)\hbar\sqrt{k/m'}\)，等間距、有零點能</label></li>
+      <li><label><input type="checkbox">用的是縮減質量 m′；選擇規則 \(\Delta\upsilon=\pm1\)，紅外光</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>振動</div><div data-quiz="vib"></div></div>
+</section>
+
+<!-- ============ ELEC ============ -->
+<section id="elec">
+  <div class="eyebrow">8.8 · 期末考<b>每年都考</b></div>
+  <h2>電子光譜：螢光與磷光</h2>
+  <div class="tldr"><span class="t">一句話版</span>螢光：吸光跳上去，碰撞掉一點振動能，<b>馬上</b>放出顏色偏紅的光。磷光：中途溜進自旋不同的「三重態」，因為 \(\Delta S=0\) 規則不准它直接回去，所以<b>拖很久</b>才放光。</div>
+
+  <h3>螢光 fluorescence</h3>
+  <ol class="steps-list">
+    <li>分子在<b>單態</b>基態（S = 0）吸收光子，跳到激發電子態的某個較高振動能階。</li>
+    <li>和其他分子碰撞，把多的振動能量丟掉（不放光），掉到激發態的最低振動能階。</li>
+    <li>從那裡往下跳回基態，放出光子。因為先丟了一些能量，<b>放出的光頻率比吸收的低</b>（波長變長）。過程很快（~10⁻⁸ s）。</li>
+  </ol>
+  <h3>磷光 phosphorescence</h3>
+  <ol class="steps-list">
+    <li>一樣吸光跳到激發單態，碰撞往下掉。</li>
+    <li>剛好某個振動能階的能量和<b>三重態</b>（S = 1）的某一階一樣，分子就可能跨過去（非輻射）。</li>
+    <li>三重態要回單態基態得放光，但分子光譜的選擇規則是 \(\Delta S=0\)：<b>不同總自旋之間的輻射躍遷被禁止</b>。所以它卡在那裡很久（秒到小時），慢慢才放光。關燈後還會亮。</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th></th><th>螢光</th><th>磷光</th></tr>
+    <tr><td>放光的激發態</td><td>單態 singlet，S = 0</td><td>三重態 triplet，S = 1</td></tr>
+    <tr><td>躍遷</td><td>允許（\(\Delta S=0\)）</td><td>被禁止（\(\Delta S=1\)）</td></tr>
+    <tr><td>延遲</td><td>極短 ~10⁻⁸ s</td><td>長，秒~小時</td></tr>
+    <tr><td>放出頻率</td><td colspan="2">兩者都比吸收的頻率低（中間有能量被碰撞帶走）</td></tr>
+  </table></div>
+  <div class="link"><b>連到第七章：</b>氦原子的「仲氦/正氦」兩套能階彼此幾乎不躍遷，原因一樣是 \(\Delta S=0\)。</div>
+  <div class="note"><b>溫室效應補充（圖 8.22）：</b>分子要吸收紅外光，振動時電荷分布必須改變。CO₂ 的非對稱伸縮和彎曲會吸收（4.26 μm、15 μm），對稱伸縮不會。N₂、O₂ 振動時電荷分布不變，所以不吸收紅外，不是溫室氣體。</div>
+
+  <div class="box feyn" data-feyn="elec">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
+    <p>「螢光和磷光有什麼不同？」請講出至少三點差異，最好附一張能階圖的文字描述。</p>
+    <textarea id="fy-elec"></textarea>
+    <div class="row"><button class="ghost" data-reveal="elec">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">兩者都是：吸光 → 碰撞丟振動能（非輻射）→ 放光，放出的頻率比吸收低</label></li>
+      <li><label><input type="checkbox">螢光從激發單態（S=0）直接回基態，很快</label></li>
+      <li><label><input type="checkbox">磷光是先跨到三重態（S=1）再放光</label></li>
+      <li><label><input type="checkbox">選擇規則 \(\Delta S=0\)，三重態→單態被禁止，所以磷光延遲很久</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>電子光譜</div><div data-quiz="elec"></div></div>
+</section>
+
+<!-- ============ HW ============ -->
+<section id="hw">
+  <div class="eyebrow">Homework 8 · 截止 2026/12/5</div>
+  <h2>作業 8 實戰</h2>
+  <p>每題先自己寫在紙上。卡住就打開下一層提示，<b>一次只開一層</b>。數值題可以輸入答案檢查。最後一層是完整解答，用來對照，寫作業時請用自己的話重寫。</p>
+
+  <div class="hw" id="hw1">
+    <div class="top"><div class="no">Problem 1</div>
+      H₂⁺ 的兩個質子相距 0.106 nm，鍵結能 2.65 eV。如果把一個負電荷放在兩個質子正中間，要多大的負電荷，才能在同樣距離下給出同樣的鍵結能？</div>
+    <div class="steps">
+      <div class="row"><label for="h1a">q =</label><input type="text" id="h1a" placeholder="例 0.5"><span class="cap">× e</span>
+        <button data-check="1">檢查</button><span id="h1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>把系統拆開</span></div><div class="body" hidden>系統有三個點電荷：質子 +e、質子 +e、中間的 −q。總位能 = 質子–質子 + 兩個（質子–負電荷）。鍵結能 2.65 eV 代表總位能 = −2.65 eV。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>距離各是多少</span></div><div class="body" hidden>質子–質子距離 R。負電荷到每個質子距離 R/2。所以
+        \[ U=\frac{e^2}{4\pi\varepsilon_0R}-2\cdot\frac{qe}{4\pi\varepsilon_0(R/2)}=\frac{e(e-4q)}{4\pi\varepsilon_0R} \]</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>代數字</span></div><div class="body" hidden>\(\frac{e^2}{4\pi\varepsilon_0R}=\frac{1.44\ \text{eV·nm}}{0.106\ \text{nm}}=13.6\) eV。所以 \(13.6\,(1-4q/e)=-2.65\)，解 q。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>設中點電荷 −q。三對電荷的位能：</p>
+        \[ U=\frac{e^2}{4\pi\varepsilon_0R}-\frac{2qe}{4\pi\varepsilon_0(R/2)}=\frac{e^2}{4\pi\varepsilon_0R}\left(1-\frac{4q}{e}\right) \]
+        <p>\(\frac{e^2}{4\pi\varepsilon_0R}=\frac{(8.99\times10^9)(1.602\times10^{-19})^2}{0.106\times10^{-9}}=2.18\times10^{-18}\ \text{J}=13.6\ \text{eV}\)。要求 U = −2.65 eV：</p>
+        \[ 1-\frac{4q}{e}=-\frac{2.65}{13.6}=-0.195\quad\Rightarrow\quad q=\frac{1.195}{4}e\approx0.30\,e \]
+        <p>物理意義：H₂⁺ 的電子平均起來，效果大約等於在中間放 0.3 個電子電荷。電子不是整顆待在中間，而是一團雲，有一部分在外側。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw2">
+    <div class="top"><div class="no">Problem 2</div>
+      計算 H₂ 和 D₂（D 是氘 ²H）最低的四個<b>非零</b>轉動能量。</div>
+    <div class="steps">
+      <div class="row"><label for="h2a">H₂ 的 E(J=1) =</label><input type="text" id="h2a"><span class="cap">meV</span>
+        <label for="h2b">D₂ 的 E(J=1) =</label><input type="text" id="h2b"><span class="cap">meV</span>
+        <button data-check="2">檢查</button><span id="h2r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>需要什麼</span></div><div class="body" hidden>\(E_J=\frac{J(J+1)\hbar^2}{2m'R^2}\)。需要 m′ 和 R。題目沒給 R，用課本 H₂ 鍵長 0.074 nm（D₂ 的電子結構和 H₂ 一樣，鍵長也一樣）。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>縮減質量</span></div><div class="body" hidden>兩顆一樣的原子：\(m'=\frac{m\cdot m}{2m}=\frac m2\)。H₂：\(m'=\frac{1.008\,u}{2}\)；D₂：\(m'=\frac{2.014\,u}{2}\)，大約是 H₂ 的兩倍。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>「最低四個非零」</span></div><div class="body" hidden>J = 0 能量是 0，不算。要 J = 1, 2, 3, 4，對應 \(J(J+1)=2, 6, 12, 20\)。先算一個 \(\hbar^2/2I\)，再乘上去就好。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>H₂：\(m'=\frac12(1.008)(1.66\times10^{-27})=8.37\times10^{-28}\) kg，\(I=m'R^2=(8.37\times10^{-28})(0.074\times10^{-9})^2=4.58\times10^{-48}\) kg·m²</p>
+        \[ \frac{\hbar^2}{2I}=\frac{(1.055\times10^{-34})^2}{2(4.58\times10^{-48})}=1.21\times10^{-21}\ \text{J}=7.57\times10^{-3}\ \text{eV} \]
+        <div class="tbl"><table><tr><th>J</th><th>J(J+1)</th><th>H₂ (eV)</th><th>D₂ (eV)</th></tr>
+          <tr><td>1</td><td>2</td><td>0.0151</td><td>0.0076</td></tr>
+          <tr><td>2</td><td>6</td><td>0.0454</td><td>0.0227</td></tr>
+          <tr><td>3</td><td>12</td><td>0.0909</td><td>0.0455</td></tr>
+          <tr><td>4</td><td>20</td><td>0.151</td><td>0.0758</td></tr></table></div>
+        <p>D₂ 的 m′ 約為 H₂ 的 2 倍，鍵長相同，所以 I 加倍、能量剛好減半。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw3">
+    <div class="top"><div class="no">Problem 3</div>
+      第 4.6 節證明：n 很大時，氫原子 n → n−1 放出的光頻率等於第 n 個波耳軌道的古典繞行頻率（對應原理）。證明雙原子分子繞質心轉動也有類似的對應。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>量子那一邊</span></div><div class="body" hidden>J → J−1 放出的光頻率：\(\nu=\frac{E_J-E_{J-1}}{h}\)。用 \(E_J=\frac{J(J+1)\hbar^2}{2I}\) 算出來，應該是 \(\frac{J\hbar}{2\pi I}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>古典那一邊</span></div><div class="body" hidden>古典轉動頻率 \(f=\frac{\omega}{2\pi}\)，而 \(L=I\omega\)，所以 \(f=\frac{L}{2\pi I}\)。L 換成 \(\sqrt{J(J+1)}\hbar\)。J 很大時 \(\sqrt{J(J+1)}\approx\) ？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>量子：</p>
+        \[ \nu=\frac{E_J-E_{J-1}}{h}=\frac{\hbar^2}{2Ih}\big[J(J+1)-(J-1)J\big]=\frac{\hbar^2}{2Ih}(2J)=\frac{J\hbar}{2\pi I} \]
+        <p>古典：角動量 \(L=I\omega=\sqrt{J(J+1)}\,\hbar\)，所以</p>
+        \[ f=\frac{\omega}{2\pi}=\frac{\sqrt{J(J+1)}\,\hbar}{2\pi I}\ \xrightarrow{J\gg1}\ \frac{J\hbar}{2\pi I} \]
+        <p>因為 \(\sqrt{J(J+1)}=J\sqrt{1+1/J}\approx J\)。兩者相等，對應原理成立：量子數很大時，量子結果回到古典結果。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw4">
+    <div class="top"><div class="no">Problem 4</div>
+      假設 H₂ 完全像諧振子，力常數 573 N/m。(a) 求基態和第一激發振動態的能量（eV）。(b) 哪個振動量子數大約對應它 4.5 eV 的解離能？</div>
+    <div class="steps">
+      <div class="row"><label for="h4a">(a) E₀ =</label><input type="text" id="h4a"><span class="cap">eV</span>
+        <label for="h4b">E₁ =</label><input type="text" id="h4b"><span class="cap">eV</span>
+        <label for="h4c">(b) υ ≈</label><input type="text" id="h4c" style="width:64px">
+        <button data-check="4">檢查</button><span id="h4r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>公式</span></div><div class="body" hidden>\(E_\upsilon=(\upsilon+\frac12)\hbar\sqrt{k/m'}\)。先算 \(\hbar\omega=\hbar\sqrt{k/m'}\)，H₂ 的 \(m'=m_H/2=8.37\times10^{-28}\) kg。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(b) 怎麼想</span></div><div class="body" hidden>解離 = 振動能量大到鍵斷掉。令 \((\upsilon+\frac12)\hbar\omega=4.5\) eV 解 υ，取最接近的整數。（真實分子的位能谷不是拋物線，越上面能階越密，所以這只是粗估。）</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ \omega=\sqrt{\frac{573}{8.37\times10^{-28}}}=8.27\times10^{14}\ \text{rad/s},\qquad \hbar\omega=8.73\times10^{-20}\ \text{J}=0.545\ \text{eV} \]
+        <p>(a) \(E_0=\frac12\hbar\omega=0.272\) eV，\(E_1=\frac32\hbar\omega=0.817\) eV。</p>
+        <p>(b) \(\upsilon+\frac12=\frac{4.5}{0.545}=8.26\Rightarrow\upsilon\approx7.8\)，約 <b>υ = 8</b>。</p>
+        <p>補充：0.545 eV 遠大於室溫 kT = 0.026 eV，所以室溫下 H₂ 幾乎都在 υ = 0。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw5">
+    <div class="top"><div class="no">Problem 5</div>
+      ²³Na³⁵Cl 最低的兩個振動態相差 0.063 eV。求這個分子大約的力常數。</div>
+    <div class="steps">
+      <div class="row"><label for="h5a">k ≈</label><input type="text" id="h5a"><span class="cap">N/m</span>
+        <button data-check="5">檢查</button><span id="h5r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>相差 = ?</span></div><div class="body" hidden>振動能階等間距，相鄰兩階差 \(\hbar\omega=\hbar\sqrt{k/m'}\)。所以 \(k=m'\left(\frac{\Delta E}{\hbar}\right)^2\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>縮減質量</span></div><div class="body" hidden>\(m'=\frac{23\times35}{23+35}\,u=13.9\,u\)。記得乘 \(1.66\times10^{-27}\) kg。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ m'=\frac{(23)(35)}{58}(1.66\times10^{-27})=2.30\times10^{-26}\ \text{kg},\qquad \omega=\frac{\Delta E}{\hbar}=\frac{(0.063)(1.602\times10^{-19})}{1.055\times10^{-34}}=9.57\times10^{13}\ \text{s}^{-1} \]
+        \[ k=m'\omega^2=(2.30\times10^{-26})(9.57\times10^{13})^2\approx2.1\times10^2\ \text{N/m} \]
+        <p>和 H₂（573 N/m）比，NaCl 的離子鍵彈簧比較軟。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="box feyn" data-feyn="hw">
+    <div class="hd"><span class="k">最後一關</span>寫完作業後</div>
+    <p>挑一題，用三句話向沒上過課的人解釋它在算什麼、為什麼這樣算。</p>
+    <textarea id="fy-hw"></textarea>
+    <div class="row"><button class="ghost" data-reveal="hw">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">說得出這題的物理圖像（彈簧、啞鈴、三個點電荷）</label></li>
+      <li><label><input type="checkbox">說得出用的是縮減質量，以及為什麼</label></li>
+      <li><label><input type="checkbox">數值有單位，並判斷數量級（轉動 ~meV、振動 ~0.1 eV）</label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="exam">
+  <div class="eyebrow">期末考古題 · 第八章相關</div>
+  <h2>考古題</h2>
+  <p>三份期末考（2018、2020、2021）裡和第八章有關的題目。前兩題幾乎每年出，務必能<b>不看筆記</b>講出來。</p>
+  <div class="tbl"><table>
+    <tr><th>題型</th><th>出現</th><th>本頁哪裡</th></tr>
+    <tr><td>螢光 vs 磷光</td><td>2018、2020、2021</td><td><a href="#elec">8.8</a></td></tr>
+    <tr><td>為什麼小振動 ≈ 諧振子</td><td>2020、2021</td><td><a href="#vib">8.7</a></td></tr>
+    <tr><td>Lennard-Jones 平衡距離與位能</td><td>2020、2021</td><td>下面 E1</td></tr>
+    <tr><td>HCl / DCl 同位素的振動、轉動能量差</td><td>2018</td><td>下面 E2</td></tr>
+    <tr><td>兩電子總波函數為何反對稱</td><td>2020、2021</td><td><a href="#h2">8.4</a>、第七章</td></tr>
+  </table></div>
+
+  <div class="hw" id="e1">
+    <div class="top"><div class="no">E1 · 2020/2021</div>
+      分子中兩原子的位能常寫成 \(U(r)=U_0\left[\left(\frac ar\right)^{12}-2\left(\frac ar\right)^6\right]\)，U₀、a 為常數。(a) 求平衡距離 r₀（用 a 表示）。(b) 求對應的位能。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>平衡 = ?</span></div><div class="body" hidden>平衡就是力為零：\(F=-\frac{dU}{dr}=0\)。對 r 微分。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>微分結果</span></div><div class="body" hidden>\(\frac{dU}{dr}=U_0\left[-12\frac{a^{12}}{r^{13}}+12\frac{a^6}{r^7}\right]=0\)。兩邊乘 \(r^{13}\) 會很好解。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) \(a^{12}/r^{13}=a^6/r^7\Rightarrow r^6=a^6\Rightarrow r_0=a\)。</p>
+        <p>(b) \(U(a)=U_0[1-2]=-U_0\)。所以 U₀ 就是鍵結能（谷有多深）。</p>
+        <p>加分：谷底的彈簧常數 \(k=U''(a)=U_0\left[\frac{156}{a^2}-\frac{84}{a^2}\right]=\frac{72U_0}{a^2}\)，這是上面互動圖拋物線用的 k。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="e2">
+    <div class="top"><div class="no">E2 · 2018</div>
+      D 是氘（質量約為氫的兩倍）。HCl 和 DCl 的力常數分別是 477.8 N/m 和 487.95 N/m，Cl 的質量 35.453 u。求 HCl 和 DCl 最低振動能態的能量差。</div>
+    <div class="steps">
+      <div class="row"><label for="e2a">HCl 的 ħω =</label><input type="text" id="e2a"><span class="cap">eV</span>
+        <label for="e2b">DCl 的 ħω =</label><input type="text" id="e2b"><span class="cap">eV</span>
+        <label for="e2c">E₀ 差 =</label><input type="text" id="e2c"><span class="cap">eV</span>
+        <button data-check="e2">檢查</button><span id="e2r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>哪裡不一樣</span></div><div class="body" hidden>換同位素，電子結構幾乎不變，所以 k 幾乎一樣，變的是 m′。最低振動態 \(E_0=\frac12\hbar\sqrt{k/m'}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>縮減質量</span></div><div class="body" hidden>\(m'_{HCl}=\frac{1.008\times35.453}{36.461}u=0.980\,u\)，\(m'_{DCl}=\frac{2.014\times35.453}{37.467}u=1.906\,u\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ \hbar\omega_{HCl}=\hbar\sqrt{\frac{477.8}{0.980\times1.66\times10^{-27}}}=0.357\ \text{eV},\qquad \hbar\omega_{DCl}=\hbar\sqrt{\frac{487.95}{1.906\times1.66\times10^{-27}}}=0.258\ \text{eV} \]
+        <p>最低振動態 \(E_0=\frac12\hbar\omega\)：0.178 eV 和 0.129 eV，差 <b>≈ 0.049 eV</b>。（如果題目意思是「振動能階間距」的差，就是 0.098 eV。考試時寫清楚你算的是哪個。）</p>
+        <p>同一份考卷下一題問最低非零<b>轉動</b>態的差：\(E_1=\hbar^2/I=\hbar^2/m'R^2\)，同樣只差在 m′，所以 \(E_1^{DCl}/E_1^{HCl}=m'_{HCl}/m'_{DCl}\approx0.51\)。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+const PREFIX='ch8:';
+const FEYN=['bond','h2','complex','rot','vib','elec'];
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const HB=1.0546e-34, H=6.626e-34, C=2.998e8, EV=1.602e-19, KB=1.381e-23, U_KG=1.6605e-27;
+const fmt=(x,d=3)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3)return x.toPrecision(d);const m=x/Math.pow(10,e);return m.toFixed(d-1)+'×10^'+e};
+const sup=s=>String(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>');
+function parseNum(s){s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;
+  if(s.includes('/')){const [a,b]=s.split('/');return parseFloat(a)/parseFloat(b)}
+  s=s.replace(/[×x]10\^?/i,'e').replace(/\*10\^/,'e');return parseFloat(s)}
+const near=(v,t,tol)=>Math.abs(v-t)<=Math.abs(t)*tol;
+const OK='<span class="ok-t">✓</span>',NO='<span class="no-t">✗</span>';
+const typeset=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+
+function initCore(){
+/* ---------- Feynman boxes ---------- */
+function updateProgress(){
+  let n=0;
+  FEYN.concat(['hw']).forEach(k=>{
+    const box=document.querySelector('[data-feyn="'+k+'"]');if(!box)return;
+    const cb=[...box.querySelectorAll('.checks input')];
+    const done=cb.length&&cb.every(c=>c.checked);
+    const a=document.querySelector('nav.rail a[data-sec="'+k+'"]');if(a)a.classList.toggle('done',done);
+    if(done&&FEYN.includes(k))n++;
+  });
+  $('#progTxt').textContent=n+' / '+FEYN.length;$('#progBar').style.width=(100*n/FEYN.length)+'%';
+}
+$$('[data-feyn]').forEach(box=>{
+  const k=box.dataset.feyn, ta=box.querySelector('textarea'), list=box.querySelector('.checks'), btn=box.querySelector('[data-reveal]');
+  ta.value=store.get('fy-'+k,'');ta.addEventListener('input',()=>store.set('fy-'+k,ta.value));
+  const saved=store.get('ck-'+k,[]);const cbs=[...list.querySelectorAll('input')];
+  cbs.forEach((c,i)=>{c.id='ck-'+k+'-'+i;c.checked=!!saved[i];c.addEventListener('change',()=>{store.set('ck-'+k,cbs.map(x=>x.checked));updateProgress()})});
+  if(saved.some(Boolean)||store.get('rv-'+k,false)){list.hidden=false;btn.textContent='收起重點'}
+  btn.addEventListener('click',()=>{
+    if(list.hidden&&!ta.value.trim()){btn.textContent='先寫幾句再對照（再按一次強制打開）';if(!btn.dataset.warned){btn.dataset.warned=1;return}}
+    list.hidden=!list.hidden;store.set('rv-'+k,!list.hidden);btn.textContent=list.hidden?'對照重點':'收起重點';
+  });
+});
+updateProgress();
+
+/* ---------- Quizzes ---------- */
+$$('[data-quiz]').forEach(host=>{
+  const k=host.dataset.quiz;
+  QUIZ[k].forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<div class="stem">'+(qi+1)+'. '+it.q+'</div><div class="opts"></div><div class="fb" hidden></div>';
+    const opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+    it.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;
+      b.addEventListener('click',()=>{
+        [...opts.children].forEach(x=>x.classList.remove('right','wrong'));
+        const ok=i===it.a;b.classList.add(ok?'right':'wrong');
+        fb.hidden=false;fb.className='fb '+(ok?'ok':'no');
+        fb.querySelector('.r').textContent=ok?'答對了。':'再想想。';
+        fb.querySelector('.ex').hidden=!ok;
+      });opts.appendChild(b)});
+    fb.innerHTML='<span class="r"></span> <span class="ex">'+it.e+'</span>';
+    host.appendChild(d);
+  });
+});
+
+/* ---------- Hint layers ---------- */
+$$('.hw [data-hint]').forEach(b=>b.addEventListener('click',()=>{const body=b.closest('.step').querySelector('.body');body.hidden=!body.hidden;b.classList.toggle('ghost',body.hidden)}));
+}
+
+/* ---------- tiny SVG line plot ---------- */
+// opts: {W,H,x:[min,max],y:[min,max],xl,yl,xt:[ticks],yt:[ticks],series:[{f|pts,color,dash,w}],marks:[{x,label,color}]}
+function plot(svg,o){
+  const W=o.W||560,Hh=o.H||260,L=48,R=14,T=12,B=36;
+  const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R), Y=v=>T+(1-(v-o.y[0])/(o.y[1]-o.y[0]))*(Hh-T-B);
+  let h='';
+  (o.yt||[]).forEach(t=>{h+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${o.yf?o.yf(t):t}</text>`});
+  (o.xt||[]).forEach(t=>{h+=`<text x="${X(t)}" y="${Hh-B+16}" text-anchor="middle">${o.xf?o.xf(t):t}</text>`});
+  h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Hh-B}" y2="${Hh-B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${Hh-B}"/>`;
+  h+=`<text x="${W-R}" y="${Hh-4}" text-anchor="end">${o.xl||''}</text><text x="4" y="${T+4}">${o.yl||''}</text>`;
+  h+=`<defs><clipPath id="${svg.id}-clip"><rect x="${L}" y="${T}" width="${W-L-R}" height="${Hh-T-B}"/></clipPath></defs><g clip-path="url(#${svg.id}-clip)">`;
+  (o.series||[]).forEach(s=>{
+    let pts=s.pts;if(!pts){pts=[];const N=240;for(let i=0;i<=N;i++){const x=o.x[0]+(o.x[1]-o.x[0])*i/N;const y=s.f(x);if(isFinite(y))pts.push([x,y])}}
+    h+=`<polyline fill="none" stroke="${s.color}" stroke-width="${s.w||2.2}" ${s.dash?'stroke-dasharray="5 4"':''} points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(Math.max(Math.min(p[1],o.y[1]*3),o.y[0]-(o.y[1]-o.y[0]))).toFixed(1)).join(' ')}"/>`;
+  });
+  (o.marks||[]).forEach(m=>{h+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Hh-B}" stroke="${m.color||'var(--muted)'}" stroke-dasharray="3 3"/><text x="${X(m.x)+4}" y="${T+12+(m.dy||0)}" style="fill:${m.color||'var(--muted)'}">${m.label}</text>`});
+  h+='</g>';
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
+}
+const QUIZ={
+ bond:[
+  {q:'NaCl 是哪一種鍵？',o:['共價鍵','離子鍵','不成鍵','金屬鍵'],a:1,e:'Na 把 3s 電子給 Cl，形成 Na⁺ 和 Cl⁻ 互相吸引。'},
+  {q:'兩個 1s 波函數「異號相減」組成 ψ_A，兩核正中間的電子機率是？',o:['最大','0','和外側一樣','無限大'],a:1,e:'正中間兩個 1s 一樣大，相減剛好 0（節點），所以沒有電子把兩核拉在一起。'},
+  {q:'把 H₂⁺ 的兩個質子壓到 R→0，對稱態會變成哪個態？',o:['H 的 1s','He⁺ 的 1s','He⁺ 的 2p','He 的 2s'],a:1,e:'對稱態沒有節點 → He⁺ 1s；反對稱態有一個節面 → He⁺ 2p。'}
+ ],
+ h2:[
+  {q:'H₂⁺ 在 R→∞ 和 R→0 時，電子能量分別是？',o:['−13.6 eV、−13.6 eV','−13.6 eV、−54.4 eV','0、−13.6 eV','−54.4 eV、−13.6 eV'],a:1,e:'R→∞ 是氫原子 −13.6；R→0 是 He⁺，\\(-13.6Z^2=-54.4\\) eV。'},
+  {q:'H₂ 的鍵結能（4.5 eV）比 2 × H₂⁺（5.3 eV）小，主要因為？',o:['質子互斥變大','兩個電子之間互斥','自旋平行','鍵長變長'],a:1,e:'多一個電子就多一項電子–電子互斥能。'},
+  {q:'兩個 H 原子靠近，電子自旋平行時會？',o:['形成更強的鍵','互相排斥，不成鍵','形成離子鍵','變成 H₂⁺'],a:1,e:'自旋對稱 → 空間要反對稱 → 中間沒電子 → 只剩排斥。'}
+ ],
+ rot:[
+  {q:'雙原子分子 J = 1 的轉動能量是？',o:['\\(\\hbar^2/2I\\)','\\(\\hbar^2/I\\)','\\(3\\hbar^2/I\\)','0'],a:1,e:'\\(J(J+1)=2\\)，\\(E_1=2\\hbar^2/2I=\\hbar^2/I\\)。'},
+  {q:'把 H 換成 D（質量約兩倍），HCl → DCl 的轉動能量約？',o:['變兩倍','差不多減半','幾乎不變','變四倍'],a:1,e:'m′ 從 0.98u 變 1.91u，I 約加倍，能量約減半。（不是 m₁ 加倍就減半，要看 m′。）'},
+  {q:'轉動吸收光譜的相鄰兩條線頻率差是？',o:['隨 J 變大','固定 \\(\\hbar/2\\pi I\\)','隨 J 變小','0'],a:1,e:'\\(\\nu=\\frac{\\hbar}{2\\pi I}(J+1)\\)，J 每加 1，ν 加 \\(\\hbar/2\\pi I\\)。'}
+ ],
+ vib:[
+  {q:'振動能階的間距是？',o:['隨 υ 增加','固定 \\(\\hbar\\sqrt{k/m\'}\\)','隨 υ 減少','\\(\\frac12\\hbar\\omega\\)'],a:1,e:'諧振子等間距。（真實分子越往上越密，因為位能谷不是完美的拋物線。）'},
+  {q:'室溫（kT ≈ 0.026 eV）下，CO 分子大多在？',o:['υ=0，但在很多不同的 J','υ 很高，J=0','υ=0 且 J=0','都被解離'],a:0,e:'振動間距 0.27 eV ≫ kT → 留在 υ=0；轉動間距 ~5×10⁻⁴ eV ≪ kT → 很多 J 都有人。'},
+  {q:'為什麼 N₂ 和 O₂ 不吸收紅外光？',o:['它們太輕','振動時電荷分布不改變（沒有偶極變化）','它們不會振動','鍵太強'],a:1,e:'同核雙原子振動時仍然完全對稱，沒有電偶極變化，光抓不住它。'}
+ ],
+ elec:[
+  {q:'螢光放出的光比吸收的光？',o:['頻率較高','頻率較低','完全一樣','無法確定'],a:1,e:'中間碰撞丟掉了一些振動能，剩下的能量比較少。'},
+  {q:'磷光延遲很久，是因為違反了哪條選擇規則？',o:['ΔJ = ±1','Δυ = ±1','ΔS = 0','Δl = ±1'],a:2,e:'三重態（S=1）→ 單態（S=0），總自旋改變，輻射躍遷被禁止。'},
+  {q:'分子的三種能階，能量從小到大是？',o:['振動 < 轉動 < 電子','轉動 < 振動 < 電子','電子 < 振動 < 轉動','轉動 < 電子 < 振動'],a:1,e:'~10⁻³ eV（微波）< ~0.1 eV（紅外）< ~eV（可見/UV）。'}
+ ]
+};
+
+/* ---------- Molecule calculator ---------- */
+const MOL={
+  'H₂':[1.008,1.008,0.074,573],
+  'D₂':[2.014,2.014,0.074,573],
+  'CO（例 8.1/8.3）':[12,16,0.113,1855],
+  'HCl':[1.008,35.453,0.127,477.8],
+  'DCl':[2.014,35.453,0.127,487.95],
+  'NaCl':[23,35,0.236,211],
+  '自訂':null
+};
+const sel=$('#molSel');Object.keys(MOL).forEach(n=>sel.add(new Option(n,n)));
+function loadMol(){const v=MOL[sel.value];if(!v)return;[$('#mA').value,$('#mB').value,$('#mR').value,$('#mK').value]=v;drawMol()}
+function drawMol(){
+  const m1=+$('#mA').value,m2=+$('#mB').value,R=+$('#mR').value*1e-9,k=+$('#mK').value;
+  if(!(m1>0&&m2>0&&R>0&&k>0)){$('#molOut').textContent='請輸入正數';return}
+  const mr=m1*m2/(m1+m2)*U_KG,I=mr*R*R,B=HB*HB/(2*I)/EV,hw=HB*Math.sqrt(k/mr)/EV,nu=HB/(2*Math.PI*I);
+  const kT=0.02585;
+  $('#molOut').innerHTML=sup(
+   'm′ = '+(m1*m2/(m1+m2)).toFixed(3)+' u = '+fmt(mr)+' kg　I = m′R² = '+fmt(I)+' kg·m²<br>'+
+   '轉動 ħ²/2I = <b>'+fmt(B*1e3)+' meV</b>　→ E₁…E₄ = '+[1,2,3,4].map(J=>fmt(J*(J+1)*B*1e3)).join(', ')+' meV<br>'+
+   '轉動吸收線 J→J+1：ν = '+fmt(nu)+'·(J+1) Hz，λ(0→1) = '+fmt(C/nu*1e3)+' mm<br>'+
+   '振動 ħω = <b>'+fmt(hw)+' eV</b>　零點能 E₀ = '+fmt(hw/2)+' eV　ν₀ = '+fmt(hw*EV/H)+' Hz，λ = '+fmt(H*C/(hw*EV)*1e6)+' μm<br>'+
+   '振動/轉動間距比 ≈ '+Math.round(hw/(2*B))+'　|　室溫 kT = 0.026 eV：'+(2*B<kT/3?'轉動 ≪ kT（很多 J 有人）':2*B<kT*3?'轉動和 kT 同數量級（前幾個 J 有人）':'轉動 ≫ kT')+'，'+(hw>kT?'振動 ≫ kT（幾乎都在 υ=0）':'振動 ≲ kT'));
+  // ladder (rotational exaggerated)
+  const W=560,Hh=230,svg=$('#molSvg');svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  let h='';const yv=[205,75],rs=2.9;
+  yv.forEach((y,v)=>{h+=`<line x1="40" x2="200" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="2.5"/><text x="8" y="${y+4}">υ=${v}</text>`;
+    for(let J=0;J<=4;J++){const yy=y-J*(J+1)*rs;h+=`<line x1="220" x2="330" y1="${yy}" y2="${yy}" stroke="var(--accent)" stroke-width="1.5"/><text x="${J%2?366:336}" y="${yy+(J===0?8:J===1?-1:4)}" style="fill:var(--accent)">J=${J}</text>`}});
+  h+=`<line x1="120" x2="120" y1="198" y2="74" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arr)"/><text x="126" y="140" style="fill:var(--amber)">ħω = ${fmt(hw)} eV</text>`;
+  h+=`<text x="400" y="120">轉動間距 ~${fmt(2*B*1e3)} meV</text><text x="400" y="138">（放大畫，實際小 ${Math.round(hw/(2*B))} 倍）</text>`;
+  h+=`<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>`;
+  svg.innerHTML=h;
+}
+sel.addEventListener('change',loadMol);['mA','mB','mR','mK'].forEach(id=>$('#'+id).addEventListener('input',()=>{sel.value='自訂';drawMol()}));
+loadMol();
+
+/* ---------- Lennard-Jones tool ---------- */
+function drawLJ(){
+  const A=+$('#ljA').value;$('#ljAv').textContent=A.toFixed(2)+' a';
+  const U=r=>Math.pow(1/r,12)-2*Math.pow(1/r,6), P=r=>36*(r-1)*(r-1)-1; // U0=a=1, k=72U0/a^2 → ½k=36
+  plot($('#ljSvg'),{x:[1-A,1+A*1.6],y:[-1.1,Math.max(0.2,Math.min(P(1+A)*1.2,3))],xl:'r / a',yl:'U / U₀',
+    xt:[1-A,1,1+A].map(v=>+v.toFixed(2)),yt:[-1,-0.5,0],
+    series:[{f:U,color:'var(--accent)'},{f:P,color:'var(--amber)',dash:1}],marks:[{x:1,label:'r₀ = a'}]});
+  const err=r=>Math.abs((P(r)-U(r))/(U(r)+1||1e-9));
+  $('#ljOut').innerHTML='在 r = a ± '+A.toFixed(2)+'a，拋物線和真實曲線的高度差：內側 '+(100*err(1-A)).toFixed(0)+'%、外側 '+(100*err(1+A)).toFixed(0)+'%（相對於離谷底的高度）。<br>振幅越小越準，這就是「小振動 ≈ 諧振子」。外側真實曲線比較平：拉長比壓縮容易，這也是分子最後會解離的原因。';
+}
+$('#ljA').addEventListener('input',drawLJ);drawLJ();
+
+/* ---------- Homework checks ---------- */
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.check;
+  if(k==='1'){const q=Math.abs(parseNum($('#h1a').value));let m=(near(q,0.299,.04)?OK:NO);
+    if(near(q,0.598,.04))m+=' 少除了 2？負電荷到每個質子距離是 R/2，而且有兩個質子：總共 4q。';
+    if(near(q,1.195,.04))m+=' 還要除以 4。';$('#h1r').innerHTML=m}
+  if(k==='2'){const a=parseNum($('#h2a').value),c=parseNum($('#h2b').value);
+    let m=(near(a,15.1,.05)?OK:NO)+' H₂　'+(near(c,7.58,.05)?OK:NO)+' D₂';
+    if(near(a,7.57,.05))m+='　J=1 時 J(J+1)=2，別忘了乘 2。';
+    if(near(a,3.79,.05))m+='　m′ 要用一半的原子質量，不是整個分子質量。';
+    if(near(a,15.1e-3,.05))m+='　單位是 meV。';$('#h2r').innerHTML=m}
+  if(k==='4'){const a=parseNum($('#h4a').value),c=parseNum($('#h4b').value),v=parseNum($('#h4c').value);
+    let m=(near(a,0.272,.03)?OK:NO)+' E₀　'+(near(c,0.817,.03)?OK:NO)+' E₁　'+((v===8||v===7.76||near(v,7.76,.02))?OK:NO)+' υ';
+    if(near(a,0.193,.04))m+='　m′ 用成整顆 H 原子質量了？H₂ 的 m′ = m_H/2。';
+    if(near(a,0.545,.03))m+='　那是 ħω，基態要乘 ½。';$('#h4r').innerHTML=m}
+  if(k==='5'){const a=parseNum($('#h5a').value);let m=near(a,211,.04)?OK+' 對了':NO;
+    if(near(a,211/4,.05))m+=' 差 4 倍：ΔE = ħω，不是 ½ħω。';
+    $('#h5r').innerHTML=m}
+  if(k==='e2'){const a=parseNum($('#e2a').value),c=parseNum($('#e2b').value),d=parseNum($('#e2c').value);
+    let m=(near(a,0.357,.03)?OK:NO)+' HCl　'+(near(c,0.258,.03)?OK:NO)+' DCl　'+((near(d,0.049,.06)||near(d,0.098,.05))?OK:NO)+' 差';
+    if(near(d,0.098,.05))m+='　（這是 ħω 的差；最低振動態 E₀ 的差是一半 0.049 eV）';$('#e2r').innerHTML=m}
+}));
+initCore();
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>

@@ -1,0 +1,839 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>統計力學 Ch9 學習站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky chapter rail on the left (top strip on phones), one reading column; each section = 白話 → 公式 → 換你講 → 小測驗 */
+:root{
+  --bg:#f5f4ed; --surface:#fbfaf6; --ink:#2b2a26; --muted:#6b675c; --line:#e2ddd0;
+  --accent:#c15f3c; --accent-soft:#f3e3da;
+  --amber:#86691c; --amber-soft:#f1ead3;
+  --good:#3f7a4a; --good-soft:#e3eedd; --bad:#b0402b; --bad-soft:#f6e1da;
+  --strip:#1f1e1b;
+  --f-display:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --f-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.rail .brand{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:10px;letter-spacing:.02em}
+nav.rail a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.rail a:hover{background:var(--accent-soft);color:var(--ink)}
+nav.rail a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+nav.rail a.done .dot{background:var(--good);border-color:var(--good)}
+nav.rail a .hwtag{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--amber)}
+nav.rail .prog{margin-top:14px;font-size:12px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+h2{font-size:26px;margin:0 0 4px}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{padding-top:56px;scroll-margin-top:16px}
+section+section{border-top:1px solid var(--line);margin-top:48px}
+.lead{color:var(--muted);font-size:17px}
+.strip{background:var(--strip);border-radius:8px;height:64px;position:relative;margin:22px 0 6px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;width:2px;background:#ff5a4e;box-shadow:0 0 12px #ff5a4e}
+.strip span{position:absolute;bottom:6px;font-family:var(--f-mono);font-size:11px;color:#c9cbe0}
+.cap{font-size:13px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.map a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.map a b{font-family:var(--f-mono);color:var(--amber);font-size:13px;display:block}
+.map a small{color:var(--muted);font-size:13px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+.formula .tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);float:right}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.tbl{overflow-x:auto;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.link{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+/* tool + feynman + quiz blocks */
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px 18px;margin:22px 0}
+.box>.hd{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;margin-bottom:10px}
+.box>.hd .k{font-family:var(--f-mono);font-size:11px;font-weight:400;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.box.feyn>.hd .k{background:var(--amber-soft);color:var(--amber)}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{width:100%;min-height:96px;resize:vertical}
+input[type=text],input[type=number]{width:110px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;padding:7px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.row label{font-size:14px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.checks input{margin-top:6px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .stem{font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{margin-top:8px;font-size:15px;padding:8px 12px;border-radius:6px}
+.fb.ok{background:var(--good-soft);color:var(--ink)}
+.fb.no{background:var(--bad-soft);color:var(--ink)}
+.out{font-family:var(--f-mono);font-size:14px;margin-top:10px;line-height:1.9;overflow-x:auto}
+.out b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--f-mono);font-size:13px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+.chip.outer{border-color:var(--amber);background:var(--amber-soft)}
+.svgbox{overflow-x:auto}
+svg text{font-family:var(--f-mono)}
+/* homework */
+.hw{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:22px 0;overflow:hidden}
+.hw .top{padding:14px 18px;border-bottom:1px solid var(--line)}
+.hw .top .no{font-family:var(--f-mono);color:var(--amber);font-size:13px}
+.hw .steps{padding:6px 18px 16px}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step:first-child{border-top:0}
+.step .sh{display:flex;align-items:center;gap:10px}
+.step .sh span{font-size:14px;color:var(--muted)}
+.step .body{margin-top:8px}
+.ok-t{color:var(--good);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.tldr{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:14px 0 20px;font-size:16.5px}
+.tldr .t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:2px;font-weight:600}
+details.deep{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:18px 0;background:var(--surface)}
+details.deep summary{cursor:pointer;font-weight:500;color:var(--muted)}
+details.deep[open] summary{margin-bottom:10px}
+ol.steps-list{counter-reset:s;list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:12px}
+ol.steps-list>li{counter-increment:s;position:relative;padding-left:40px}
+ol.steps-list>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;display:grid;place-items:center;font-family:var(--f-mono)}
+dl.gloss{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;margin:12px 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  nav.rail .brand,nav.rail .prog{display:none}
+  nav.rail a .hwtag{margin-left:4px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+/* chapter switcher + plots (Ch8/Ch9 additions) */
+nav.rail .chap{display:flex;gap:4px;margin-bottom:12px}
+nav.rail .chap a{padding:3px 8px;border:1px solid var(--line);border-radius:5px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+nav.rail .chap a.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.plot{width:100%;max-width:560px;display:block}
+.plot .ax{stroke:var(--muted);stroke-width:1}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot text{fill:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+input[type=range]{accent-color:var(--accent)}
+.exam-tag{font-family:var(--f-mono);font-size:11px;color:var(--bad);margin-left:6px}
+@media (max-width:860px){nav.rail .chap{margin:0 8px 0 0}}
+ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+<nav class="rail" id="rail">
+  <div class="chap"><a href="Ch7_study.html">Ch7</a><a href="Ch8_study.html">Ch8</a><a href="Ch9_study.html" class="on">Ch9</a></div>
+  <div class="brand">Ch9 統計力學</div>
+  <a href="#start" data-sec="start"><span class="dot"></span>怎麼用這頁</a>
+  <a href="#dist" data-sec="dist"><span class="dot"></span>分布函數與 MB<span class="hwtag">考</span></a>
+  <a href="#gas" data-sec="gas"><span class="dot"></span>理想氣體<span class="hwtag">考</span></a>
+  <a href="#quantum" data-sec="quantum"><span class="dot"></span>量子統計<span class="hwtag">考</span></a>
+  <a href="#blackbody" data-sec="blackbody"><span class="dot"></span>黑體輻射<span class="hwtag">考</span></a>
+  <a href="#einstein" data-sec="einstein"><span class="dot"></span>受激放射<span class="hwtag">考</span></a>
+  <a href="#heat" data-sec="heat"><span class="dot"></span>固體比熱<span class="hwtag">考</span></a>
+  <a href="#metal" data-sec="metal"><span class="dot"></span>金屬自由電子<span class="hwtag">考</span></a>
+  <a href="#exam" data-sec="exam"><span class="dot"></span>考古題實戰</a>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 7</span><div class="bar"><i id="progBar"></i></div></div>
+</nav>
+
+<main>
+<!-- ============ START ============ -->
+<section id="start" style="padding-top:8px">
+  <div class="eyebrow">Modern Physics EE3015 · Chapter 9</div>
+  <h1>統計力學：粒子太多，只能問「平均」</h1>
+  <p class="lead">一杯氣體有 10²³ 個分子，不可能每個都解薛丁格方程式。這一章只問一件事：<b>在溫度 T 下，能量 ε 的狀態平均住了幾個粒子？</b>答案取決於粒子是哪一種：分得出誰是誰的古典粒子、愛擠在一起的玻色子、或互不相讓的費米子。</p>
+  <div class="strip" aria-label="三種統計：古典、玻色、費米">
+    <span style="left:12px;bottom:auto;top:10px;color:#9ec5ff">Maxwell–Boltzmann：氣體分子</span>
+    <span style="left:12px;bottom:auto;top:26px;color:#ffb38a">Bose–Einstein：光子、聲子</span>
+    <span style="left:12px;bottom:auto;top:42px;color:#c8a6ff">Fermi–Dirac：金屬裡的電子</span>
+  </div>
+  <p class="cap">整章的骨架：先數「有幾個狀態」g(ε)，再乘上「每個狀態平均住幾個」f(ε)。</p>
+
+  <h3>這頁怎麼用</h3>
+  <ol>
+    <li>每段：<b>一句話版</b> → 白話講解 → 公式卡 → <b>換你講</b>（打完再對照重點）→ 小測驗或互動圖。</li>
+    <li>第九章還沒有作業，所以最後一段改用<b>期末考古題</b>（2018、2020、2021）實戰，一樣分層提示。左邊標「考」的段落都出過考題。</li>
+  </ol>
+
+  <h3>開始前：五個名詞</h3>
+  <dl class="gloss">
+    <dt>kT</dt><dd>溫度 T 時「熱擾動的典型能量」。室溫 kT ≈ 0.026 eV（約 1/40 eV）。能量差比 kT 大很多的激發，熱就推不上去。</dd>
+    <dt>g(ε) 統計權重</dt><dd>能量 ε 有幾個不同的狀態可以住（簡併度）。例如氫原子 n=2 有 8 個（含自旋）。</dd>
+    <dt>f(ε) 分布函數</dt><dd>能量 ε 的<b>一個</b>狀態，平均住了幾個粒子（也可以看成被佔據的機率）。</dd>
+    <dt>玻色子 / 費米子</dt><dd>第七章學過：整數自旋 → 對稱波函數 → 可以擠同一態；半整數自旋 → 反對稱 → 包立不相容。</dd>
+    <dt>能量均分</dt><dd>古典系統中，能量式裡每一個「平方項」（如 ½mv<sub>x</sub>²、½kx²）平均分到 ½kT。</dd>
+  </dl>
+  <div class="link"><b>和前面章節的連結：</b>第二章黑體輻射只給了普朗克公式的結果，這章把它<b>推出來</b>。第七章的對稱/反對稱波函數變成兩種不同的統計。第八章的轉動、振動能階會用來說明「哪些自由度在室溫是活的」。</div>
+
+  <h3>考古題對應地圖</h3>
+  <div class="map">
+    <a href="#gas"><b>2020·2021</b>Maxwell 速度分布：⟨1/v⟩、⟨v⟩、v<sub>rms</sub>、v<sub>p</sub><br><small>9.3 理想氣體</small></a>
+    <a href="#dist"><b>2020·2021</b>兩能階系統：C、⟨E⟩、比熱<br><small>9.2 MB 統計</small></a>
+    <a href="#quantum"><b>2018·2021</b>玻色、費米、古典誰機率最大<br><small>9.4 量子統計</small></a>
+    <a href="#blackbody"><b>2018</b>證明黑體輻射 ∝ ν³/(e<sup>hν/kT</sup>−1)<br><small>9.5–9.6</small></a>
+    <a href="#einstein"><b>2021</b>愛因斯坦係數 A/B、B₁₂/B₂₁<br><small>9.7</small></a>
+    <a href="#heat"><b>2020·2021</b>愛因斯坦比熱的高低溫極限<br><small>9.8</small></a>
+    <a href="#metal"><b>2021</b>二維電子氣的平均能量<br><small>9.9–9.10</small></a>
+  </div>
+</section>
+
+<!-- ============ DIST ============ -->
+<section id="dist">
+  <div class="eyebrow">9.1–9.2 · 兩能階系統是必考題</div>
+  <h2>分布函數與 Maxwell–Boltzmann 統計</h2>
+  <div class="tldr"><span class="t">一句話版</span>能量 ε 的粒子數 = 狀態數 × 每個狀態住幾個：\(n(\varepsilon)=g(\varepsilon)f(\varepsilon)\)。古典粒子 \(f=Ae^{-\varepsilon/kT}\)：能量每高一個 kT，人數就少到 1/e。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>先分開兩件事。</b>「有幾間房」是 g(ε)，由量子力學決定（簡併度）；「每間平均住幾人」是 f(ε)，由溫度和粒子種類決定。</li>
+    <li><b>古典粒子的 f 是指數。</b>\(f_{MB}=Ae^{-\varepsilon/kT}\)。A 由「總人數 = N」決定（正規化）。</li>
+    <li><b>比兩個能階的人數。</b>A 會消掉：\(\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-(\varepsilon_2-\varepsilon_1)/kT}\)。這是整章最常用的一行。</li>
+    <li><b>例 9.1 氫原子。</b>\(g_1=2\)、\(g_2=8\)、能量差 10.2 eV。0°C 時 kT = 0.0235 eV，指數是 \(e^{-434}\)，一立方米裡 n=2 的原子約 10⁻¹⁶³ 個，等於沒有。加熱到 10000°C（kT ≈ 0.89 eV），變成約 10²¹ 個。所以要很高溫才看得到氫的巴耳麥線。</li>
+    <li><b>例 9.2 接回第八章。</b>雙原子分子轉動能階 J 的簡併度是 2J+1，所以 \(n_J\propto(2J+1)e^{-J(J+1)\hbar^2/2IkT}\)。前面的 (2J+1) 往上長、指數往下掉，所以人數最多的不是 J=0，而是某個中間的 J。</li>
+  </ol>
+  <div class="formula"><span class="tag">(9.1)(9.2)</span>\[ n(\varepsilon)=g(\varepsilon)f(\varepsilon),\qquad f_{MB}(\varepsilon)=Ae^{-\varepsilon/kT} \]</div>
+  <div class="formula">\[ \frac{n_2}{n_1}=\frac{g_2}{g_1}\,e^{-(\varepsilon_2-\varepsilon_1)/kT},\qquad k=1.381\times10^{-23}\ \text{J/K}=8.617\times10^{-5}\ \text{eV/K} \]</div>
+
+  <h3>考古題最愛：只有兩個能階的系統</h3>
+  <p>N 個粒子，能階 \(E_1=0\)、\(E_2=\varepsilon\)，各一個狀態。拉下面的溫度，看三件事怎麼變。</p>
+  <div class="box" id="tool-two">
+    <div class="hd"><span class="k">互動</span>兩能階系統</div>
+    <div class="row"><label for="tT">kT / ε =</label><input type="range" id="tT" min="0.02" max="3" step="0.01" value="0.4" style="flex:1;min-width:160px"><span class="chip" id="tTv"></span></div>
+    <svg id="twoSvg" class="plot" role="img" aria-label="兩能階系統的平均能量與比熱隨溫度變化"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>⟨E⟩/ε</span><span><i style="background:var(--amber)"></i>比熱 C/(Nk)</span></div>
+    <div class="out" id="twoOut"></div>
+    <p class="cap">注意比熱在低溫和高溫都趨近 0，中間 kT ≈ 0.42ε 有一個峰。高溫時上下兩層各一半，再加熱也塞不進更多能量了。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="dist">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「兩能階系統（0 和 ε），低溫和高溫時平均能量各是多少？為什麼？」</p>
+    <textarea id="fy-dist" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="dist">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">\(n(\varepsilon)=g(\varepsilon)f(\varepsilon)\)，MB 的 \(f\propto e^{-\varepsilon/kT}\)</label></li>
+      <li><label><input type="checkbox">正規化：\(C(1+e^{-\varepsilon/kT})=1\)（或 = N）</label></li>
+      <li><label><input type="checkbox">\(\langle E\rangle=\dfrac{\varepsilon e^{-\varepsilon/kT}}{1+e^{-\varepsilon/kT}}=\dfrac{\varepsilon}{e^{\varepsilon/kT}+1}\)</label></li>
+      <li><label><input type="checkbox">T→0：全部在下層，⟨E⟩→0；T→∞：上下各一半，⟨E⟩→ε/2</label></li>
+      <li><label><input type="checkbox">比熱 \(C=d\langle E\rangle/dT\) 在兩端都 → 0</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>MB 統計</div><div data-quiz="dist"></div></div>
+</section>
+
+<!-- ============ GAS ============ -->
+<section id="gas">
+  <div class="eyebrow">9.3 · 考古題每年都有 Maxwell 分布</div>
+  <h2>理想氣體的分子能量與速率</h2>
+  <div class="tldr"><span class="t">一句話版</span>速度越大的「球殼」越大（狀態越多，∝ v²），但能量越高人越少（∝ \(e^{-mv^2/2kT}\)）。兩者相乘就是 Maxwell 速率分布：先升後降。平均動能 \(\frac32kT\)，和氣體種類無關。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>數狀態：動量空間的球殼。</b>動量在 p 到 p+dp 的狀態數，正比於半徑 p、厚度 dp 的球殼體積 \(4\pi p^2dp\)（課本圖 9.1）。</li>
+    <li><b>乘上 MB 因子並正規化，</b>得到能量分布 \(n(\varepsilon)\propto\sqrt\varepsilon\,e^{-\varepsilon/kT}\)，或換成速率 \(n(v)\propto v^2e^{-mv^2/2kT}\)。</li>
+    <li><b>平均能量。</b>積分後 \(\bar\varepsilon=\frac32kT\)，N 個分子總能 \(E=\frac32NkT\)。這正好是「3 個平方項 × ½kT」，能量均分。</li>
+    <li><b>三種「典型速率」。</b>最可能 \(v_p\) < 平均 \(\bar v\) < 均方根 \(v_{rms}\)。尾巴拖向高速，所以平均被拉高。</li>
+    <li><b>例 9.3：</b>\(v_{rms}/\bar v=\sqrt{3\pi/8}=1.085\)，大 9%。<b>例 9.4：</b>0°C 的 O₂ 分子 \(v_{rms}=\sqrt{3kT/m}=461\) m/s。</li>
+  </ol>
+  <div class="formula"><span class="tag">速率分布</span>\[ n(v)\,dv=4\pi N\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-mv^2/2kT}\,dv \]</div>
+  <div class="formula">\[ v_p=\sqrt{\frac{2kT}{m}},\qquad \bar v=\sqrt{\frac{8kT}{\pi m}},\qquad v_{rms}=\sqrt{\frac{3kT}{m}},\qquad \bar\varepsilon=\frac32kT \]</div>
+  <details class="deep"><summary>考試會用的高斯積分（背這三個就夠）</summary>
+    <div class="formula">\[ \int_0^\infty v\,e^{-av^2}dv=\frac{1}{2a},\qquad \int_0^\infty v^3e^{-av^2}dv=\frac{1}{2a^2},\qquad \int_0^\infty v^4e^{-av^2}dv=\frac{3}{8}\sqrt{\frac{\pi}{a^5}} \]</div>
+    <p>Maxwell 分布裡 \(a=m/2kT\)。奇數次方的積分沒有 π，偶數次方有 √π。</p>
+  </details>
+
+  <h3>能量均分：多原子分子</h3>
+  <div class="tbl"><table>
+    <tr><th>分子</th><th>平移</th><th>轉動</th><th>平均動能（室溫）</th></tr>
+    <tr><td>單原子（He）</td><td>3</td><td>0</td><td>\(\frac32kT\)</td></tr>
+    <tr><td>雙原子（N₂、O₂）、直線三原子（CO₂）</td><td>3</td><td>2（沿鍵軸轉的 I≈0，不算）</td><td>\(\frac52kT\)</td></tr>
+    <tr><td>非直線三原子（H₂O）</td><td>3</td><td>3</td><td>\(3kT\)</td></tr>
+  </table></div>
+  <div class="link"><b>接回第八章：</b>為什麼室溫不算振動？因為振動間距 ~0.1–0.5 eV ≫ kT = 0.026 eV，幾乎全在 υ=0，「凍住」了。轉動間距 ~meV ≪ kT，所以轉動是活的。</div>
+
+  <div class="box" id="tool-mx">
+    <div class="hd"><span class="k">互動</span>Maxwell 速率分布</div>
+    <div class="row"><label for="mxGas">氣體</label><select id="mxGas"><option value="2.016">H₂</option><option value="4.003">He</option><option value="28.01">N₂</option><option value="32.00" selected>O₂</option><option value="44.01">CO₂</option></select>
+      <label for="mxT">T =</label><input type="range" id="mxT" min="50" max="1500" step="1" value="273" style="flex:1;min-width:140px"><span class="chip" id="mxTv"></span></div>
+    <svg id="mxSvg" class="plot" role="img" aria-label="Maxwell 速率分布"></svg>
+    <div class="out" id="mxOut"></div>
+  </div>
+
+  <div class="box feyn" data-feyn="gas">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「Maxwell 速率分布為什麼先上升後下降？\(v_p\)、\(\bar v\)、\(v_{rms}\) 哪個最大，為什麼？」</p>
+    <textarea id="fy-gas"></textarea>
+    <div class="row"><button class="ghost" data-reveal="gas">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">狀態數 ∝ 動量空間球殼面積 ∝ v²，低速時 v² 主導，往上升</label></li>
+      <li><label><input type="checkbox">MB 因子 \(e^{-mv^2/2kT}\) 在高速時把它壓下來</label></li>
+      <li><label><input type="checkbox">分布往高速拖尾巴，所以 \(v_p<\bar v<v_{rms}\)</label></li>
+      <li><label><input type="checkbox">平均動能 \(\frac32kT\) 只跟 T 有關；同溫下越輕的氣體跑越快（∝ \(1/\sqrt m\)）</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>理想氣體</div><div data-quiz="gas"></div></div>
+</section>
+
+<!-- ============ QUANTUM ============ -->
+<section id="quantum">
+  <div class="eyebrow">9.4 · 觀念題常考</div>
+  <h2>量子統計：玻色子與費米子</h2>
+  <div class="tldr"><span class="t">一句話版</span>三個分布只差分母的一個數：古典 \(e^{\alpha}e^{\varepsilon/kT}\)、玻色 <b>−1</b>、費米 <b>+1</b>。−1 讓分母變小（更多人擠進同一態），+1 讓分母變大，而且 f 永遠不超過 1（包立）。</div>
+
+  <h3>什麼時候用哪一個</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>Maxwell–Boltzmann</th><th>Bose–Einstein</th><th>Fermi–Dirac</th></tr>
+    <tr><td>粒子</td><td>分得出誰是誰（波函數幾乎不重疊）</td><td>分不出，自旋 0, 1, 2…</td><td>分不出，自旋 ½, 3/2…</td></tr>
+    <tr><td>波函數</td><td>—</td><td>對稱</td><td>反對稱</td></tr>
+    <tr><td>每個態可住</td><td>不限</td><td>不限，而且<b>更愛</b>擠</td><td>最多 1 個</td></tr>
+    <tr><td>f(ε)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}}\)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}-1}\)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}+1}\)</td></tr>
+    <tr><td>例子</td><td>氣體分子</td><td>光子（α=0）、聲子</td><td>金屬電子（\(\alpha=-\varepsilon_F/kT\)）</td></tr>
+  </table></div>
+
+  <h3>為什麼玻色子「更愛擠」？兩個粒子的例子</h3>
+  <ol class="steps-list">
+    <li><b>古典（分得出）：</b>粒子 1 在態 a、粒子 2 在態 b，\(\psi=\psi_a(1)\psi_b(2)\)。兩個都在同一態 a 的機率密度 \(|\psi_a(1)\psi_a(2)|^2\)。</li>
+    <li><b>玻色（對稱）：</b>\(\psi_B=\frac{1}{\sqrt2}[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)]\)。讓 a=b：\(\psi_B=\frac{2}{\sqrt2}\psi_a(1)\psi_a(2)\)，機率是古典的 <b>2 倍</b>。</li>
+    <li><b>費米（反對稱）：</b>相減，a=b 時兩項相消，機率 <b>0</b>。（就是第七章包立原理的證明，也是考古題「為什麼總波函數要反對稱」的答案。）</li>
+    <li><b>結論：</b>同一個態被佔的機率 <b>玻色 > 古典 > 費米</b>。這正是課本圖 9.5 的三條線。</li>
+  </ol>
+  <div class="note"><b>什麼時候三者一樣？</b>當 \(e^{\alpha}e^{\varepsilon/kT}\gg1\)（每個態平均人數 ≪ 1，非常稀疏），±1 可以忽略，量子統計都退化成 MB。氣體分子就是這種情況。</div>
+
+  <div class="box" id="tool-dist">
+    <div class="hd"><span class="k">互動</span>三種分布函數比一比（同一個 α）</div>
+    <div class="row"><label for="dA">α =</label><input type="range" id="dA" min="0.05" max="3" step="0.01" value="0.5" style="flex:1;min-width:160px"><span class="chip" id="dAv"></span></div>
+    <svg id="distSvg" class="plot" role="img" aria-label="MB、BE、FD 三種分布函數"></svg>
+    <div class="legend"><span><i style="background:#3f7ad1"></i>MB</span><span><i style="background:var(--accent)"></i>BE</span><span><i style="background:#8a5cc7"></i>FD</span></div>
+    <p class="cap">α 調大（越稀疏）→ 三條線越靠近。α 很小時，BE 在低能量會衝很高；FD 永遠不超過 1。</p>
+  </div>
+
+  <div class="box feyn" data-feyn="quantum">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
+    <p>「同樣能量下，光子、電子、理想氣體分子，哪一個被找到的機率最高？哪一個最低？為什麼？」</p>
+    <textarea id="fy-quantum"></textarea>
+    <div class="row"><button class="ghost" data-reveal="quantum">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">光子是玻色子（BE）、電子是費米子（FD）、氣體分子是古典（MB）</label></li>
+      <li><label><input type="checkbox">分母：MB 沒有修正，BE −1（變大），FD +1（變小）</label></li>
+      <li><label><input type="checkbox">所以最高是光子，最低是電子</label></li>
+      <li><label><input type="checkbox">物理原因：對稱波函數讓同態機率加倍，反對稱讓它歸零</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>量子統計</div><div data-quiz="quantum"></div></div>
+</section>
+
+<!-- ============ BLACKBODY ============ -->
+<section id="blackbody">
+  <div class="eyebrow">9.5–9.6 · 第二章的普朗克公式，這次自己推</div>
+  <h2>黑體輻射：Rayleigh–Jeans 到 Planck</h2>
+  <div class="tldr"><span class="t">一句話版</span>先數腔體裡有幾種駐波（模式）：\(\propto\nu^2\)。古典說每個模式分到 kT → 高頻爆掉（紫外災難）。Planck 說模式裡的是光子（玻色子），每個模式平均只有 \(\frac{h\nu}{e^{h\nu/kT}-1}\)，高頻被指數壓下去。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>數模式。</b>邊長 L 的立方腔，駐波要滿足 \(j_x,j_y,j_z\) 為正整數。在「j 空間」每個點是一個模式，半徑 j 的 1/8 球殼，乘 2（兩種偏振）：\(g(j)dj=\pi j^2dj\)。換成頻率：\(g(\nu)d\nu=\frac{8\pi L^3}{c^3}\nu^2d\nu\)。</li>
+    <li><b>古典：每個模式 kT（能量均分）。</b>\(u(\nu)d\nu=\frac{8\pi kT}{c^3}\nu^2d\nu\)，這是 Rayleigh–Jeans。低頻對，但 ν→∞ 時無限大，總能量發散。</li>
+    <li><b>量子：每個模式是光子的一個狀態。</b>光子是玻色子，而且數目不守恆（牆壁可以任意吸收、放出），所以 α=0：\(f=\frac{1}{e^{h\nu/kT}-1}\)。每個光子能量 hν。</li>
+    <li><b>相乘就是 Planck。</b>模式數 × 每模式光子數 × 每個光子能量。</li>
+    <li><b>低頻檢查：</b>\(h\nu\ll kT\) 時 \(e^{x}-1\approx x\)，\(\frac{h\nu}{e^{h\nu/kT}-1}\approx kT\)，回到 Rayleigh–Jeans。</li>
+  </ol>
+  <div class="formula"><span class="tag">(9.38)</span>\[ u(\nu)\,d\nu=\frac{8\pi h}{c^3}\,\frac{\nu^3\,d\nu}{e^{h\nu/kT}-1} \]</div>
+  <div class="formula"><span class="tag">(9.40)(9.41)</span>\[ \lambda_{max}T=2.898\times10^{-3}\ \text{m·K}\quad(\text{Wien}),\qquad R=e\sigma T^4,\ \ \sigma=5.67\times10^{-8}\ \text{W/m}^2\text{K}^4 \]</div>
+  <div class="link"><b>例子：</b>例 9.5，1000 K 時 1 cm³ 的腔裡約有 2×10¹⁰ 個光子，平均能量 2.70 kT = 0.23 eV。例 9.6，宇宙背景輻射 2.7 K → λ<sub>max</sub> ≈ 1.1 mm（微波）。例 9.7，從地球收到的 1.4 kW/m² 反推太陽表面約 5800 K。</div>
+
+  <div class="box" id="tool-planck">
+    <div class="hd"><span class="k">互動</span>Planck vs Rayleigh–Jeans</div>
+    <div class="row"><label for="pT">T =</label><input type="range" id="pT" min="1000" max="12000" step="50" value="5800" style="flex:1;min-width:160px"><span class="chip" id="pTv"></span></div>
+    <svg id="planckSvg" class="plot" role="img" aria-label="黑體輻射能量密度對波長"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Planck</span><span><i style="background:var(--muted)"></i>Rayleigh–Jeans（虛線）</span><span><i style="background:linear-gradient(90deg,#8b5cf6,#3b82f6,#22c55e,#eab308,#ef4444)"></i>可見光 400–700 nm</span></div>
+    <div class="out" id="planckOut"></div>
+  </div>
+
+  <div class="box feyn" data-feyn="blackbody">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋（2018 考古題）</div>
+    <p>「為什麼黑體輻射正比於 \(\frac{h\nu^3}{c^3(e^{h\nu/kT}-1)}\)？古典理論錯在哪？」</p>
+    <textarea id="fy-blackbody"></textarea>
+    <div class="row"><button class="ghost" data-reveal="blackbody">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">腔內駐波模式數 \(g(\nu)\propto\nu^2\)（j 空間球殼，×2 偏振，×1/8 只取正）</label></li>
+      <li><label><input type="checkbox">古典每模式 kT → \(u\propto\nu^2T\)，高頻發散（紫外災難）</label></li>
+      <li><label><input type="checkbox">光子是玻色子、數目不守恆 α=0，每模式平均 \(\frac{1}{e^{h\nu/kT}-1}\) 個光子</label></li>
+      <li><label><input type="checkbox">每個光子 hν，三者相乘 → \(\nu^2\cdot h\nu\cdot\frac{1}{e^{h\nu/kT}-1}\propto\frac{h\nu^3}{e^{h\nu/kT}-1}\)</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>黑體輻射</div><div data-quiz="blackbody"></div></div>
+</section>
+
+<!-- ============ EINSTEIN ============ -->
+<section id="einstein">
+  <div class="eyebrow">9.7 · 2021 期末考</div>
+  <h2>愛因斯坦的處理方法：受激放射</h2>
+  <div class="tldr"><span class="t">一句話版</span>兩個能階之間有三種過程：吸收、自發放射、受激放射。要求熱平衡時的光場剛好是 Planck 公式，就能推出 \(B_{12}=B_{21}\)（吸收和受激放射機率一樣），以及 \(A_{21}/B_{21}=8\pi h\nu^3/c^3\)。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>三種過程（課本圖 9.9）。</b>下層 1、上層 2，光場能量密度 u(ν)。每秒：吸收 \(N_1B_{12}u\)；自發放射 \(N_2A_{21}\)（不需要光）；受激放射 \(N_2B_{21}u\)（入射光子「誘發」，放出的光子同方向、同相位，這就是雷射）。</li>
+    <li><b>平衡：上去的 = 下來的。</b>\(N_1B_{12}u=N_2(A_{21}+B_{21}u)\)。</li>
+    <li><b>解出 u。</b>\[u=\frac{A_{21}/B_{21}}{(B_{12}/B_{21})(N_1/N_2)-1}\]而 MB 給 \(N_1/N_2=e^{h\nu/kT}\)。</li>
+    <li><b>和 Planck 比對。</b>Planck 是 \(\dfrac{8\pi h\nu^3/c^3}{e^{h\nu/kT}-1}\)。要對所有 T 都成立，只能 \(B_{12}/B_{21}=1\)、\(A_{21}/B_{21}=8\pi h\nu^3/c^3\)。</li>
+    <li><b>意義：</b>三個係數只要知道一個，其他就決定了。自發/受激的比例 ∝ ν³：頻率越高越難做雷射（X 光雷射很難）。</li>
+  </ol>
+  <div class="formula">\[ N_1B_{12}u(\nu)=N_2\big[A_{21}+B_{21}u(\nu)\big],\qquad \frac{N_1}{N_2}=e^{h\nu/kT} \]</div>
+  <div class="formula">\[ B_{12}=B_{21},\qquad \frac{A_{21}}{B_{21}}=\frac{8\pi h\nu^3}{c^3} \]</div>
+
+  <div class="box feyn" data-feyn="einstein">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「愛因斯坦怎麼從平衡條件推出 B₁₂ = B₂₁？受激放射和自發放射差在哪？」</p>
+    <textarea id="fy-einstein"></textarea>
+    <div class="row"><button class="ghost" data-reveal="einstein">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">列出三種過程與速率：\(N_1B_{12}u\)、\(N_2A_{21}\)、\(N_2B_{21}u\)</label></li>
+      <li><label><input type="checkbox">平衡：吸收 = 自發 + 受激</label></li>
+      <li><label><input type="checkbox">用 MB：\(N_1/N_2=e^{h\nu/kT}\)，解出 u</label></li>
+      <li><label><input type="checkbox">和 Planck 比對，得到 \(B_{12}=B_{21}\)、\(A/B=8\pi h\nu^3/c^3\)</label></li>
+      <li><label><input type="checkbox">受激放射的光子和入射光同向同相（雷射原理），自發放射方向隨機</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>受激放射</div><div data-quiz="einstein"></div></div>
+</section>
+
+<!-- ============ HEAT ============ -->
+<section id="heat">
+  <div class="eyebrow">9.8 · 2020、2021 期末考</div>
+  <h2>固體的比熱</h2>
+  <div class="tldr"><span class="t">一句話版</span>古典：每個原子是三維彈簧，6 個平方項 → 3kT → 莫耳比熱 3R（Dulong–Petit）。但低溫實驗比熱趨近 0。愛因斯坦：把原子振動量子化（間距 hν），低溫時 kT 推不動，比熱就被凍掉。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>古典。</b>每個原子在 x、y、z 三個方向都是諧振子，每方向動能 + 位能 2 個平方項 → 每原子 \(6\times\frac12kT=3kT\)。一莫耳 \(E=3N_0kT=3RT\)，\(c_V=3R\approx25\) J/mol·K（5.97 kcal/kmol·K）。</li>
+    <li><b>實驗不同意。</b>課本圖 9.10：低溫時 c<sub>V</sub> 都掉到 0，鑽石室溫就已經比 3R 低很多。</li>
+    <li><b>愛因斯坦：原子是量子諧振子。</b>每個振子的平均能量不是 kT，而是和光子一樣的形式 \(\frac{h\nu}{e^{h\nu/kT}-1}\)（零點能是常數，微分後不影響比熱）。</li>
+    <li><b>微分得比熱。</b>令 \(x=h\nu/kT\)：\(c_V=3R\,\dfrac{x^2e^{x}}{(e^{x}-1)^2}\)。</li>
+    <li><b>兩個極限（必考）。</b>高溫 x→0：\(e^x-1\approx x\)，分式 → 1，\(c_V\to3R\)。低溫 x→∞：分式 ≈ \(x^2e^{-x}\to0\)，指數贏過平方。</li>
+  </ol>
+  <div class="formula"><span class="tag">(9.50)(9.51)</span>\[ E=3N_0kT=3RT,\qquad c_V=3R=24.9\ \text{J/mol·K} \]</div>
+  <div class="formula"><span class="tag">Einstein</span>\[ E=\frac{3N_0h\nu}{e^{h\nu/kT}-1},\qquad c_V=3R\left(\frac{h\nu}{kT}\right)^2\frac{e^{h\nu/kT}}{(e^{h\nu/kT}-1)^2} \]</div>
+  <div class="note"><b>考卷陷阱：</b>2020 年考卷 (b) 寫「Show that C<sub>V</sub>→∞ as T→∞」。這是錯字：C<sub>V</sub> 在高溫趨近 3R，不會無限大；2021 年同題改成「C<sub>V</sub>→0 as T→0」。考試遇到就寫出真正的極限並說明。<br>Einstein 模型在極低溫掉得太快（指數），實驗是 T³，要用 Debye 模型修正。</div>
+
+  <div class="box" id="tool-heat">
+    <div class="hd"><span class="k">互動</span>Einstein 比熱 vs 溫度</div>
+    <div class="row"><label for="hT">kT / hν =</label><input type="range" id="hT" min="0.05" max="2" step="0.01" value="0.3" style="flex:1;min-width:160px"><span class="chip" id="hTv"></span></div>
+    <svg id="heatSvg" class="plot" role="img" aria-label="Einstein 比熱曲線"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Einstein c<sub>V</sub>/3R</span><span><i style="background:var(--muted)"></i>Dulong–Petit 3R（虛線）</span></div>
+    <div class="out" id="heatOut"></div>
+  </div>
+
+  <div class="box feyn" data-feyn="heat">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼古典理論說固體比熱是 3R？為什麼低溫會掉到 0？」</p>
+    <textarea id="fy-heat"></textarea>
+    <div class="row"><button class="ghost" data-reveal="heat">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">每原子 3 個方向 × (動能+位能) = 6 平方項 → 3kT，一莫耳 3RT，c<sub>V</sub>=3R</label></li>
+      <li><label><input type="checkbox">愛因斯坦：振動能量量子化，每振子平均 \(h\nu/(e^{h\nu/kT}-1)\)</label></li>
+      <li><label><input type="checkbox">高溫 hν≪kT 時退化成 kT → 3R</label></li>
+      <li><label><input type="checkbox">低溫 hν≫kT，熱推不上第一個激發態，比熱 ∝ \(x^2e^{-x}\)→0</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>固體比熱</div><div data-quiz="heat"></div></div>
+</section>
+
+<!-- ============ METAL ============ -->
+<section id="metal">
+  <div class="eyebrow">9.9–9.10 · 2021 期末考 + 第十章伏筆</div>
+  <h2>金屬中的自由電子</h2>
+  <div class="tldr"><span class="t">一句話版</span>電子是費米子，每個狀態只能放一個（自旋上下各一）。絕對零度時電子從最低能量一路填到<b>費米能量 ε<sub>F</sub></b>。銅的 ε<sub>F</sub> = 7 eV，遠大於 kT，所以只有最上面薄薄一層電子能被熱激發。</div>
+
+  <h3>一步一步來</h3>
+  <ol class="steps-list">
+    <li><b>數狀態。</b>和黑體腔一樣數駐波，只是電子的 \(\varepsilon=p^2/2m\)、×2 是自旋。結果 \(g(\varepsilon)d\varepsilon=\frac{8\sqrt2\pi Vm^{3/2}}{h^3}\sqrt\varepsilon\,d\varepsilon\)：狀態數 ∝ √ε。</li>
+    <li><b>T = 0 時填到 ε<sub>F</sub>。</b>\(\int_0^{\varepsilon_F}g(\varepsilon)d\varepsilon=N\) 解出 \(\varepsilon_F=\frac{h^2}{2m}\left(\frac{3N}{8\pi V}\right)^{2/3}\)。只跟電子密度有關。</li>
+    <li><b>例 9.8 銅：</b>每個原子給一個 4s 電子，N/V = 8.5×10²⁸ m⁻³ → ε<sub>F</sub> = 7.04 eV，對應速度 1.6×10⁶ m/s。就算在 0 K，電子也跑得飛快（簡併電子氣）。</li>
+    <li><b>平均能量。</b>3D：\(\bar\varepsilon_0=\frac{\int\varepsilon\sqrt\varepsilon\,d\varepsilon}{\int\sqrt\varepsilon\,d\varepsilon}=\frac35\varepsilon_F\)。（2D 的 g 是常數，答案變 \(\frac12\varepsilon_F\)，考古題。）</li>
+    <li><b>T > 0：</b>\(f_{FD}=\frac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1}\)。只有 ε<sub>F</sub> 附近約 kT 寬的電子會被激發，在 ε = ε<sub>F</sub> 處 f 永遠 = ½。</li>
+    <li><b>所以電子幾乎不貢獻比熱。</b>能動的只佔 ~kT/ε<sub>F</sub> ≈ 0.4%。這解釋了 9.8 節為什麼只算原子振動。</li>
+  </ol>
+  <div class="formula"><span class="tag">(9.56)</span>\[ \varepsilon_F=\frac{h^2}{2m}\left(\frac{3N}{8\pi V}\right)^{2/3},\qquad \bar\varepsilon_0=\frac35\varepsilon_F \]</div>
+  <div class="formula"><span class="tag">(9.57)(9.58)</span>\[ n(\varepsilon)\,d\varepsilon=\frac{(3N/2)\,\varepsilon_F^{-3/2}\sqrt\varepsilon\,d\varepsilon}{e^{(\varepsilon-\varepsilon_F)/kT}+1} \]</div>
+
+  <div class="box" id="tool-fermi">
+    <div class="hd"><span class="k">互動</span>銅的電子能量分布（ε<sub>F</sub> = 7.04 eV）</div>
+    <div class="row"><label for="fT">T =</label><input type="range" id="fT" min="0" max="30000" step="100" value="300" style="flex:1;min-width:160px"><span class="chip" id="fTv"></span></div>
+    <svg id="fermiSvg" class="plot" role="img" aria-label="費米狄拉克分布與電子能量分布"></svg>
+    <div class="legend"><span><i style="background:#8a5cc7"></i>f<sub>FD</sub>(ε)</span><span><i style="background:var(--accent)"></i>n(ε) ∝ √ε · f</span></div>
+    <div class="out" id="fermiOut"></div>
+  </div>
+
+  <div class="box feyn" data-feyn="metal">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「什麼是費米能量？為什麼金屬裡的電子幾乎不貢獻比熱？」</p>
+    <textarea id="fy-metal"></textarea>
+    <div class="row"><button class="ghost" data-reveal="metal">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">電子是費米子，每個態最多一個 → 0 K 時從底部一路填上去</label></li>
+      <li><label><input type="checkbox">填到最高的能量叫 ε<sub>F</sub>，只由電子密度 N/V 決定</label></li>
+      <li><label><input type="checkbox">銅 ε<sub>F</sub> ≈ 7 eV ≫ 室溫 kT ≈ 0.026 eV</label></li>
+      <li><label><input type="checkbox">深處電子上面的態都滿了，不能只吸收 ~kT 的能量；只有 ε<sub>F</sub> 附近 ~kT 的電子能動</label></li>
+      <li><label><input type="checkbox">所以電子比熱 ≈ (kT/ε<sub>F</sub>) 的比例，很小</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>自由電子</div><div data-quiz="metal"></div></div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="exam">
+  <div class="eyebrow">期末考古題 · 第九章相關</div>
+  <h2>考古題實戰</h2>
+  <p>第九章還沒有作業，這些是 2018、2020、2021 期末考出過的題目（題目已改寫）。<b>先在紙上寫</b>，再一層一層開提示。有數值的可以輸入檢查。</p>
+  <div class="note"><b>範圍提醒：</b>同幾份考卷也考了晶格結構（fcc/bcc、配位數）、自由電子模型的漂移速度與電阻率、半導體費米能階，那些屬於下一章（固態），等投影片出來再補。</div>
+
+  <div class="hw" id="x1">
+    <div class="top"><div class="no">X1 · 2020 / 2021</div>
+      Maxwell 速率分布 \(n(v)dv=4\pi N\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-mv^2/2kT}dv\)。求 (a) \(\langle1/v\rangle\)、(b) \(\langle v\rangle\)、(c) \(v_{rms}\)、(d) 最可能速率 \(v_p\)。</div>
+    <div class="steps">
+      <div class="row"><label for="x1a">數值檢查：0°C 的 O₂，v<sub>rms</sub> =</label><input type="text" id="x1a"><span class="cap">m/s</span>
+        <label for="x1b">⟨1/v⟩·⟨v⟩ =</label><input type="text" id="x1b" style="width:80px">
+        <button data-check="x1">檢查</button><span id="x1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>怎麼取平均</span></div><div class="body" hidden>\(\langle g(v)\rangle=\frac1N\int_0^\infty g(v)\,n(v)\,dv\)。令 \(a=m/2kT\)，前面的係數 \(4\pi(a/\pi)^{3/2}\) 先放著。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>要哪個積分</span></div><div class="body" hidden>(a) \(\frac1v\cdot v^2=v\)，要 \(\int v e^{-av^2}dv=\frac{1}{2a}\)。(b) 要 \(\int v^3e^{-av^2}dv=\frac{1}{2a^2}\)。(c) 要 \(\int v^4e^{-av^2}dv=\frac38\sqrt{\pi/a^5}\)。(d) 不用積分：對 \(v^2e^{-av^2}\) 微分 = 0。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>令 \(a=\frac{m}{2kT}\)，\(n(v)/N=4\pi\left(\frac a\pi\right)^{3/2}v^2e^{-av^2}\)。</p>
+        \[ \text{(a)}\ \Big\langle\frac1v\Big\rangle=4\pi\Big(\frac a\pi\Big)^{3/2}\frac{1}{2a}=2\sqrt{\frac a\pi}=\sqrt{\frac{2m}{\pi kT}} \]
+        \[ \text{(b)}\ \langle v\rangle=4\pi\Big(\frac a\pi\Big)^{3/2}\frac{1}{2a^2}=\frac{2}{\sqrt{\pi a}}=\sqrt{\frac{8kT}{\pi m}} \]
+        \[ \text{(c)}\ \langle v^2\rangle=4\pi\Big(\frac a\pi\Big)^{3/2}\frac38\sqrt{\frac{\pi}{a^5}}=\frac{3}{2a}=\frac{3kT}{m}\ \Rightarrow\ v_{rms}=\sqrt{\frac{3kT}{m}} \]
+        \[ \text{(d)}\ \frac{d}{dv}\big(v^2e^{-av^2}\big)=\big(2v-2av^3\big)e^{-av^2}=0\ \Rightarrow\ v_p=\frac{1}{\sqrt a}=\sqrt{\frac{2kT}{m}} \]
+        <p>注意 \(\langle1/v\rangle\neq1/\langle v\rangle\)：兩者相乘 = 4/π ≈ 1.27。O₂ 在 273 K：\(v_{rms}=\sqrt{3(1.381\times10^{-23})(273)/(32\times1.66\times10^{-27})}=461\) m/s。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x2">
+    <div class="top"><div class="no">X2 · 2020 / 2021</div>
+      N 個粒子只有兩個能量狀態 \(E_1=0\)、\(E_2=\varepsilon\)，分布 \(f_i=Ce^{-E_i/kT}\)。(a) 求 C。(b) 求平均能量 ⟨E⟩，並證明 T→0 時 ⟨E⟩→0、T→∞ 時 ⟨E⟩→ε/2。(c) 求熱容量。</div>
+    <div class="steps">
+      <div class="row"><label for="x2a">kT = ε/2 時，⟨E⟩/ε =</label><input type="text" id="x2a" style="width:90px">
+        <button data-check="x2">檢查</button><span id="x2r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>正規化</span></div><div class="body" hidden>兩個態的機率加起來 = 1：\(C\,e^{0}+C\,e^{-\varepsilon/kT}=1\)。（如果 f 代表人數，就是 = N。寫清楚你用哪個。）</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>平均能量</span></div><div class="body" hidden>\(\langle E\rangle=\sum E_if_i=0\cdot f_1+\varepsilon f_2\)。分子分母同乘 \(e^{\varepsilon/kT}\) 會比較好看極限。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>熱容量</span></div><div class="body" hidden>\(C_V=N\frac{d\langle E\rangle}{dT}\)。令 \(x=\varepsilon/kT\)，\(\frac{dx}{dT}=-\frac{x}{T}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ \text{(a)}\ C=\frac{1}{1+e^{-\varepsilon/kT}}\quad(\text{若 }f\text{ 表人數則 }C=\tfrac{N}{1+e^{-\varepsilon/kT}}) \]
+        \[ \text{(b)}\ \langle E\rangle=\frac{\varepsilon e^{-\varepsilon/kT}}{1+e^{-\varepsilon/kT}}=\frac{\varepsilon}{e^{\varepsilon/kT}+1} \]
+        <p>T→0：\(e^{\varepsilon/kT}\to\infty\)，⟨E⟩→0（全在基態）。T→∞：\(e^{\varepsilon/kT}\to1\)，⟨E⟩→ε/2（兩態各半）。</p>
+        \[ \text{(c)}\ C_V=N\frac{d\langle E\rangle}{dT}=Nk\left(\frac{\varepsilon}{kT}\right)^2\frac{e^{\varepsilon/kT}}{(e^{\varepsilon/kT}+1)^2} \]
+        <p>T→0 時 ∝ \(x^2e^{-x}\)→0；T→∞ 時 ∝ \(x^2/4\)→0。中間 kT ≈ 0.42ε 有峰（Schottky 異常）。kT = ε/2 時 ⟨E⟩/ε = 1/(e²+1) ≈ 0.119。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x3">
+    <div class="top"><div class="no">X3 · 2020 / 2021</div>
+      Einstein 比熱 \(C_V=3N_Ak\left(\frac{h\nu}{kT}\right)^2\frac{e^{h\nu/kT}}{(e^{h\nu/kT}-1)^2}\)。(a) 證明 T→∞ 時得到 Dulong–Petit 定律。(b) 證明 T→0 時 C<sub>V</sub>→0。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>換變數</span></div><div class="body" hidden>令 \(x=h\nu/kT\)。T→∞ 就是 x→0，T→0 就是 x→∞。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>兩個近似</span></div><div class="body" hidden>x→0：\(e^x\approx1+x\)，所以 \(e^x-1\approx x\)。x→∞：\(e^x-1\approx e^x\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) x→0：\(\frac{x^2e^x}{(e^x-1)^2}\approx\frac{x^2(1+x)}{x^2}\to1\)，所以 \(C_V\to3N_Ak=3R\)，即 Dulong–Petit。</p>
+        <p>(b) x→∞：\(\frac{x^2e^x}{(e^x-1)^2}\approx x^2e^{-x}\to0\)（指數衰減比 x² 成長快，可用 L'Hôpital 兩次）。</p>
+        <p>若考卷寫「C<sub>V</sub>→∞ as T→∞」：這是錯字，正確極限是 3R，答題時直接說明。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x4">
+    <div class="top"><div class="no">X4 · 2021</div>
+      能階 E₁、E₂ 上的原子數 N₁、N₂ 遵守 Boltzmann 分布並處於動態平衡：\(N_1B_{12}u(f)=N_2\big(A_{21}+B_{21}u(f)\big)\)。求 \(B_{12}/B_{21}\) 與 \(A_{21}/B_{21}\)。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>先解 u</span></div><div class="body" hidden>把 u 移到一邊：\(u(N_1B_{12}-N_2B_{21})=N_2A_{21}\)，再除以 \(N_2B_{21}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>代 Boltzmann、比對 Planck</span></div><div class="body" hidden>\(N_1/N_2=e^{(E_2-E_1)/kT}=e^{hf/kT}\)。Planck：\(u(f)=\frac{8\pi hf^3}{c^3}\frac{1}{e^{hf/kT}-1}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ u=\frac{A_{21}/B_{21}}{\dfrac{B_{12}}{B_{21}}e^{hf/kT}-1}\ \stackrel{!}{=}\ \frac{8\pi hf^3/c^3}{e^{hf/kT}-1} \]
+        <p>對所有溫度都成立 → \(\dfrac{B_{12}}{B_{21}}=1\)，\(\dfrac{A_{21}}{B_{21}}=\dfrac{8\pi hf^3}{c^3}=\dfrac{8\pi(E_2-E_1)^3}{h^2c^3}\)。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x5">
+    <div class="top"><div class="no">X5 · 2021</div>
+      二維自由電子氣，費米能量 ε<sub>F</sub>。求 0 K 時電子的平均能量（用 ε<sub>F</sub> 表示）。</div>
+    <div class="steps">
+      <div class="row"><label for="x5a">ε̄ = ?</label><input type="text" id="x5a" style="width:80px"><span class="cap">× ε<sub>F</sub>（可輸入分數）</span>
+        <button data-check="x5">檢查</button><span id="x5r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>2D 的 g(ε)</span></div><div class="body" hidden>2D 動量空間：半徑 p、寬 dp 的<b>圓環</b>面積 \(2\pi p\,dp\)。\(\varepsilon=p^2/2m\Rightarrow d\varepsilon=p\,dp/m\)，所以 \(p\,dp\propto d\varepsilon\)：g(ε) 是<b>常數</b>。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>平均</span></div><div class="body" hidden>\(\bar\varepsilon=\frac{\int_0^{\varepsilon_F}\varepsilon\,g\,d\varepsilon}{\int_0^{\varepsilon_F}g\,d\varepsilon}\)，g 是常數可以消掉。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        \[ \bar\varepsilon=\frac{\int_0^{\varepsilon_F}\varepsilon\,d\varepsilon}{\int_0^{\varepsilon_F}d\varepsilon}=\frac{\varepsilon_F^2/2}{\varepsilon_F}=\frac12\varepsilon_F \]
+        <p>對照 3D：g ∝ √ε，\(\bar\varepsilon=\frac{\int\varepsilon^{3/2}}{\int\varepsilon^{1/2}}=\frac{2/5}{2/3}\varepsilon_F=\frac35\varepsilon_F\)。維度越高，高能量的狀態越多，平均越高。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x6">
+    <div class="top"><div class="no">X6 · 2021</div>
+      用能量均分定理，求溫度 T 時 (a) 雙原子分子、(b) 三原子分子的平均動能。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>數平方項</span></div><div class="body" hidden>動能只看平移和轉動（振動在室溫凍住，見第八章）。平移永遠 3 個。轉動要看分子是不是一直線。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 雙原子：平移 3 + 轉動 2 → \(\frac52kT\)。</p>
+        <p>(b) 三原子：非直線（如 H₂O）平移 3 + 轉動 3 → \(3kT\)；直線（如 CO₂）同雙原子 \(\frac52kT\)。</p>
+        <p>同學整理的解答卷上，(b) 的「教授公布答案」和同學答案不一樣，而且數字缺漏。考試時把假設寫清楚（直線/非直線、振動算不算），比只寫一個數字安全。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x7">
+    <div class="top"><div class="no">X7 · 2018 / 2021</div>
+      (a) 光子、電子、理想氣體分子能量相同時，哪一個在該能態被找到的機率最高？最低？為什麼？(b) 玻色子和費米子有什麼不同？</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示</button><span>看分母</span></div><div class="body" hidden>回到 <a href="#quantum">9.4</a> 的表：分母差一個 ±1。再用兩粒子對稱/反對稱波函數說明原因。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 最高：光子（玻色子，\(f=\frac{1}{e^{\alpha}e^{\varepsilon/kT}-1}\)）。最低：電子（費米子，+1）。氣體分子（MB）居中。原因：對稱波函數使兩粒子同態的機率是古典的 2 倍；反對稱使它為 0。</p>
+        <p>(b) 玻色子：整數自旋、對稱波函數、BE 統計、可多個佔同一態（雷射、超流）。費米子：半整數自旋、反對稱波函數、FD 統計、遵守包立不相容（原子殼層、金屬的費米能量）。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+const PREFIX='ch9:';
+const FEYN=['dist','gas','quantum','blackbody','einstein','heat','metal'];
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const HB=1.0546e-34, H=6.626e-34, C=2.998e8, EV=1.602e-19, KB=1.381e-23, U_KG=1.6605e-27;
+const fmt=(x,d=3)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3)return x.toPrecision(d);const m=x/Math.pow(10,e);return m.toFixed(d-1)+'×10^'+e};
+const sup=s=>String(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>');
+function parseNum(s){s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;
+  if(s.includes('/')){const [a,b]=s.split('/');return parseFloat(a)/parseFloat(b)}
+  s=s.replace(/[×x]10\^?/i,'e').replace(/\*10\^/,'e');return parseFloat(s)}
+const near=(v,t,tol)=>Math.abs(v-t)<=Math.abs(t)*tol;
+const OK='<span class="ok-t">✓</span>',NO='<span class="no-t">✗</span>';
+const typeset=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+
+function initCore(){
+/* ---------- Feynman boxes ---------- */
+function updateProgress(){
+  let n=0;
+  FEYN.concat(['hw']).forEach(k=>{
+    const box=document.querySelector('[data-feyn="'+k+'"]');if(!box)return;
+    const cb=[...box.querySelectorAll('.checks input')];
+    const done=cb.length&&cb.every(c=>c.checked);
+    const a=document.querySelector('nav.rail a[data-sec="'+k+'"]');if(a)a.classList.toggle('done',done);
+    if(done&&FEYN.includes(k))n++;
+  });
+  $('#progTxt').textContent=n+' / '+FEYN.length;$('#progBar').style.width=(100*n/FEYN.length)+'%';
+}
+$$('[data-feyn]').forEach(box=>{
+  const k=box.dataset.feyn, ta=box.querySelector('textarea'), list=box.querySelector('.checks'), btn=box.querySelector('[data-reveal]');
+  ta.value=store.get('fy-'+k,'');ta.addEventListener('input',()=>store.set('fy-'+k,ta.value));
+  const saved=store.get('ck-'+k,[]);const cbs=[...list.querySelectorAll('input')];
+  cbs.forEach((c,i)=>{c.id='ck-'+k+'-'+i;c.checked=!!saved[i];c.addEventListener('change',()=>{store.set('ck-'+k,cbs.map(x=>x.checked));updateProgress()})});
+  if(saved.some(Boolean)||store.get('rv-'+k,false)){list.hidden=false;btn.textContent='收起重點'}
+  btn.addEventListener('click',()=>{
+    if(list.hidden&&!ta.value.trim()){btn.textContent='先寫幾句再對照（再按一次強制打開）';if(!btn.dataset.warned){btn.dataset.warned=1;return}}
+    list.hidden=!list.hidden;store.set('rv-'+k,!list.hidden);btn.textContent=list.hidden?'對照重點':'收起重點';
+  });
+});
+updateProgress();
+
+/* ---------- Quizzes ---------- */
+$$('[data-quiz]').forEach(host=>{
+  const k=host.dataset.quiz;
+  QUIZ[k].forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<div class="stem">'+(qi+1)+'. '+it.q+'</div><div class="opts"></div><div class="fb" hidden></div>';
+    const opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+    it.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;
+      b.addEventListener('click',()=>{
+        [...opts.children].forEach(x=>x.classList.remove('right','wrong'));
+        const ok=i===it.a;b.classList.add(ok?'right':'wrong');
+        fb.hidden=false;fb.className='fb '+(ok?'ok':'no');
+        fb.querySelector('.r').textContent=ok?'答對了。':'再想想。';
+        fb.querySelector('.ex').hidden=!ok;
+      });opts.appendChild(b)});
+    fb.innerHTML='<span class="r"></span> <span class="ex">'+it.e+'</span>';
+    host.appendChild(d);
+  });
+});
+
+/* ---------- Hint layers ---------- */
+$$('.hw [data-hint]').forEach(b=>b.addEventListener('click',()=>{const body=b.closest('.step').querySelector('.body');body.hidden=!body.hidden;b.classList.toggle('ghost',body.hidden)}));
+}
+
+/* ---------- tiny SVG line plot ---------- */
+// opts: {W,H,x:[min,max],y:[min,max],xl,yl,xt:[ticks],yt:[ticks],series:[{f|pts,color,dash,w}],marks:[{x,label,color}]}
+function plot(svg,o){
+  const W=o.W||560,Hh=o.H||260,L=48,R=14,T=12,B=36;
+  const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R), Y=v=>T+(1-(v-o.y[0])/(o.y[1]-o.y[0]))*(Hh-T-B);
+  let h='';
+  (o.yt||[]).forEach(t=>{h+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${o.yf?o.yf(t):t}</text>`});
+  (o.xt||[]).forEach(t=>{h+=`<text x="${X(t)}" y="${Hh-B+16}" text-anchor="middle">${o.xf?o.xf(t):t}</text>`});
+  h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Hh-B}" y2="${Hh-B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${Hh-B}"/>`;
+  h+=`<text x="${W-R}" y="${Hh-4}" text-anchor="end">${o.xl||''}</text><text x="4" y="${T+4}">${o.yl||''}</text>`;
+  h+=`<defs><clipPath id="${svg.id}-clip"><rect x="${L}" y="${T}" width="${W-L-R}" height="${Hh-T-B}"/></clipPath></defs><g clip-path="url(#${svg.id}-clip)">`;
+  (o.series||[]).forEach(s=>{
+    let pts=s.pts;if(!pts){pts=[];const N=240;for(let i=0;i<=N;i++){const x=o.x[0]+(o.x[1]-o.x[0])*i/N;const y=s.f(x);if(isFinite(y))pts.push([x,y])}}
+    h+=`<polyline fill="none" stroke="${s.color}" stroke-width="${s.w||2.2}" ${s.dash?'stroke-dasharray="5 4"':''} points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(Math.max(Math.min(p[1],o.y[1]*3),o.y[0]-(o.y[1]-o.y[0]))).toFixed(1)).join(' ')}"/>`;
+  });
+  (o.marks||[]).forEach(m=>{h+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Hh-B}" stroke="${m.color||'var(--muted)'}" stroke-dasharray="3 3"/><text x="${X(m.x)+4}" y="${T+12+(m.dy||0)}" style="fill:${m.color||'var(--muted)'}">${m.label}</text>`});
+  h+='</g>';
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
+}
+const QUIZ={
+ dist:[
+  {q:'n(ε) = g(ε) f(ε) 裡，g(ε) 代表什麼？',o:['能量 ε 的一個態平均住幾個粒子','能量 ε 有幾個不同的狀態','粒子總數','溫度'],a:1,e:'g 是「有幾間房」（統計權重/簡併度），f 是「每間住幾人」。'},
+  {q:'兩能階系統（0 和 ε），T→∞ 時平均能量是？',o:['0','ε/2','ε','∞'],a:1,e:'指數因子都 → 1，兩態人數一樣，平均 ε/2。上層人數永遠不會超過下層（熱平衡下）。'},
+  {q:'氫原子 0°C 時幾乎沒有 n=2 的原子，主要因為？',o:['g₂ 太小','10.2 eV ≫ kT = 0.024 eV，指數因子極小','n=2 不存在','電子會游離'],a:1,e:'\\(e^{-10.2/0.0235}\\approx e^{-434}\\)，乘上 g₂/g₁=4 也救不回來。'}
+ ],
+ gas:[
+  {q:'Maxwell 分布中，哪個速率最大？',o:['最可能速率 v_p','平均速率 v̄','均方根速率 v_rms','三者相同'],a:2,e:'\\(\\sqrt2:\\sqrt{8/\\pi}:\\sqrt3\\approx1.41:1.60:1.73\\)。'},
+  {q:'同溫度下 H₂ 和 O₂ 的平均平移動能比是？',o:['16 : 1','4 : 1','1 : 1','1 : 4'],a:2,e:'\\(\\bar\\varepsilon=\\frac32kT\\)，只跟溫度有關。速率才跟 \\(1/\\sqrt m\\) 有關（H₂ 快 4 倍）。'},
+  {q:'室溫 N₂ 的平均動能為什麼是 5/2 kT 而不是 7/2 kT？',o:['N₂ 不會轉','振動間距 ≫ kT，振動被凍住','N₂ 是單原子','能量均分不成立'],a:1,e:'N₂ 振動 ħω ≈ 0.29 eV ≫ 0.026 eV，幾乎都在 υ=0，不分到能量。第八章的結論。'}
+ ],
+ quantum:[
+  {q:'下列哪一個是費米子？',o:['光子','α 粒子（⁴He 原子核）','中子','聲子'],a:2,e:'中子自旋 ½。α 粒子由 4 個費米子組成，總自旋 0，是玻色子。'},
+  {q:'費米–狄拉克分布 f 的最大值是？',o:['無上限','1','½','2'],a:1,e:'分母 \\(e^{\\dots}+1>1\\)，所以 f<1：每個態最多一個粒子（包立）。'},
+  {q:'什麼條件下 BE 和 FD 都會退化成 MB？',o:['T→0','每個態平均人數 ≪ 1（\\(e^{\\alpha}e^{\\varepsilon/kT}\\gg1\\)）','粒子很重','ε=0'],a:1,e:'分母很大時 ±1 可忽略，三種分布一樣。這是稀薄氣體的情況。'}
+ ],
+ blackbody:[
+  {q:'Rayleigh–Jeans 公式錯在哪個假設？',o:['模式數算錯','每個模式平均能量是 kT','光速不對','腔體不是立方體'],a:1,e:'模式數 ∝ ν² 是對的；錯在古典能量均分給每個模式 kT，高頻模式無限多 → 發散。'},
+  {q:'光子氣體的 α 為什麼是 0？',o:['光子沒質量','光子數目不守恆，可被牆壁任意吸收放出','光子不帶電','光子速度固定'],a:1,e:'α 是用來固定總粒子數的。光子數不固定，沒有這個限制，α=0。'},
+  {q:'溫度加倍，黑體的總輻射功率變幾倍？',o:['2','4','8','16'],a:3,e:'Stefan–Boltzmann \\(R=e\\sigma T^4\\)，\\(2^4=16\\)。λ_max 則減半（Wien）。'}
+ ],
+ einstein:[
+  {q:'受激放射放出的光子和入射光子？',o:['方向隨機','同頻率、同方向、同相位','頻率加倍','一定是紅外光'],a:1,e:'這就是雷射（Light Amplification by Stimulated Emission of Radiation）的基礎。'},
+  {q:'A₂₁ / B₂₁ 正比於？',o:['ν','ν²','ν³','1/ν'],a:2,e:'\\(8\\pi h\\nu^3/c^3\\)。頻率越高，自發放射相對越強，越難維持受激放射 → 短波長雷射難做。'},
+  {q:'不需要外加光場就會發生的是？',o:['吸收','自發放射','受激放射','三者都需要'],a:1,e:'速率 \\(N_2A_{21}\\)，沒有 u(ν)。'}
+ ],
+ heat:[
+  {q:'Dulong–Petit 的 3R 是怎麼來的？',o:['每原子 3 個平方項','每原子 6 個平方項 × ½kT','每原子 3 個振動量子','電子貢獻'],a:1,e:'3 個方向 × (動能 + 位能) = 6 個，6 × ½kT = 3kT/原子 → 3R/莫耳。'},
+  {q:'Einstein 模型中，低溫比熱趨近 0 的速度是？',o:['∝ T','∝ T³','∝ \\(x^2e^{-x}\\)（指數）','不會趨近 0'],a:2,e:'指數掉太快；實驗是 T³，Debye 模型才對。考試寫 Einstein 的結果就好。'},
+  {q:'為什麼室溫下鑽石的比熱遠小於 3R？',o:['鑽石原子太重','碳原子輕、鍵很硬 → hν 大，室溫還不算「高溫」','鑽石是絕緣體','鑽石沒有振動'],a:1,e:'\\(\\nu\\propto\\sqrt{k/m}\\)，硬鍵 + 輕原子 → hν ≫ kT，振動還沒完全「解凍」。'}
+ ],
+ metal:[
+  {q:'絕對零度時，金屬自由電子的平均能量（3D）是？',o:['0','\\(\\frac12\\varepsilon_F\\)','\\(\\frac35\\varepsilon_F\\)','\\(\\varepsilon_F\\)'],a:2,e:'\\(\\int\\varepsilon^{3/2}/\\int\\varepsilon^{1/2}=\\frac35\\varepsilon_F\\)。不是 0：包立原理逼它們往上填。'},
+  {q:'任何 T > 0 時，f_FD(ε_F) 等於？',o:['0','½','1','與 T 有關'],a:1,e:'\\(\\frac{1}{e^0+1}=\\frac12\\)。'},
+  {q:'電子密度變成 8 倍，費米能量變幾倍？',o:['2','4','8','64'],a:1,e:'\\(\\varepsilon_F\\propto(N/V)^{2/3}\\)，\\(8^{2/3}=4\\)。'}
+ ]
+};
+
+/* ---------- Two-level system ---------- */
+function drawTwo(){
+  const t=+$('#tT').value;$('#tTv').textContent=t.toFixed(2);
+  const E=t=>1/(Math.exp(1/t)+1), Cv=t=>{const x=1/t;return x*x*Math.exp(x)/Math.pow(Math.exp(x)+1,2)};
+  plot($('#twoSvg'),{x:[0,3],y:[0,0.55],xl:'kT / ε',yl:'',xt:[0,0.5,1,1.5,2,2.5,3],yt:[0,0.1,0.2,0.3,0.4,0.5],
+    series:[{f:t=>t<=0?0:E(t),color:'var(--accent)'},{f:t=>t<=0?0:Cv(t),color:'var(--amber)'}],marks:[{x:t,label:'現在'}]});
+  const p2=Math.exp(-1/t)/(1+Math.exp(-1/t));
+  $('#twoOut').innerHTML='下層 '+(100*(1-p2)).toFixed(1)+'%　上層 <b>'+(100*p2).toFixed(1)+'%</b><br>⟨E⟩ = ε/(e<sup>ε/kT</sup>+1) = <b>'+E(t).toFixed(3)+' ε</b>　C/(Nk) = <b>'+Cv(t).toFixed(3)+'</b>';
+}
+$('#tT').addEventListener('input',drawTwo);drawTwo();
+
+/* ---------- Maxwell speeds ---------- */
+function drawMx(){
+  const M=+$('#mxGas').value*U_KG,T=+$('#mxT').value;$('#mxTv').textContent=T+' K';
+  const a=M/(2*KB*T),n=v=>4*Math.PI*Math.pow(a/Math.PI,1.5)*v*v*Math.exp(-a*v*v);
+  const vp=Math.sqrt(2*KB*T/M),vb=Math.sqrt(8*KB*T/(Math.PI*M)),vr=Math.sqrt(3*KB*T/M);
+  const X=+$('#mxGas').value<5?8000:2000;
+  const ymax=n(vp)*1.2;
+  plot($('#mxSvg'),{x:[0,X],y:[0,ymax],xl:'v (m/s)',yl:'n(v)/N',xt:[0,X/4,X/2,3*X/4,X],yt:[],
+    series:[{f:n,color:'var(--accent)'}],
+    marks:[{x:vp,label:'v_p',color:'var(--good)'},{x:vb,label:'v̄',color:'var(--amber)',dy:16},{x:vr,label:'v_rms',color:'var(--bad)',dy:32}]});
+  $('#mxOut').innerHTML='v<sub>p</sub> = '+vp.toFixed(0)+'　v̄ = '+vb.toFixed(0)+'　v<sub>rms</sub> = <b>'+vr.toFixed(0)+'</b> m/s　|　v<sub>rms</sub>/v̄ = '+(vr/vb).toFixed(3)+'<br>平均平移動能 ³⁄₂kT = '+(1.5*KB*T/EV).toFixed(4)+' eV（任何氣體都一樣）';
+}
+$('#mxGas').addEventListener('change',drawMx);$('#mxT').addEventListener('input',drawMx);drawMx();
+
+/* ---------- Three distributions ---------- */
+function drawDist(){
+  const al=+$('#dA').value;$('#dAv').textContent=al.toFixed(2);
+  plot($('#distSvg'),{x:[0,4],y:[0,2],xl:'ε / kT',yl:'f(ε)',xt:[0,1,2,3,4],yt:[0,0.5,1,1.5,2],
+    series:[{f:e=>1/Math.exp(al+e),color:'#3f7ad1'},{f:e=>1/(Math.exp(al+e)-1),color:'var(--accent)'},{f:e=>1/(Math.exp(al+e)+1),color:'#8a5cc7'}]});
+}
+$('#dA').addEventListener('input',drawDist);drawDist();
+
+/* ---------- Planck ---------- */
+function drawPlanck(){
+  const T=+$('#pT').value;$('#pTv').textContent=T+' K';
+  const lm=2.898e-3/T*1e9; // nm
+  const u=l=>{const L=l*1e-9;return 8*Math.PI*H*C/Math.pow(L,5)/(Math.exp(H*C/(L*KB*T))-1)};
+  const rj=l=>{const L=l*1e-9;return 8*Math.PI*KB*T/Math.pow(L,4)};
+  const peak=u(lm),X=Math.min(4000,Math.max(1500,lm*5));
+  const svg=$('#planckSvg');
+  plot(svg,{x:[0,X],y:[0,1.15],xl:'λ (nm)',yl:'u(λ)，以峰值=1',xt:[0,X/4,X/2,3*X/4,X].map(Math.round),yt:[0,0.5,1],
+    series:[{f:l=>l<=0?0:u(l)/peak,color:'var(--accent)'},{f:l=>l<=0?9:rj(l)/peak,color:'var(--muted)',dash:1,w:1.5}],
+    marks:[{x:lm,label:'λmax = '+lm.toFixed(0)+' nm',color:'var(--accent)'}]});
+  // visible band
+  const W=560,L0=48,R0=14,xs=v=>L0+v/X*(W-L0-R0);
+  svg.insertAdjacentHTML('afterbegin',`<defs><linearGradient id="vis"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".3" stop-color="#3b82f6"/><stop offset=".55" stop-color="#22c55e"/><stop offset=".75" stop-color="#eab308"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><rect x="${xs(400)}" y="12" width="${xs(700)-xs(400)}" height="212" fill="url(#vis)" opacity=".13"/>`);
+  const R=5.67e-8*Math.pow(T,4);
+  const reg=lm<400?'紫外':lm<700?'可見光':'紅外';
+  $('#planckOut').innerHTML='Wien：λ<sub>max</sub> = 2.898×10<sup>-3</sup>/T = <b>'+lm.toFixed(0)+' nm</b>（'+reg+'）<br>Stefan–Boltzmann：R = σT⁴ = <b>'+sup(fmt(R))+' W/m²</b>，是 5800 K 的 '+(Math.pow(T/5800,4)).toFixed(2)+' 倍<br>虛線 Rayleigh–Jeans 在長波長和 Planck 重合，短波長往上衝（紫外災難）。';
+}
+$('#pT').addEventListener('input',drawPlanck);drawPlanck();
+
+/* ---------- Einstein heat ---------- */
+function drawHeat(){
+  const t=+$('#hT').value;$('#hTv').textContent=t.toFixed(2);
+  const c=t=>{if(t<=0)return 0;const x=1/t;return x*x*Math.exp(x)/Math.pow(Math.exp(x)-1,2)};
+  plot($('#heatSvg'),{x:[0,2],y:[0,1.1],xl:'kT / hν',yl:'c_V / 3R',xt:[0,0.5,1,1.5,2],yt:[0,0.25,0.5,0.75,1],
+    series:[{f:c,color:'var(--accent)'},{f:()=>1,color:'var(--muted)',dash:1,w:1.5}],marks:[{x:t,label:'現在'}]});
+  const x=1/t;
+  $('#heatOut').innerHTML='x = hν/kT = '+x.toFixed(2)+'　c<sub>V</sub> = <b>'+c(t).toFixed(3)+' × 3R</b> = '+(c(t)*24.94).toFixed(2)+' J/mol·K<br>'+(x>3?'低溫區：≈ 3R·x²e<sup>−x</sup> = '+(x*x*Math.exp(-x)).toFixed(3)+'×3R，振動被凍住':x<0.5?'高溫區：接近 Dulong–Petit 3R':'過渡區');
+}
+$('#hT').addEventListener('input',drawHeat);drawHeat();
+
+/* ---------- Fermi ---------- */
+function drawFermi(){
+  const T=+$('#fT').value,EF=7.04;$('#fTv').textContent=T+' K';
+  const kT=8.617e-5*T;
+  const f=e=>T===0?(e<EF?1:e===EF?0.5:0):1/(Math.exp((e-EF)/kT)+1);
+  const n=e=>Math.sqrt(Math.max(e,0)/EF)*f(e);
+  plot($('#fermiSvg'),{x:[0,10],y:[0,1.15],xl:'ε (eV)',yl:'',xt:[0,2,4,6,7.04,8,10].map(v=>v),xf:v=>v===7.04?'ε_F':v,yt:[0,0.5,1],
+    series:[{f:f,color:'#8a5cc7'},{f:n,color:'var(--accent)'}]});
+  $('#fermiOut').innerHTML='kT = <b>'+kT.toFixed(4)+' eV</b>　kT/ε<sub>F</sub> = '+(kT/EF*100).toFixed(2)+'%<br>'+(T===0?'0 K：ε<sub>F</sub> 以下全滿，以上全空（階梯）':'只有 ε<sub>F</sub> ± 幾個 kT 的範圍被「抹平」，其他電子不受溫度影響')+'<br>銅熔點約 1358 K，就算熔化 kT 也只有 ε<sub>F</sub> 的 1.7%。';
+}
+$('#fT').addEventListener('input',drawFermi);drawFermi();
+
+/* ---------- Exam checks ---------- */
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.check;
+  if(k==='x1'){const a=parseNum($('#x1a').value),c=parseNum($('#x1b').value);
+    let m=(near(a,461,.02)?OK:NO)+' v_rms　'+(near(c,4/Math.PI,.02)?OK:NO)+' 乘積';
+    if(near(a,461*Math.SQRT2,.02))m+='　m 用成 O 原子（16 u）了？題目是 O₂ 分子 32 u。';
+    if(near(c,1,.02))m+='　⟨1/v⟩ 不等於 1/⟨v⟩，乘起來不是 1。';$('#x1r').innerHTML=m}
+  if(k==='x2'){const a=parseNum($('#x2a').value);let m=near(a,1/(Math.exp(2)+1),.03)?OK+' 對了，1/(e²+1)':NO;
+    if(near(a,Math.exp(-2),.03))m+=' 忘了除以正規化的 (1+e^{−2})。';$('#x2r').innerHTML=m}
+  if(k==='x5'){const a=parseNum($('#x5a').value);let m=near(a,0.5,.01)?OK+' 對了':NO;
+    if(near(a,0.6,.01))m+=' 那是 3D 的答案，2D 的 g(ε) 是常數。';$('#x5r').innerHTML=m}
+}));
+initCore();
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
