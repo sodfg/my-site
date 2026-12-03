@@ -145,21 +145,38 @@ input[type=range]{accent-color:var(--accent)}
 .exam-tag{font-family:var(--f-mono);font-size:11px;color:var(--bad);margin-left:6px}
 @media (max-width:860px){nav.rail .chap{margin:0 8px 0 0}}
 ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
+/* textbook-style blocks */
+.goal{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:14px 0 18px;background:var(--surface);font-size:15px}
+.goal b.t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--good);margin-bottom:2px}
+.goal ul{margin:4px 0 0;padding-left:20px}
+.ex{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;background:var(--surface)}
+.ex>.t{font-family:var(--f-display);font-weight:700;margin-bottom:6px}
+.ex>.t span{font-family:var(--f-mono);font-size:11px;color:var(--amber);margin-right:6px}
+.miscon{border-left:3px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.miscon b.t{color:var(--bad)}
+figure.fig{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+figure.fig svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+figure.fig svg text{fill:var(--muted);font-size:12px}
+figure.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sumtbl th:first-child{width:28%}
+h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
+@media (max-width:600px){main mjx-container:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
 </style>
 <div class="wrap">
 <nav class="rail" id="rail">
   <div class="chap"><a href="Ch7_study.html">Ch7</a><a href="Ch8_study.html" class="on">Ch8</a><a href="Ch9_study.html">Ch9</a></div>
   <div class="brand">Ch8 分子</div>
-  <a href="#start" data-sec="start"><span class="dot"></span>怎麼用這頁</a>
-  <a href="#bond" data-sec="bond"><span class="dot"></span>鍵結與對稱<span class="hwtag">HW1</span></a>
-  <a href="#h2" data-sec="h2"><span class="dot"></span>H₂⁺ 與 H₂<span class="hwtag">HW1</span></a>
-  <a href="#complex" data-sec="complex"><span class="dot"></span>複雜分子</a>
-  <a href="#rot" data-sec="rot"><span class="dot"></span>轉動能階<span class="hwtag">HW2·3</span></a>
-  <a href="#vib" data-sec="vib"><span class="dot"></span>振動能階<span class="hwtag">HW4·5</span></a>
-  <a href="#elec" data-sec="elec"><span class="dot"></span>螢光與磷光</a>
+  <a href="#start" data-sec="start"><span class="dot"></span>導讀</a>
+  <a href="#pre" data-sec="pre"><span class="dot"></span>0 先備知識</a>
+  <a href="#bond" data-sec="bond"><span class="dot"></span>1 鍵結與對稱<span class="hwtag">HW1</span></a>
+  <a href="#h2" data-sec="h2"><span class="dot"></span>2 H₂⁺ 與 H₂<span class="hwtag">HW1</span></a>
+  <a href="#complex" data-sec="complex"><span class="dot"></span>3 複雜分子</a>
+  <a href="#rot" data-sec="rot"><span class="dot"></span>4 轉動能階<span class="hwtag">HW2·3</span></a>
+  <a href="#vib" data-sec="vib"><span class="dot"></span>5 振動能階<span class="hwtag">HW4·5</span></a>
+  <a href="#elec" data-sec="elec"><span class="dot"></span>6 螢光與磷光</a>
   <a href="#hw" data-sec="hw"><span class="dot"></span>作業 8 實戰</a>
   <a href="#exam" data-sec="exam"><span class="dot"></span>考古題</a>
-  <div class="prog">講會的段落 <span id="progTxt">0 / 6</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 7</span><div class="bar"><i id="progBar"></i></div></div>
 </nav>
 
 <main>
@@ -167,72 +184,194 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 <section id="start" style="padding-top:8px">
   <div class="eyebrow">Modern Physics EE3015 · Chapter 8</div>
   <h1>分子：兩顆原子靠近之後，會發生什麼事</h1>
-  <p class="lead">第七章處理一顆原子裡的很多電子。這一章把兩顆（或更多）原子放在一起：電子要怎麼分配，原子才會黏住？黏住之後，整個分子還能<b>轉</b>、能<b>振動</b>，這兩種運動也都是量子化的，各自對應一段光譜。</p>
+  <p class="lead">前面幾章都在處理「一顆原子」：氫原子的能階（第六章）、很多電子怎麼排（第七章）。可是自然界裡大部分的物質不是單獨的原子，而是<b>分子</b>：水 H₂O、氧氣 O₂、二氧化碳 CO₂。這一章回答兩個問題：<b>原子為什麼會黏在一起？</b>黏在一起以後，<b>分子會有哪些新的能階、放出什麼光？</b></p>
+
   <div class="strip" aria-label="分子三種能階對應的光譜區：微波、紅外、可見紫外">
     <i style="left:12%;background:#7aa7ff;box-shadow:0 0 12px #7aa7ff"></i><i style="left:46%;background:#ff7a4e;box-shadow:0 0 12px #ff7a4e"></i><i style="left:82%;background:#c58bff;box-shadow:0 0 12px #c58bff"></i>
     <span style="left:8px">轉動·微波</span><span style="left:38%">振動·紅外</span><span style="right:8px">電子·可見/UV</span>
   </div>
-  <p class="cap">同一顆分子有三層能階，能量差一層比一層大約 100 倍。這張圖整章都會用到。</p>
+  <p class="cap">本章最重要的一張圖：同一顆分子有三種能階，能量一種比一種大約 100 倍，所以各自落在不同的光譜區。</p>
 
-  <h3>這頁怎麼用（費曼學習法）</h3>
-  <ol>
-    <li><b>一句話版</b>：先看淺橘底那一句，懂了再往下。</li>
-    <li><b>白話講解 + 公式卡</b>：公式只放作業和考試真的會用到的。</li>
-    <li><b>換你講</b>：用自己的話打出來，再按「對照重點」勾出有講到的。全勾完左邊的點變綠。</li>
-    <li><b>小測驗 / 互動工具</b>：馬上檢查自己。</li>
+  <h3>這章的故事線</h3>
+  <ol class="steps-list">
+    <li><b>鍵是怎麼形成的</b>（第 1–3 節）：用波函數相加的想法，解釋電子為什麼能把兩個原子核「黏」住，以及分子的形狀從哪來。</li>
+    <li><b>分子會轉</b>（第 4 節）：整顆分子像啞鈴一樣轉，轉動能量是量子化的 → 微波光譜。</li>
+    <li><b>分子會振動</b>（第 5 節）：兩顆原子之間的鍵像彈簧 → 紅外光譜。</li>
+    <li><b>電子也會跳</b>（第 6 節）：電子在分子能階之間跳 → 可見光、紫外光，以及螢光和磷光。</li>
   </ol>
-  <p>最後兩段是 <a href="#hw">作業 8</a> 和 <a href="#exam">期末考古題</a>，都是分層提示，先自己算，卡住再一層一層打開。</p>
 
-  <h3>開始前：五個名詞</h3>
-  <dl class="gloss">
-    <dt>鍵結能</dt><dd>把分子拆回分開的原子需要的能量。越大越難拆。H₂ 是 4.5 eV。</dd>
-    <dt>縮減質量 m′</dt><dd>兩顆東西一起轉或一起振動時，可以假裝成「一顆質量 \(m'=\frac{m_1m_2}{m_1+m_2}\) 的東西」在動。H₂ 的 m′ 是一顆氫原子質量的一半。</dd>
-    <dt>轉動慣量 I</dt><dd>「轉動版的質量」：越大越難轉快。雙原子分子 \(I=m'R^2\)，R 是鍵長。</dd>
-    <dt>諧振子</dt><dd>彈簧上的質點。第五章算過它的量子版：能量 \((\upsilon+\tfrac12)\hbar\omega\)，間距固定、最低能量不是 0。</dd>
-    <dt>選擇規則</dt><dd>哪些躍遷「准許」放光。轉動 \(\Delta J=\pm1\)，振動 \(\Delta\upsilon=\pm1\)，電子態 \(\Delta S=0\)。</dd>
-  </dl>
-  <div class="link"><b>和前面章節的連結：</b>本章用到三個舊工具。第五章的<b>箱中粒子與諧振子</b>、第六章的<b>角動量量子化</b> \(\sqrt{l(l+1)}\hbar\)、第七章的<b>對稱/反對稱波函數與包立原理</b>。看到它們就回想一下。</div>
+  <h3>這頁怎麼讀</h3>
+  <p>這一頁設計成<b>不用老師、照順序讀就能學會</b>。每一節都是同樣的結構：</p>
+  <div class="tbl"><table>
+    <tr><th>區塊</th><th>長相</th><th>用途</th></tr>
+    <tr><td>學習目標</td><td>綠色小標的框</td><td>讀完這節你應該會的事，可以先看一眼</td></tr>
+    <tr><td>一句話版</td><td>淺橘底</td><td>整節的核心，先看懂這句再往下</td></tr>
+    <tr><td>正文 + 圖</td><td>一般段落、編號步驟</td><td>從你已經會的東西一步步推過來</td></tr>
+    <tr><td>例題</td><td>左邊黃線的框</td><td>課本例題的完整步驟，建議先蓋住答案自己算</td></tr>
+    <tr><td>常見誤解</td><td>左邊紅線</td><td>考試最常錯的地方</td></tr>
+    <tr><td>本節小結</td><td>表格</td><td>複習時只看這裡</td></tr>
+    <tr><td>換你講 / 小測驗</td><td>最後兩個框</td><td>費曼學習法：用自己的話講一次，講不出來的就是還沒懂的</td></tr>
+  </table></div>
+  <p>「換你講」的重點全部勾完，左邊目錄的點會變綠。你打的字只存在這台電腦的瀏覽器裡。</p>
+  <div class="link"><b>如果你量子力學不太熟：</b>從 <a href="#pre">第 0 節 先備知識</a> 開始。它把第五到七章這章會用到的東西，用白話重講一次。已經熟的話可以直接跳到第 1 節。</div>
 
   <h3>作業對應地圖</h3>
   <div class="map">
-    <a href="#h2"><b>HW 1</b>H₂⁺ 中間放多少負電荷，鍵結能一樣<br><small>8.3 H₂⁺ 分子離子</small></a>
-    <a href="#rot"><b>HW 2</b>H₂、D₂ 最低四個轉動能量<br><small>8.6 轉動能階</small></a>
-    <a href="#rot"><b>HW 3</b>轉動的對應原理<br><small>8.6 + 第四章 4.6</small></a>
-    <a href="#vib"><b>HW 4</b>H₂ 當諧振子：能量、解離量子數<br><small>8.7 振動能階</small></a>
-    <a href="#vib"><b>HW 5</b>NaCl 振動間距 → 力常數<br><small>8.7 振動能階</small></a>
+    <a href="#h2"><b>HW 1</b>H₂⁺ 中間放多少負電荷，鍵結能一樣<br><small>第 2 節</small></a>
+    <a href="#rot"><b>HW 2</b>H₂、D₂ 最低四個轉動能量<br><small>第 4 節</small></a>
+    <a href="#rot"><b>HW 3</b>轉動的對應原理<br><small>第 4 節</small></a>
+    <a href="#vib"><b>HW 4</b>H₂ 當諧振子：能量、解離量子數<br><small>第 5 節</small></a>
+    <a href="#vib"><b>HW 5</b>NaCl 振動間距 → 力常數<br><small>第 5 節</small></a>
   </div>
-  <div class="note">截止日 <b>2026/12/5</b>，上傳 NTU Cool，檔名 <code>學號_hw8.pdf</code>，要寫推導過程。</div>
+  <div class="note">作業 8 截止 <b>2026/12/5</b>，上傳 NTU Cool，檔名 <code>學號_hw8.pdf</code>，要寫推導過程。</div>
+</section>
+
+<!-- ============ PRE ============ -->
+<section id="pre">
+  <div class="eyebrow">第 0 節 · 先備知識（第五到七章的重點複習）</div>
+  <h2>開始前你需要知道的七件事</h2>
+  <div class="goal"><b class="t">學習目標</b>讀完這節，你應該能用白話說出：
+    <ul><li>波函數 ψ 是什麼，\(|\psi|^2\) 代表什麼</li><li>為什麼「被關住」的粒子能量是一階一階的</li><li>諧振子和轉動的能階公式長什麼樣</li><li>光子能量和能階差的關係，以及 eV、波長怎麼換</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>量子世界裡，粒子用波函數 ψ 描述；只要粒子被關在某個範圍裡（箱子、彈簧、原子核旁邊），它的能量就只能取某些特定值。能階之間跳一次，就吸收或放出一個能量剛好等於能階差的光子。</div>
+
+  <h3>0.1 波函數 ψ：粒子「在哪裡」的機率波</h3>
+  <p>古典力學裡，一顆球在某個時刻有確定的位置。量子力學說：微小的粒子（像電子）沒有確定的位置，我們只能知道它<b>出現在每個地方的機率</b>。描述這件事的函數叫<b>波函數</b> \(\psi(x)\)。</p>
+  <ul>
+    <li>ψ 本身可以是正、可以是負，沒有直接的物理意義。</li>
+    <li>\(|\psi(x)|^2\) 是<b>機率密度</b>：\(|\psi|^2\) 大的地方，電子比較常出現。</li>
+    <li>所有地方的機率加起來是 1：\(\int|\psi|^2dx=1\)，這叫<b>正規化</b>。</li>
+  </ul>
+  <p>因為 ψ 是「波」，兩個波函數可以<b>相加</b>（疊加）。同號的地方加強，異號的地方抵消，這跟水波、聲波的干涉一模一樣。<b>這件事是第 1 節「為什麼會成鍵」的關鍵。</b></p>
+
+  <h3>0.2 被關住 → 能量量子化</h3>
+  <p>想像一條兩端綁住的吉他弦：它只能用某些特定的方式振動（基音、第二泛音……），因為兩端必須是不動的節點。電子的波函數也一樣：如果電子被關在一個長度 L 的箱子裡，ψ 在牆壁上必須是 0，所以箱子裡只能放「整數個半波長」。</p>
+  <figure class="fig"><svg id="figBox" class="plot" role="img" aria-label="箱中粒子 n=1,2,3 的波函數"></svg>
+    <figcaption>圖 0-1　箱中粒子的前三個波函數。n 越大，波長越短，能量越高。（自繪示意）</figcaption></figure>
+  <p>波長被限制 → 動量 \(p=h/\lambda\) 被限制 → 能量 \(E=p^2/2m\) 被限制：</p>
+  <div class="formula"><span class="tag">第五章</span>\[ E_n=\frac{n^2h^2}{8mL^2},\qquad n=1,2,3,\dots \]</div>
+  <p>重點不是這個公式本身，而是兩個觀念：(1) <b>被關住就會量子化</b>；(2) <b>關得越小（L 越小），能階間距越大</b>。第 1 節會把兩個原子核想成兩個相鄰的箱子。</p>
+
+  <h3>0.3 諧振子：彈簧的量子版</h3>
+  <p>普物學過：質量 m 接在彈簧常數 k 的彈簧上，振動頻率 \(\nu=\frac{1}{2\pi}\sqrt{k/m}\)，位能 \(U=\frac12kx^2\) 是一條拋物線。量子力學解出來的能量是：</p>
+  <div class="formula"><span class="tag">第五章</span>\[ E_n=\left(n+\tfrac12\right)h\nu=\left(n+\tfrac12\right)\hbar\omega,\qquad n=0,1,2,\dots,\quad \omega=\sqrt{k/m} \]</div>
+  <figure class="fig"><svg id="figHO" class="plot" role="img" aria-label="諧振子拋物線位能與等間距能階"></svg>
+    <figcaption>圖 0-2　拋物線位能裡的能階：間距全部相等（都是 hν），最低的一階不是 0，而是 ½hν。（自繪示意）</figcaption></figure>
+  <p>三個特徵要記住：<b>等間距</b>、<b>最低能量 ½hν 不是 0</b>（叫零點能，因為粒子不可能完全靜止）、<b>只能一階一階跳</b>。第 5 節的分子振動就是這個。</p>
+  <div class="note"><b>符號提醒：</b>\(\hbar=h/2\pi=1.055\times10^{-34}\) J·s，\(\omega=2\pi\nu\)。所以 \(h\nu=\hbar\omega\)，兩種寫法是同一件事。</div>
+
+  <h3>0.4 角動量也是量子化的</h3>
+  <p>第六章解氫原子時發現：角動量的大小不能隨便取，只能是</p>
+  <div class="formula"><span class="tag">第六章</span>\[ L=\sqrt{l(l+1)}\,\hbar,\qquad l=0,1,2,\dots \]</div>
+  <p>注意是 \(\sqrt{l(l+1)}\) 不是 \(l\)。這個規則對<b>任何</b>轉動都成立，不只是電子繞原子核。第 4 節會把它用在整顆分子的轉動上，只是把 l 改名叫 J。</p>
+
+  <h3>0.5 氫原子</h3>
+  <ul>
+    <li>能階：\(E_n=-\dfrac{13.6\ \text{eV}}{n^2}\)。基態 −13.6 eV，負號代表電子被綁住；要把它拉走（游離）需要 13.6 eV。</li>
+    <li>如果原子核電荷是 Ze（類氫離子，如 He⁺ 的 Z=2）：\(E_n=-13.6\,Z^2/n^2\) eV，所以 He⁺ 基態是 −54.4 eV。</li>
+    <li>基態 1s 的波函數 \(\psi_{1s}\propto e^{-r/a_0}\)：在原子核上最大，往外指數衰減，沒有節點。\(a_0=0.0529\) nm 是波耳半徑。</li>
+  </ul>
+
+  <h3>0.6 自旋與包立原理（第七章）</h3>
+  <ul>
+    <li>電子有自旋，\(m_s=\pm\frac12\)（上或下）。</li>
+    <li><b>包立不相容原理：</b>兩個電子不能處在完全相同的狀態。</li>
+    <li>更深一層的說法：兩個電子對調，總波函數必須變號（<b>反對稱</b>）。所以如果「空間部分」是對稱的，「自旋部分」就必須是反對稱的，也就是兩個自旋<b>反平行</b>（一上一下，總自旋 S = 0）。第 2 節會用到。</li>
+  </ul>
+
+  <h3>0.7 光子、能階與單位換算</h3>
+  <p>原子或分子從高能階 \(E_i\) 跳到低能階 \(E_f\)，放出一個光子，光子能量剛好等於能階差；反過來吸收光子就往上跳：</p>
+  <div class="formula">\[ h\nu=\frac{hc}{\lambda}=E_i-E_f \]</div>
+  <p>好用的換算（全章都會用）：</p>
+  <div class="tbl"><table>
+    <tr><th>量</th><th>值</th><th>用途</th></tr>
+    <tr><td>1 eV</td><td>\(1.602\times10^{-19}\) J</td><td>eV ↔ J</td></tr>
+    <tr><td>hc</td><td>1240 eV·nm</td><td>\(\lambda(\text{nm})=1240/E(\text{eV})\)</td></tr>
+    <tr><td>\(e^2/4\pi\varepsilon_0\)</td><td>1.44 eV·nm</td><td>庫侖位能 \(U=1.44/r\)（eV，r 用 nm）</td></tr>
+    <tr><td>1 u（原子質量單位）</td><td>\(1.66\times10^{-27}\) kg</td><td>質子 ≈ 1.007 u，代公式前要換成 kg</td></tr>
+    <tr><td>室溫 kT</td><td>≈ 0.026 eV（≈ 1/40 eV）</td><td>熱擾動的典型能量</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>能量</th><th>波長</th><th>光譜區</th><th>本章對應</th></tr>
+    <tr><td>~10⁻³ eV</td><td>~1 mm</td><td>微波</td><td>轉動</td></tr>
+    <tr><td>~0.1 eV</td><td>~10 μm</td><td>紅外</td><td>振動</td></tr>
+    <tr><td>~1–10 eV</td><td>~100–1000 nm</td><td>可見、紫外</td><td>電子能階</td></tr>
+  </table></div>
+  <div class="note"><b>關於 kT：</b>溫度 T 的環境裡，分子互相碰撞交換的能量大約是 kT。如果某個激發需要的能量 <b>遠大於 kT</b>，熱就推不上去，幾乎所有分子都留在最低能階；<b>遠小於 kT</b>，則很多分子都在高一點的能階。第 4、5 節會用這個判斷。</div>
+
+  <div class="box feyn" data-feyn="pre">
+    <div class="hd"><span class="k">換你講</span>先備知識自我檢查</div>
+    <p>「為什麼被關在箱子裡的電子，能量只能是某些值？諧振子的能階有哪三個特徵？」</p>
+    <textarea id="fy-pre" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="pre">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">波函數在牆上必須為 0，所以只能放整數個半波長</label></li>
+      <li><label><input type="checkbox">波長被限制 → 動量、能量也被限制（量子化）</label></li>
+      <li><label><input type="checkbox">諧振子：等間距 hν、最低是 ½hν（零點能）、一次只跳一階</label></li>
+      <li><label><input type="checkbox">光子能量 = 能階差，λ(nm) = 1240 / E(eV)</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>先備知識</div><div data-quiz="pre"></div></div>
 </section>
 
 <!-- ============ BOND ============ -->
 <section id="bond">
-  <div class="eyebrow">8.1–8.2 · 鍵是怎麼形成的</div>
-  <h2>鍵結與波函數的對稱</h2>
+  <div class="eyebrow">第 1 節 · 課本 8.1–8.2</div>
+  <h2>原子為什麼會黏在一起：鍵結與波函數的對稱</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>分辨共價鍵和離子鍵</li><li>用「兩個箱子」的圖像說明電子為什麼可以同時屬於兩個原子</li><li>解釋為什麼波函數同號相加會成鍵、異號相減不會</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>兩顆原子會黏住，是因為電子<b>花比較多時間待在兩個原子核中間</b>，同時吸住兩邊。要做到這件事，兩個原子的波函數必須「同號相加」（對稱）；「異號相減」（反對稱）的話，中間的電子反而變少，黏不住。</div>
 
-  <h3>兩種鍵</h3>
+  <h3>1.1 先看結論：兩種鍵</h3>
+  <p>原子之間的作用力全部來自<b>電力</b>（帶正電的原子核、帶負電的電子）。兩顆原子靠近時，有三種可能：</p>
   <div class="tbl"><table>
-    <tr><th></th><th>共價鍵 covalent</th><th>離子鍵 ionic</th></tr>
-    <tr><td>電子怎麼了</td><td>兩邊<b>共用</b>一對（或多對）電子</td><td>一邊把電子<b>送給</b>另一邊</td></tr>
-    <tr><td>吸力來源</td><td>中間的電子同時吸兩個原子核</td><td>正離子和負離子互相吸</td></tr>
-    <tr><td>例子</td><td>H₂、H₂O、CH₄</td><td>NaCl（Na⁺ Cl⁻）</td></tr>
+    <tr><th></th><th>共價鍵 covalent</th><th>離子鍵 ionic</th><th>不成鍵</th></tr>
+    <tr><td>電子怎麼了</td><td>兩邊<b>共用</b>一對（或多對）電子</td><td>一邊把電子<b>送給</b>另一邊</td><td>各自保留</td></tr>
+    <tr><td>吸力來源</td><td>中間的電子同時吸兩個原子核</td><td>正離子和負離子互相吸引</td><td>沒有淨吸力</td></tr>
+    <tr><td>例子</td><td>H₂、H₂O、CH₄</td><td>NaCl（Na⁺ Cl⁻）</td><td>兩個 He</td></tr>
   </table></div>
-  <p>還有第三種結果：<b>不成鍵</b>（例如兩個 He 靠近，什麼都不會發生）。</p>
+  <p><b>離子鍵</b>很好理解：Na 的最外層只有一個 3s 電子，很容易丟掉；Cl 的 3p 差一個就填滿，很想要一個。電子從 Na 跑到 Cl，變成 Na⁺ 和 Cl⁻，正負相吸，就是普物的庫侖力。</p>
+  <p><b>共價鍵</b>比較奇怪：兩個一模一樣的 H 原子，誰也不比誰更想要電子，為什麼還能黏在一起？這要用量子力學才講得通，是這節的重點。</p>
 
-  <h3>用量子力學看：一道牆隔開的兩個箱子</h3>
+  <h3>1.2 電子同時屬於兩個原子：兩個箱子與一道牆</h3>
   <ol class="steps-list">
-    <li><b>把每個原子核想成一個箱子。</b>電子在箱子裡有駐波（第五章箱中粒子）。兩個原子核之間的位能有一道「牆」，但牆不是無限高，電子可以穿隧過去。</li>
-    <li><b>兩個箱子的波函數可以兩種方式合起來。</b>同號相加 \(\psi_S=\psi_1+\psi_2\)（對稱），或異號相減 \(\psi_A=\psi_1-\psi_2\)（反對稱）。</li>
-    <li><b>對稱：中間電子多。</b>兩個波在中間疊加變大，\(|\psi_S|^2\) 在兩核之間很大，電子吸住兩邊 → 能量變低 → <b>成鍵</b>。</li>
-    <li><b>反對稱：中間有節點。</b>兩個波在正中間抵消成 0，電子都跑到外側，沒東西把兩核拉在一起 → <b>不成鍵</b>。</li>
-    <li><b>極端想像（R→0）。</b>把兩個質子壓在一起變成 He⁺：對稱態變成 He⁺ 的 1s（能量低），反對稱態變成 He⁺ 的 2p（能量高）。這是課本圖 8.5、8.6 的 (e)。</li>
+    <li><b>畫出電子感受到的位能。</b>兩個質子各自是一個位能「坑」（\(U=-1.44/r\)）。兩個質子靠近時，兩個坑中間隔著一道「牆」，但這道牆比電子原本的能量低、或者不高（課本圖 8.4）。</li>
+    <li><b>簡化成兩個箱子。</b>把每個坑想成第 0.2 節的箱子，中間隔一道有限高的牆。古典粒子過不去，但量子粒子可以<b>穿隧</b>（第五章）。所以電子不會固定在左邊或右邊，而是在兩邊來回。</li>
+    <li><b>電子的波函數要同時描述兩邊。</b>最簡單的猜法：把「在左邊原子的 1s」和「在右邊原子的 1s」加起來。這叫原子軌道的線性組合。</li>
   </ol>
-  <div class="formula">\[ \psi_S=\psi_{1s}(\text{核 A})+\psi_{1s}(\text{核 B})\ \Rightarrow\ \text{成鍵},\qquad \psi_A=\psi_{1s}(\text{A})-\psi_{1s}(\text{B})\ \Rightarrow\ \text{不成鍵} \]</div>
+
+  <h3>1.3 加法有兩種：對稱與反對稱</h3>
+  <p>設 \(\psi_A\) 是以左邊質子為中心的 1s，\(\psi_B\) 是以右邊為中心的 1s。可以組合成：</p>
+  <div class="formula">\[ \psi_S=\psi_A+\psi_B\quad(\text{對稱}),\qquad \psi_{\!A\!S}=\psi_A-\psi_B\quad(\text{反對稱}) \]</div>
+  <p>拉下面的滑桿改變兩個質子的距離，看看 ψ 和 \(|\psi|^2\)（電子出現的機率）長什麼樣：</p>
+  <div class="box" id="tool-lcao">
+    <div class="hd"><span class="k">互動</span>兩個 1s 波函數相加 / 相減</div>
+    <div class="row"><label for="lcR">兩質子距離 R =</label><input type="range" id="lcR" min="0.5" max="6" step="0.1" value="2" style="flex:1;min-width:140px"><span class="chip" id="lcRv"></span>
+      <label for="lcMode">看</label><select id="lcMode"><option value="psi">波函數 ψ</option><option value="p" selected>機率 |ψ|²</option></select></div>
+    <svg id="lcaoSvg" class="plot" role="img" aria-label="對稱與反對稱組合的波函數"></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>對稱 ψ_A+ψ_B</span><span><i style="background:#3f7ad1"></i>反對稱 ψ_A−ψ_B</span><span><i style="background:var(--muted)"></i>質子位置</span></div>
+    <div class="out" id="lcaoOut"></div>
+  </div>
+  <p>觀察到的事：</p>
+  <ol class="steps-list">
+    <li><b>對稱組合在兩個質子中間「疊高」。</b>兩個波在中間同號，加起來變大，所以電子有很大的機率待在兩個質子中間。帶負電的電子在中間，同時吸住兩個質子，等於把它們拉在一起 → <b>成鍵</b>（bonding）。</li>
+    <li><b>反對稱組合在正中間剛好是 0（節點）。</b>中間兩個波一樣大、相減抵消。電子都跑到外側，不但沒拉住質子，兩個質子還互相排斥 → <b>不成鍵</b>（antibonding）。</li>
+    <li><b>極端想像 R→0。</b>把兩個質子壓成一個（就是 He⁺ 的原子核）：對稱態變成 He⁺ 的 1s（沒有節點，能量低）；反對稱態有一個節面，變成 He⁺ 的 2p（能量高）。這是課本圖 8.5、8.6 的最後一格。</li>
+  </ol>
+  <div class="miscon"><b class="t">常見誤解：</b>「對稱」「反對稱」在這裡講的是<b>一個電子</b>的波函數對兩個原子核左右交換的對稱性，和第七章「兩個電子對調」的對稱是不同的東西。下一節講 H₂ 時兩種都會出現，要分清楚。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>鍵的來源</td><td>電力。共價：共用電子；離子：轉移電子</td></tr>
+    <tr><td>電子為何能共用</td><td>兩個原子核像兩個箱子，電子可以穿隧，在兩邊都有機率</td></tr>
+    <tr><td>對稱 \(\psi_A+\psi_B\)</td><td>中間電子多 → 拉住兩核 → 成鍵</td></tr>
+    <tr><td>反對稱 \(\psi_A-\psi_B\)</td><td>中間有節點 → 不成鍵</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="bond">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
-    <p>「為什麼兩個氫原子的波函數同號相加會成鍵，異號相減就不會？」</p>
-    <textarea id="fy-bond" placeholder="先打完再按下面的按鈕……"></textarea>
+    <p>「為什麼兩個氫原子的波函數同號相加會成鍵，異號相減就不會？」想像你在跟還沒學過量子力學的同學解釋。</p>
+    <textarea id="fy-bond"></textarea>
     <div class="row"><button class="ghost" data-reveal="bond">對照重點</button></div>
     <ul class="checks" hidden>
       <li><label><input type="checkbox">鍵結靠的是電子在兩核之間出現的機率比較高，同時吸住兩個核</label></li>
@@ -246,33 +385,60 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ H2 ============ -->
 <section id="h2">
-  <div class="eyebrow">8.3–8.4 · 作業第 1 題要用</div>
-  <h2>H₂⁺ 分子離子與 H₂ 分子</h2>
-  <div class="tldr"><span class="t">一句話版</span>H₂⁺ = 兩個質子 + 一個電子。總能量 = 電子能量 + 兩質子互斥的位能 \(\frac{e^2}{4\pi\varepsilon_0R}\)。兩者加起來在 R = 0.106 nm 有最低點，深 2.65 eV，那就是鍵。</div>
+  <div class="eyebrow">第 2 節 · 課本 8.3–8.4 · 作業第 1 題</div>
+  <h2>最簡單的分子：H₂⁺ 與 H₂</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明 H₂⁺ 的總能量由哪兩部分組成，為什麼會有一個最穩定的距離</li><li>會用 \(e^2/4\pi\varepsilon_0=1.44\) eV·nm 算點電荷位能（作業 1）</li><li>用包立原理解釋 H₂ 的兩個電子為什麼自旋反平行</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>H₂⁺ = 兩個質子 + 一個電子。總能量 = 電子能量 + 兩質子互斥的位能。距離變小時電子能量下降（有利），質子互斥上升（不利），兩者相加在 R = 0.106 nm 有最低點，深 2.65 eV，那就是鍵。</div>
 
-  <h3>H₂⁺：一個電子撐起整個分子</h3>
+  <h3>2.1 H₂⁺：一個電子撐起整個分子</h3>
+  <p>H₂⁺ 是最簡單的分子：兩個質子共用<b>一個</b>電子。我們想知道它的總能量隨兩質子距離 R 怎麼變。總能量有兩部分：</p>
   <ol class="steps-list">
-    <li><b>兩個端點先記住。</b>R 很大時就是一顆氫原子加一顆孤單質子，電子能量 −13.6 eV。R→0 時變成 He⁺，電子能量 \(-13.6\times Z^2=-54.4\) eV。</li>
-    <li><b>電子的能量隨 R 變小而下降</b>（對稱態），對分子有利。</li>
-    <li><b>但質子互相排斥。</b>位能 \(U_p=\frac{e^2}{4\pi\varepsilon_0R}\)，R 越小越大。</li>
-    <li><b>兩者相加有一個谷底。</b>平衡距離 R = 0.106 nm，鍵結能 2.65 eV。反對稱態加起來沒有谷底（課本圖 8.7）。</li>
+    <li><b>電子的能量</b>（對稱態）。先看兩個極端：
+      <ul><li>R 很大：電子只屬於其中一個質子，就是一顆氫原子，−13.6 eV。</li>
+      <li>R→0：兩個質子重疊成電荷 2e 的原子核，電子就像在 He⁺ 裡，\(-13.6\times2^2=-54.4\) eV。</li></ul>
+      所以 R 越小，電子能量越低（越穩定）。</li>
+    <li><b>兩個質子互相排斥的位能</b>，就是普物的庫侖位能：
+      <div class="formula"><span class="tag">(8.1)</span>\[ U_p=\frac{e^2}{4\pi\varepsilon_0R}=\frac{1.44\ \text{eV·nm}}{R} \]</div>
+      R 越小越大，R→0 時無限大。</li>
+    <li><b>兩者相加。</b>電子想靠近，質子不想。加起來的總能量在某個 R 有最低點，那就是分子實際的鍵長。</li>
   </ol>
-  <div class="formula"><span class="tag">(8.1)</span>\[ U_p=\frac{e^2}{4\pi\varepsilon_0R},\qquad \frac{e^2}{4\pi\varepsilon_0}=1.44\ \text{eV·nm} \]</div>
-  <div class="link"><b>好用的數字：</b>\(e^2/4\pi\varepsilon_0=1.44\) eV·nm。所以 R = 0.106 nm 時兩質子的互斥能 = 1.44/0.106 ≈ 13.6 eV。作業第 1 題會直接用到。</div>
+  <figure class="fig"><svg id="figH2" class="plot" role="img" aria-label="H2+ 能量隨質子距離變化"></svg>
+    <figcaption>圖 2-1　H₂⁺ 的能量（以「一顆 H 加一顆分開的質子」為 0）。對稱態的總能量有谷底：R₀ = 0.106 nm，深 2.65 eV。反對稱態一路往下滑到 0，沒有谷底，不成鍵。（自繪示意，形狀為定性）</figcaption></figure>
+  <div class="formula">\[ \text{H}_2^+:\quad R_0=0.106\ \text{nm},\qquad \text{鍵結能}=2.65\ \text{eV} \]</div>
+  <p><b>鍵結能</b>的意思：把分子拆回「一顆 H + 一顆質子」需要的能量，也就是谷底有多深。</p>
 
-  <h3>H₂：多一個電子，為什麼不是兩倍強？</h3>
+  <div class="ex"><div class="t"><span>例題</span>兩個質子在 R₀ 時的互斥能</div>
+    <p>R₀ = 0.106 nm，兩個質子之間的庫侖位能是多少？</p>
+    <p><b>解：</b>\[U_p=\dfrac{1.44\ \text{eV·nm}}{0.106\ \text{nm}}=13.6\ \text{eV}\]。</p>
+    <p>很巧，剛好和氫的游離能一樣大。代表電子能量必須下降超過 13.6 + 2.65 eV，才撐得住這個排斥，還多出 2.65 eV 的鍵結能。作業第 1 題就從這個數字出發。</p></div>
+
+  <h3>2.2 H₂：多一個電子</h3>
+  <p>H₂ 有兩個質子、兩個電子。最自然的想法：兩個電子都放進 2.1 那個「中間疊高」的對稱軌道。可以嗎？</p>
   <ol class="steps-list">
-    <li><b>兩個電子都想住在中間的對稱軌道。</b>空間部分對稱 → 依照第七章，總波函數要反對稱，所以<b>自旋部分要反對稱：兩個自旋反平行</b>（S = 0）。這就是包立原理。</li>
-    <li><b>自旋平行會怎樣？</b>空間部分就得反對稱，電子不在中間，兩個 H 只會互相排斥（課本圖 8.8 上面那條線）。</li>
-    <li><b>鍵結能 4.5 eV，比 2 × 2.65 = 5.3 eV 小。</b>因為兩個電子之間也會互斥，扣掉一些。（投影片寫 2.56 是筆誤，H₂⁺ 是 2.65 eV。）</li>
+    <li><b>兩個電子在同一個空間軌道。</b>它們的空間波函數一樣，所以空間部分對兩個電子「對調」是對稱的。</li>
+    <li><b>包立原理要求總波函數反對稱</b>（第 0.6 節）。空間對稱 → <b>自旋部分必須反對稱</b> → 兩個自旋反平行（S = 0）。</li>
+    <li><b>如果兩個電子自旋平行</b>（S = 1）：自旋部分對稱 → 空間部分必須反對稱 → 至少一個電子要用有節點的那個軌道 → 中間沒有電子 → 兩個 H 只會互相排斥（課本圖 8.8 上面那條線）。</li>
   </ol>
+  <p>所以：<b>只有自旋反平行的兩個 H 原子可以結合成 H₂。</b></p>
   <div class="tbl"><table>
     <tr><th></th><th>H₂⁺</th><th>H₂</th></tr>
     <tr><td>電子數</td><td>1</td><td>2（自旋反平行）</td></tr>
     <tr><td>鍵長</td><td>0.106 nm</td><td>0.074 nm</td></tr>
     <tr><td>鍵結能</td><td>2.65 eV</td><td>4.5 eV</td></tr>
   </table></div>
-  <div class="note"><b>伏筆：</b>「為什麼兩個電子的總波函數一定要反對稱」是期末考兩年都考的題目。答法就是第七章那段：把兩個電子放進同一狀態，\(\psi_A\) 兩項相消變 0。第九章的費米–狄拉克統計也是從這裡來。</div>
+  <p><b>為什麼不是 2 × 2.65 = 5.3 eV？</b>兩個電子都在中間是好事（吸住質子），但兩個電子之間也互相排斥，扣掉一些，剩 4.5 eV。鍵長比較短，是因為中間有兩個電子，拉得更緊。</p>
+  <div class="miscon"><b class="t">投影片筆誤：</b>投影片寫「比 2.56 eV × 2 少一點」，H₂⁺ 的鍵結能是 <b>2.65 eV</b>，數字順序打反了。</div>
+  <div class="note"><b>考古題連結：</b>「為什麼兩個電子的總波函數一定要反對稱」是期末考 2020、2021 都考過的題目。答法：寫出 \[\psi_A=\frac{1}{\sqrt2}[\psi_a(1)\psi_b(2)-\psi_a(2)\psi_b(1)]\]，讓 a=b，兩項相消變 0，所以兩個電子不能同態，這就是包立原理。第九章的費米–狄拉克統計也是從這裡來。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>H₂⁺ 的能量</td><td>電子能量（R↓ 時下降）+ 質子互斥 \(1.44/R\) eV（R↓ 時上升）</td></tr>
+    <tr><td>平衡</td><td>總能量谷底：R₀ = 0.106 nm，鍵結能 2.65 eV</td></tr>
+    <tr><td>H₂ 的自旋</td><td>兩電子同一空間軌道 → 自旋反平行（包立）</td></tr>
+    <tr><td>H₂ 鍵結能</td><td>4.5 eV < 2×2.65，因為電子互斥</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="h2">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -292,18 +458,61 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ COMPLEX ============ -->
 <section id="complex">
-  <div class="eyebrow">8.5 · 作業沒考，觀念題可能出現</div>
+  <div class="eyebrow">第 3 節 · 課本 8.5 · 作業沒考，觀念題可能出現</div>
   <h2>複雜分子：形狀從軌道來</h2>
-  <div class="tldr"><span class="t">一句話版</span>分子的形狀由外層電子的軌道決定。兩個軌道重疊就形成一個鍵；沿著兩核連線重疊叫 σ 鍵，從側面重疊叫 π 鍵。</div>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說出 s、p 軌道的形狀</li><li>分辨 σ 鍵和 π 鍵</li><li>用混成軌道解釋 CH₄、H₂O、乙烯、苯的形狀</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>分子的形狀由外層電子的軌道決定。兩個軌道重疊就形成一個鍵；沿著兩核連線「頭對頭」重疊叫 σ 鍵，從側面「肩並肩」重疊叫 π 鍵。</div>
+
+  <h3>3.1 原子軌道的形狀</h3>
+  <p>第六章解氫原子得到的軌道，畫出「電子最常出現的區域」：</p>
+  <ul>
+    <li><b>s 軌道</b>（l=0）：一顆球，各方向一樣。</li>
+    <li><b>p 軌道</b>（l=1）：兩片葉子（啞鈴形），中間在原子核有節面。有三個：\(p_x,p_y,p_z\)，分別沿 x、y、z 軸，<b>互相垂直</b>。兩片葉子的波函數一正一負。</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 520 150" role="img" aria-label="s 軌道與三個 p 軌道">
+    <circle cx="70" cy="75" r="34" fill="var(--accent)" opacity=".25" stroke="var(--accent)"/><text x="62" y="140">s</text>
+    <g transform="translate(200,75)"><ellipse cx="-24" cy="0" rx="24" ry="14" fill="var(--accent)" opacity=".3" stroke="var(--accent)"/><ellipse cx="24" cy="0" rx="24" ry="14" fill="#3f7ad1" opacity=".3" stroke="#3f7ad1"/><text x="-36" y="4">+</text><text x="18" y="4">−</text><text x="-8" y="65">pₓ</text></g>
+    <g transform="translate(320,75)"><ellipse cx="0" cy="-24" rx="14" ry="24" fill="var(--accent)" opacity=".3" stroke="var(--accent)"/><ellipse cx="0" cy="24" rx="14" ry="24" fill="#3f7ad1" opacity=".3" stroke="#3f7ad1"/><text x="-4" y="-20">+</text><text x="-3" y="30">−</text><text x="-8" y="65">p_y</text></g>
+    <g transform="translate(440,75)"><ellipse cx="-16" cy="10" rx="22" ry="11" transform="rotate(-30 -16 10)" fill="var(--accent)" opacity=".3" stroke="var(--accent)"/><ellipse cx="16" cy="-10" rx="22" ry="11" transform="rotate(-30 16 -10)" fill="#3f7ad1" opacity=".3" stroke="#3f7ad1"/><text x="-8" y="65">p_z（指向紙外）</text></g>
+  </svg><figcaption>圖 3-1　s 軌道是球形；三個 p 軌道是互相垂直的啞鈴，兩邊波函數正負相反。（自繪示意）</figcaption></figure>
+
+  <h3>3.2 σ 鍵與 π 鍵</h3>
+  <p>和第 1 節一樣：兩個原子的軌道<b>同號重疊</b>，中間電子變多，就成鍵。差別在重疊的方向：</p>
   <div class="tbl"><table>
-    <tr><th>名詞</th><th>白話</th><th>例子</th></tr>
-    <tr><td>σ 鍵</td><td>兩個軌道「頭對頭」沿連線重疊，很穩</td><td>ssσ（H₂）、spσ（H₂O）、ppσ</td></tr>
-    <tr><td>π 鍵</td><td>兩個 p 軌道「肩並肩」從側面重疊</td><td>乙烯 C=C 的第二個鍵</td></tr>
-    <tr><td>sp³ 混成</td><td>1 個 s + 3 個 p 混成 4 個一樣的軌道，指向四面體頂點（109.5°）</td><td>CH₄ 甲烷</td></tr>
-    <tr><td>sp² 混成</td><td>1 個 s + 2 個 p 混成 3 個，在同一平面互成 120°，剩一個 p 拿去做 π 鍵</td><td>乙烯 C₂H₄、苯</td></tr>
-    <tr><td>非定域電子</td><td>苯的 6 個 p 電子不屬於任何一個鍵，繞著整個環跑</td><td>苯 C₆H₆</td></tr>
+    <tr><th></th><th>σ 鍵</th><th>π 鍵</th></tr>
+    <tr><td>重疊方式</td><td>沿兩核連線「頭對頭」</td><td>兩個平行的 p 軌道「肩並肩」</td></tr>
+    <tr><td>電子集中在</td><td>兩核連線上</td><td>連線的上方和下方</td></tr>
+    <tr><td>例子</td><td>ssσ（H₂）、spσ（H₂O 的 O–H）、ppσ</td><td>乙烯 C=C 的第二個鍵</td></tr>
+    <tr><td>強度</td><td>重疊多，較強</td><td>重疊少，較弱</td></tr>
   </table></div>
-  <div class="link"><b>H₂O 為什麼是 104.5°？</b>O 用兩個 p 軌道（p<sub>x</sub>、p<sub>y</sub>，本來互相 90°）各接一個 H。兩個 H 帶一點正電互相推開，角度被撐大到 104.5°。</div>
+
+  <h3>3.3 H₂O 為什麼是彎的</h3>
+  <p>O 的電子組態 \(1s^22s^22p^4\)：2p 有 4 個電子放在三個 p 軌道裡，其中 \(p_x\)、\(p_y\) 各有一個沒配對的電子，可以各接一個 H 的 1s 形成 spσ 鍵。\(p_x\) 和 \(p_y\) 互相垂直，所以預期 H–O–H 是 90°。實際是 <b>104.5°</b>：兩個 H 稍微帶正電，互相推開，把角度撐大。</p>
+
+  <h3>3.4 混成軌道：CH₄、乙烯、苯</h3>
+  <p>C 的組態 \(1s^22s^22p^2\)，照理只有兩個沒配對的 p 電子，只能接 2 個 H。但甲烷 CH₄ 有 4 個一模一樣的 C–H 鍵，夾角都是 109.5°。解釋：</p>
+  <ol class="steps-list">
+    <li>把一個 2s 電子提升到空的 2p，變成 \(2s^12p^3\)，4 個沒配對的電子。</li>
+    <li>2s 和三個 2p 「混」成 4 個一模一樣的新軌道，叫 <b>sp³ 混成軌道</b>，指向正四面體的四個頂點（互成 109.5°）。</li>
+    <li>每個 sp³ 接一個 H，就是 4 個等價的鍵。花一點能量提升電子，換來多兩個鍵，划算。</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>混成</th><th>由什麼混成</th><th>幾何</th><th>例子</th></tr>
+    <tr><td>sp³</td><td>1 s + 3 p</td><td>4 個，正四面體 109.5°</td><td>CH₄</td></tr>
+    <tr><td>sp²</td><td>1 s + 2 p</td><td>3 個，同一平面 120°，剩一個 p 做 π 鍵</td><td>乙烯 C₂H₄、苯 C₆H₆</td></tr>
+  </table></div>
+  <p><b>苯</b>：6 個 C 排成六角形，每個 C 用 sp² 和兩個鄰居 C、一個 H 形成 σ 鍵。剩下的 6 個 p 電子不屬於任何一個鍵，形成繞著整個環的 π 軌道，叫<b>非定域電子</b>。</p>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>σ / π</td><td>頭對頭 / 肩並肩</td></tr>
+    <tr><td>H₂O 104.5°</td><td>兩個互相垂直的 p（90°）+ H 互斥撐開</td></tr>
+    <tr><td>sp³</td><td>CH₄，四面體 109.5°</td></tr>
+    <tr><td>sp²</td><td>平面 120°，剩一個 p 做 π 鍵（乙烯、苯）</td></tr>
+  </table></div>
+
   <div class="box feyn" data-feyn="complex">
     <div class="hd"><span class="k">換你講</span>快速自我檢查</div>
     <p>「σ 鍵和 π 鍵差在哪？為什麼甲烷的四個鍵一模一樣？」</p>
@@ -319,23 +528,78 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ ROT ============ -->
 <section id="rot">
-  <div class="eyebrow">8.6 · 作業第 2、3 題要用</div>
-  <h2>轉動能階</h2>
+  <div class="eyebrow">第 4 節 · 課本 8.6 · 作業第 2、3 題</div>
+  <h2>分子會轉：轉動能階</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>把雙原子分子的轉動化簡成「一顆縮減質量 m′ 的球在距離 R 轉」</li><li>寫出並使用 \(E_J=J(J+1)\hbar^2/2I\)</li><li>從轉動光譜的頻率反推鍵長（例 8.2）</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>把雙原子分子當成一根會轉的啞鈴。角動量跟第六章一樣量子化 \(L=\sqrt{J(J+1)}\hbar\)，所以轉動能量 \(E_J=\frac{J(J+1)\hbar^2}{2I}\)，只能一階一階跳，每次 \(\Delta J=\pm1\)，對應微波。</div>
 
-  <h3>一步一步來</h3>
+  <h3>4.1 分子的三種能量</h3>
+  <p>一顆分子的能量可以分成三部分，大小差很多（第 0.7 節的表）：</p>
+  <div class="tbl"><table>
+    <tr><th>種類</th><th>典型能量</th><th>光譜</th><th>本章</th></tr>
+    <tr><td>轉動</td><td>~10⁻³ eV</td><td>微波（0.1 mm–1 cm）</td><td>這節</td></tr>
+    <tr><td>振動</td><td>~0.1 eV</td><td>紅外（1 μm–0.1 mm）</td><td>第 5 節</td></tr>
+    <tr><td>電子</td><td>幾 eV</td><td>可見、紫外</td><td>第 6 節</td></tr>
+  </table></div>
+  <p>因為大小差這麼多，可以分開處理。先從最小的轉動開始。</p>
+
+  <h3>4.2 古典的轉動：從兩顆球到一顆球</h3>
+  <figure class="fig"><svg viewBox="0 0 520 130" role="img" aria-label="雙原子分子繞質心轉動">
+    <line x1="110" y1="65" x2="410" y2="65" stroke="var(--muted)" stroke-width="2"/>
+    <circle cx="110" cy="65" r="22" fill="var(--accent)" opacity=".85"/><text x="100" y="70" style="fill:#fff">m₁</text>
+    <circle cx="410" cy="65" r="30" fill="#3f7ad1" opacity=".85"/><text x="400" y="70" style="fill:#fff">m₂</text>
+    <circle cx="282" cy="65" r="4" fill="var(--ink)"/><text x="270" y="52">質心</text>
+    <line x1="110" y1="98" x2="282" y2="98" stroke="var(--muted)"/><text x="185" y="114">r₁</text>
+    <line x1="282" y1="98" x2="410" y2="98" stroke="var(--muted)"/><text x="340" y="114">r₂</text>
+    <path d="M300,28 A40,40 0 0,1 318,48" fill="none" stroke="var(--amber)" stroke-width="2"/><text x="322" y="34" style="fill:var(--amber)">ω</text>
+    <text x="230" y="22">R = r₁ + r₂</text>
+  </svg><figcaption>圖 4-1　兩顆原子繞共同質心轉。重的那顆離質心比較近（\(m_1r_1=m_2r_2\)）。（自繪示意）</figcaption></figure>
   <ol class="steps-list">
-    <li><b>兩顆球繞質心轉。</b>轉動慣量 \(I=m_1r_1^2+m_2r_2^2\)，質心條件 \(m_1r_1=m_2r_2\)。</li>
-    <li><b>化簡成一顆球。</b>代進去整理，得到 \(I=m'R^2\)，\(m'\) 是縮減質量，R 是鍵長。你只要記這一行。</li>
-    <li><b>古典轉動能 \(E=\frac12I\omega^2=\frac{L^2}{2I}\)。</b>把 L 換成量子版 \(\sqrt{J(J+1)}\hbar\)。</li>
-    <li><b>能階間距越來越大。</b>J = 0, 1, 2, 3 的能量正比於 0, 2, 6, 12, 20 …。J = 0 是不轉，「最低的非零轉動能」是 J = 1。</li>
-    <li><b>放光：只能跳一階。</b>J → J+1 吸收的頻率 \(\nu=\frac{\hbar}{2\pi I}(J+1)\)。所以轉動光譜是一排<b>等間距</b>的線（間距 \(\hbar/2\pi I\)）。</li>
+    <li><b>轉動慣量</b>（普物）：\(I=m_1r_1^2+m_2r_2^2\)。</li>
+    <li><b>質心條件</b>：\(m_1r_1=m_2r_2\)，加上 \(r_1+r_2=R\)，解出 \(r_1=\frac{m_2}{m_1+m_2}R\)、\(r_2=\frac{m_1}{m_1+m_2}R\)。</li>
+    <li><b>代回去整理</b>：
+      \[ I=m_1\frac{m_2^2R^2}{(m_1+m_2)^2}+m_2\frac{m_1^2R^2}{(m_1+m_2)^2}=\frac{m_1m_2(m_1+m_2)}{(m_1+m_2)^2}R^2=\frac{m_1m_2}{m_1+m_2}R^2 \]</li>
+    <li><b>定義縮減質量</b> \(m'=\frac{m_1m_2}{m_1+m_2}\)，就得到 \(I=m'R^2\)：兩顆球繞質心轉，等於<b>一顆質量 m′ 的球在半徑 R 上轉</b>。</li>
   </ol>
   <div class="formula"><span class="tag">(8.5)(8.6)</span>\[ I=m'R^2,\qquad m'=\frac{m_1m_2}{m_1+m_2} \]</div>
-  <div class="formula"><span class="tag">(8.9)</span>\[ E_J=\frac{J(J+1)\hbar^2}{2I},\qquad J=0,1,2,\dots \]</div>
-  <div class="formula"><span class="tag">(8.10)(8.11)</span>\[ \Delta J=\pm1,\qquad \nu_{J\to J+1}=\frac{\hbar}{2\pi I}(J+1) \]</div>
-  <div class="link"><b>例 8.1、8.2（CO）：</b>m′ = 1.14×10⁻²⁶ kg，R = 0.113 nm → I = 1.46×10⁻⁴⁶ kg·m²，E₁ = ħ²/I = 4.76×10⁻⁴ eV。室溫 kT ≈ 0.026 eV 比它大很多，所以<b>室溫下大部分分子都在轉</b>。反過來量到 J=0→1 線在 1.15×10¹¹ Hz，就能算出鍵長。</div>
-  <div class="note"><b>常見陷阱：</b>(1) m′ 要用<b>縮減質量</b>，不是總質量。H₂ 的 m′ = m<sub>H</sub>/2。(2) 「最低非零」是 J = 1，不是 J = 0。(3) J = 1 時 \(J(J+1)=2\)，所以 \(E_1=\hbar^2/I\)，不是 \(\hbar^2/2I\)。</div>
+  <p>縮減質量一定比較輕的那顆還小。兩顆一樣重時 \(m'=m/2\)；一顆很重時 \(m'\approx\)輕的那顆（例如 HCl 的 m′ ≈ 0.98 u，幾乎就是 H）。</p>
+  <p>古典轉動能：\(E=\frac12I\omega^2\)。用角動量 \(L=I\omega\) 改寫：\(E=\frac{L^2}{2I}\)。</p>
+
+  <h3>4.3 量子化</h3>
+  <p>現在套用第 0.4 節：角動量的大小只能是 \(L=\sqrt{J(J+1)}\hbar\)。代進 \(E=L^2/2I\)：</p>
+  <div class="formula"><span class="tag">(8.8)(8.9)</span>\[ L=\sqrt{J(J+1)}\,\hbar,\qquad E_J=\frac{J(J+1)\hbar^2}{2I},\qquad J=0,1,2,\dots \]</div>
+  <div class="tbl"><table>
+    <tr><th>J</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><td>J(J+1)</td><td>0</td><td>2</td><td>6</td><td>12</td><td>20</td></tr>
+    <tr><td>\(E_J\)（以 \(\hbar^2/2I\) 為單位）</td><td>0</td><td>2</td><td>6</td><td>12</td><td>20</td></tr>
+    <tr><td>和下一階的差</td><td>2</td><td>4</td><td>6</td><td>8</td><td>—</td></tr>
+  </table></div>
+  <p>能階<b>越往上越稀</b>：相鄰兩階的差是 \(E_{J+1}-E_J=(J+1)\frac{\hbar^2}{I}\)，隨 J 線性增加。J = 0 代表不轉，能量是 0。</p>
+
+  <h3>4.4 轉動光譜</h3>
+  <p>分子吸收微波光子，從 J 跳到 J+1。<b>選擇規則</b>是 \(\Delta J=\pm1\)（光子本身帶一單位角動量，一次只能改一階）。吸收的頻率：</p>
+  <div class="formula"><span class="tag">(8.10)(8.11)</span>\[ \nu_{J\to J+1}=\frac{E_{J+1}-E_J}{h}=\frac{\hbar}{2\pi I}(J+1) \]</div>
+  <p>J = 0, 1, 2, … 給出 1, 2, 3, … 倍的 \(\hbar/2\pi I\)：一排<b>等間距</b>的譜線。量到間距就知道 I，再用 \(I=m'R^2\) 就能算出鍵長。這是測量分子大小的方法。</p>
+
+  <div class="ex"><div class="t"><span>例 8.1</span>CO 最低轉動態的能量和角速度</div>
+    <p>CO 鍵長 R = 0.113 nm，¹²C、¹⁶O 質量 1.99×10⁻²⁶、2.66×10⁻²⁶ kg。求最低（非零）轉動態的 (a) 能量、(b) 角速度。</p>
+    <p><b>Step 1　縮減質量。</b>\[m'=\frac{(1.99)(2.66)}{1.99+2.66}\times10^{-26}=1.14\times10^{-26}\] kg</p>
+    <p><b>Step 2　轉動慣量。</b>\[I=m'R^2=(1.14\times10^{-26})(1.13\times10^{-10})^2=1.46\times10^{-46}\] kg·m²</p>
+    <p><b>Step 3　最低非零是 J = 1。</b>\(J(J+1)=2\)，所以 \[E_1=\frac{2\hbar^2}{2I}=\frac{\hbar^2}{I}=\frac{(1.054\times10^{-34})^2}{1.46\times10^{-46}}=7.61\times10^{-23}\] J \(=4.76\times10^{-4}\) eV</p>
+    <p><b>Step 4　角速度。</b>\[E=\frac12I\omega^2\Rightarrow\omega=\sqrt{2E/I}=3.23\times10^{11}\] rad/s</p>
+    <p><b>解讀：</b>4.76×10⁻⁴ eV 遠小於室溫 kT ≈ 0.026 eV，所以室溫下幾乎所有 CO 分子都在轉（處在 J ≥ 1 的態）。</p></div>
+
+  <div class="ex"><div class="t"><span>例 8.2</span>從光譜反推鍵長</div>
+    <p>CO 的 J=0→1 吸收線在 1.15×10¹¹ Hz，求鍵長。</p>
+    <p><b>Step 1</b>　J = 0 代進 (8.11)：\[\nu=\frac{\hbar}{2\pi I}\Rightarrow I=\frac{\hbar}{2\pi\nu}=\frac{1.054\times10^{-34}}{2\pi(1.15\times10^{11})}=1.46\times10^{-46}\] kg·m²</p>
+    <p><b>Step 2</b>　\[R=\sqrt{I/m'}=\sqrt{1.46\times10^{-46}/1.14\times10^{-26}}=1.13\times10^{-10}\] m = 0.113 nm</p></div>
+
+  <div class="miscon"><b class="t">常見誤解（作業 2 必看）：</b>
+    <br>① m′ 要用<b>縮減質量</b>，不是兩顆加起來。H₂ 的 m′ = m<sub>H</sub>/2。
+    <br>② 「最低<b>非零</b>」是 J = 1，不是 J = 0。
+    <br>③ J = 1 時 \(J(J+1)=2\)，所以 \(E_1=\hbar^2/I\)，不是 \(\hbar^2/2I\)。
+    <br>④ 原子質量用 u 給的，要乘 1.66×10⁻²⁷ 換成 kg。</div>
 
   <div class="box" id="tool-mol">
     <div class="hd"><span class="k">互動</span>分子能階計算器（轉動 + 振動）</div>
@@ -348,8 +612,17 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     </div>
     <div class="out" id="molOut"></div>
     <div class="svgbox"><svg id="molSvg" class="plot" role="img" aria-label="振動能階與轉動子能階示意"></svg></div>
-    <p class="cap">圖：左邊是 υ = 0、1 兩個振動能階，每個上面疊著轉動子能階（真實比例：轉動間距通常小到看不見，所以這裡把轉動放大畫）。</p>
+    <p class="cap">選「CO」對照例 8.1；選「H₂」「D₂」對照作業 2。圖中轉動間距被放大畫，實際比振動小很多。</p>
   </div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>化簡</td><td>\(I=m'R^2\)，\(m'=m_1m_2/(m_1+m_2)\)</td></tr>
+    <tr><td>能階</td><td>\(E_J=J(J+1)\hbar^2/2I\)，越往上越稀</td></tr>
+    <tr><td>光譜</td><td>\(\Delta J=\pm1\)，\(\nu=\frac{\hbar}{2\pi I}(J+1)\)，等間距譜線，微波</td></tr>
+    <tr><td>室溫</td><td>轉動間距 ≪ kT，大部分分子都在轉</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="rot">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -369,33 +642,73 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ VIB ============ -->
 <section id="vib">
-  <div class="eyebrow">8.7 · 作業第 4、5 題 + 考古題必考</div>
-  <h2>振動能階</h2>
-  <div class="tldr"><span class="t">一句話版</span>兩個原子之間的鍵像一根彈簧。只要振幅小，任何位能谷底都長得像拋物線，所以就是第五章的諧振子：\(E_\upsilon=(\upsilon+\tfrac12)\hbar\sqrt{k/m'}\)，等間距，最低還有零點能。</div>
+  <div class="eyebrow">第 5 節 · 課本 8.7 · 作業第 4、5 題 + 考古題必考</div>
+  <h2>分子會振動：振動能階</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>用泰勒展開解釋「為什麼任何小振動都是諧振子」（考古題）</li><li>寫出並使用 \(E_\upsilon=(\upsilon+\frac12)\hbar\sqrt{k/m'}\)</li><li>從吸收頻率算力常數（例 8.3、作業 5）</li><li>用 kT 判斷室溫下分子在哪個振動態</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>兩個原子之間的鍵像一根彈簧。只要振幅小，任何位能谷底都長得像拋物線，所以就是第 0.3 節的諧振子：\(E_\upsilon=(\upsilon+\tfrac12)\hbar\sqrt{k/m'}\)，等間距，最低還有零點能。</div>
 
-  <h3>一步一步來</h3>
+  <h3>5.1 位能曲線長什麼樣</h3>
+  <p>兩顆原子之間的位能 U(R)，和第 2 節的 H₂⁺ 一樣是一條有谷底的曲線（課本圖 8.18）：R 太小，原子核互斥，U 很快往上衝；R 太大，鍵被拉斷，U 趨近一個定值；中間 R₀ 最低，就是平衡鍵長。</p>
+  <p>分子在谷底附近來回振動：鍵長一下拉長、一下壓短。</p>
+
+  <h3>5.2 為什麼小振動都是簡諧運動（考古題原題）</h3>
+  <p>在谷底 R₀ 附近，把 U(R) 做泰勒展開（微積分）：</p>
+  <div class="formula">\[ U(R)=U(R_0)+U'(R_0)\,(R-R_0)+\tfrac12U''(R_0)\,(R-R_0)^2+\tfrac16U'''(R_0)\,(R-R_0)^3+\dots \]</div>
   <ol class="steps-list">
-    <li><b>位能曲線有一個谷底。</b>R 太近互斥、太遠吸引，中間 R₀ 最低（課本圖 8.18）。</li>
-    <li><b>谷底附近看起來像拋物線。</b>在 R₀ 做泰勒展開：\[U(R)=U(R_0)+U'(R_0)(R-R_0)+\tfrac12U''(R_0)(R-R_0)^2+\dots\]谷底斜率 \(U'(R_0)=0\)，振幅小時三次方以後可以丟掉，剩下 \(U_0+\frac12k(R-R_0)^2\)，<b>k 就是 \(U''(R_0)\)</b>。這就是考古題「為什麼小振動都能當諧振子」的完整答案。</li>
-    <li><b>兩顆球對彈。</b>兩端都會動，但可以等效成一顆 m′ 接在牆上的彈簧（圖 8.19）：\(\nu_0=\frac{1}{2\pi}\sqrt{k/m'}\)。</li>
-    <li><b>量子化。</b>套第五章結果：\(E_\upsilon=(\upsilon+\tfrac12)h\nu_0\)。間距固定 \(h\nu_0=\hbar\sqrt{k/m'}\)，最低 \(\tfrac12h\nu_0\) 不是 0（零點能）。</li>
-    <li><b>放光：\(\Delta\upsilon=\pm1\)。</b>所以純振動吸收只有一個頻率 \(\nu_0\)，在紅外。</li>
-    <li><b>能量 ~0.1 eV 比室溫 kT（0.026 eV）大。</b>所以室溫下幾乎所有分子都在 υ = 0。剛好和轉動相反。</li>
+    <li><b>常數項</b> \(U(R_0)\)：只是把能量的零點移一下，不影響運動。</li>
+    <li><b>一次項消失</b>：R₀ 是最低點，斜率 \(U'(R_0)=0\)（也就是力 \(F=-dU/dR=0\)，平衡點）。</li>
+    <li><b>二次項留下</b>：\(\frac12U''(R_0)(R-R_0)^2\)。谷底往上彎，所以 \(U''(R_0)>0\)。</li>
+    <li><b>三次以上丟掉</b>：振幅 \(R-R_0\) 很小時，\((R-R_0)^3\) 比 \((R-R_0)^2\) 小很多。</li>
   </ol>
-  <div class="formula"><span class="tag">(8.12)</span>\[ U\approx U_0+\tfrac12k(R-R_0)^2,\qquad k=\left.\frac{d^2U}{dR^2}\right|_{R_0} \]</div>
-  <div class="formula"><span class="tag">(8.15)(8.17)</span>\[ \nu_0=\frac{1}{2\pi}\sqrt{\frac{k}{m'}},\qquad E_\upsilon=\left(\upsilon+\tfrac12\right)\hbar\sqrt{\frac{k}{m'}},\quad \upsilon=0,1,2,\dots \]</div>
-  <div class="formula"><span class="tag">(8.18)</span>\[ \Delta\upsilon=\pm1\quad\Rightarrow\quad k=m'(2\pi\nu_0)^2 \]</div>
-  <div class="link"><b>例 8.3（CO）：</b>吸收 6.42×10¹³ Hz → \(k=m'(2\pi\nu)^2\approx1.85\times10^3\) N/m（m′ = 1.14×10⁻²⁶ kg），間距 \(h\nu=0.27\) eV。</div>
+  <p>剩下 \(U\approx U_0+\frac12k(R-R_0)^2\)，力 \(F=-k(R-R_0)\)：這正是虎克定律的彈簧，<b>彈簧常數就是 \(k=U''(R_0)\)</b>。</p>
+  <div class="formula"><span class="tag">(8.12)(8.13)</span>\[ U\approx U_0+\tfrac12k(R-R_0)^2,\qquad F=-\frac{dU}{dR}=-k(R-R_0),\qquad k=\left.\frac{d^2U}{dR^2}\right|_{R_0} \]</div>
+  <p>這個論證<b>不管位能長什麼樣都成立</b>，只要有谷底、振幅夠小。所以擺錘、晶格振動、分子振動，小振幅時全都是簡諧運動。</p>
 
-  <h3>考古題的位能：Lennard-Jones</h3>
-  <p>考古題兩年都出：\(U(r)=U_0\left[\left(\frac ar\right)^{12}-2\left(\frac ar\right)^6\right]\)。拉下面的振幅，看拋物線近似在多大振幅開始失準。</p>
   <div class="box" id="tool-lj">
-    <div class="hd"><span class="k">互動</span>Lennard-Jones 位能 vs 拋物線近似</div>
+    <div class="hd"><span class="k">互動</span>真實位能 vs 拋物線近似（Lennard-Jones 位能，考古題用的那個）</div>
+    <p class="cap" style="margin:0 0 6px">\(U(r)=U_0[(a/r)^{12}-2(a/r)^6]\)：12 次方那項是近距離的互斥，6 次方那項是遠距離的吸引。</p>
     <div class="row"><label for="ljA">看的範圍 ±</label><input type="range" id="ljA" min="0.02" max="0.3" step="0.01" value="0.08" style="flex:1;min-width:160px"><span class="chip" id="ljAv"></span></div>
     <svg id="ljSvg" class="plot" role="img" aria-label="Lennard-Jones 位能與拋物線近似"></svg>
     <div class="legend"><span><i style="background:var(--accent)"></i>U(r) 真實</span><span><i style="background:var(--amber)"></i>½k(r−a)² − U₀</span></div>
     <div class="out" id="ljOut"></div>
   </div>
+
+  <h3>5.3 兩顆球對彈：又是縮減質量</h3>
+  <p>分子振動時兩顆原子都在動（質心不動）。和 4.2 一樣的推導可以證明：兩顆質量 m₁、m₂ 用彈簧 k 連著對彈，等於<b>一顆質量 m′ 接在固定牆上的彈簧</b>（課本圖 8.19）：</p>
+  <div class="formula"><span class="tag">(8.14)(8.15)</span>\[ \nu_0=\frac{1}{2\pi}\sqrt{\frac{k}{m'}} \]</div>
+
+  <h3>5.4 量子化：振動能階</h3>
+  <p>直接套第 0.3 節的諧振子，把 m 換成 m′：</p>
+  <div class="formula"><span class="tag">(8.16)(8.17)</span>\[ E_\upsilon=\left(\upsilon+\tfrac12\right)h\nu_0=\left(\upsilon+\tfrac12\right)\hbar\sqrt{\frac{k}{m'}},\qquad \upsilon=0,1,2,\dots \]</div>
+  <ul>
+    <li>υ（希臘字母 upsilon，長得像 v）是<b>振動量子數</b>，不是原子質量單位 u。</li>
+    <li>相鄰兩階的差永遠是 \(h\nu_0=\hbar\omega\)。最低兩階的差也是 \(\hbar\omega\)（作業 5 就給這個）。</li>
+    <li>最低能量 \(\frac12\hbar\omega\)：零點能，分子在 0 K 也還在振動。</li>
+  </ul>
+  <div class="formula"><span class="tag">(8.18)</span>\[ \text{選擇規則 }\Delta\upsilon=\pm1\quad\Rightarrow\quad \text{只吸收一個頻率 }\nu_0,\qquad k=m'(2\pi\nu_0)^2 \]</div>
+  <p>真實分子的位能谷不是完美的拋物線，越往上越寬，所以高的振動能階會越來越密，最後連成一片（鍵斷掉，解離）。作業 4(b) 是用拋物線粗估什麼時候會斷。</p>
+
+  <div class="ex"><div class="t"><span>例 8.3</span>從紅外吸收算 CO 的力常數</div>
+    <p>CO 溶在 CCl₄ 中，吸收 6.42×10¹³ Hz 的紅外光。求 (a) 鍵的力常數、(b) 振動能階間距。</p>
+    <p><b>Step 1</b>　\(\Delta\upsilon=\pm1\)，所以吸收頻率就是 \(\nu_0\)。</p>
+    <p><b>Step 2</b>　\[\nu_0=\frac{1}{2\pi}\sqrt{k/m'}\Rightarrow k=m'(2\pi\nu_0)^2\]，m′ = 1.14×10⁻²⁶ kg（例 8.1）：</p>
+    \[ k=(1.14\times10^{-26})(2\pi\times6.42\times10^{13})^2\approx1.85\times10^3\ \text{N/m} \]
+    <p><b>Step 3</b>　間距 \[\Delta E=h\nu_0=(4.14\times10^{-15}\,\text{eV·s})(6.42\times10^{13})=0.27\] eV</p>
+    <p><b>解讀：</b>0.27 eV ≫ 室溫 kT（0.026 eV），所以室溫下幾乎所有 CO 都在 υ = 0，只有零點能。<b>和轉動剛好相反</b>（轉動是大部分都被激發）。</p></div>
+
+  <h3>5.5 多原子分子的振動模式</h3>
+  <p>超過兩顆原子時，分子有好幾種振動方式（模式），每種有自己的頻率。H₂O 有對稱伸縮、非對稱伸縮、彎曲三種；一般來說<b>伸縮比彎曲需要更多能量</b>。</p>
+  <div class="note"><b>溫室效應（課本圖 8.22）：</b>分子要吸收紅外光，振動時電荷分布必須改變（電偶極改變），光的電場才「抓得住」它。CO₂ 的非對稱伸縮（4.26 μm）和彎曲（15 μm）會改變電荷分布，所以吸收地表發出的紅外光；對稱伸縮不會。N₂、O₂ 振動時永遠左右對稱，不吸收紅外光，所以不是溫室氣體。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>小振動 ≈ 諧振子</td><td>谷底泰勒展開：一次項 = 0，三次以上忽略，\(k=U''(R_0)\)</td></tr>
+    <tr><td>能階</td><td>\((\upsilon+\frac12)\hbar\sqrt{k/m'}\)，等間距、有零點能</td></tr>
+    <tr><td>光譜</td><td>\(\Delta\upsilon=\pm1\)，單一頻率 \(\nu_0\)，紅外</td></tr>
+    <tr><td>室溫</td><td>振動間距 ≫ kT，幾乎都在 υ = 0</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="vib">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
@@ -415,31 +728,65 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ ELEC ============ -->
 <section id="elec">
-  <div class="eyebrow">8.8 · 期末考<b>每年都考</b></div>
+  <div class="eyebrow">第 6 節 · 課本 8.8 · 期末考<b>每年都考</b></div>
   <h2>電子光譜：螢光與磷光</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>畫出（或描述）單態、三重態與振動子能階的能階圖</li><li>說出螢光的四個步驟，以及為什麼放出的光頻率較低</li><li>用 \(\Delta S=0\) 選擇規則解釋磷光為什麼延遲</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>螢光：吸光跳上去，碰撞掉一點振動能，<b>馬上</b>放出顏色偏紅的光。磷光：中途溜進自旋不同的「三重態」，因為 \(\Delta S=0\) 規則不准它直接回去，所以<b>拖很久</b>才放光。</div>
 
-  <h3>螢光 fluorescence</h3>
+  <h3>6.1 分子的電子能階長什麼樣</h3>
+  <p>分子的電子也有能階（基態、激發態），間距幾 eV。每個電子能階上面<b>疊著一整排振動能階</b>（每個振動能階上又疊著轉動能階，這裡先忽略）。另外，電子態依照總自旋分成兩類：</p>
+  <ul>
+    <li><b>單態</b>（singlet，S = 0）：所有電子自旋都配成對。大部分分子的基態是單態。</li>
+    <li><b>三重態</b>（triplet，S = 1）：有兩個電子自旋平行。叫「三重」是因為 \(M_S\) 有 −1, 0, +1 三種。同一組電子排列，三重態的能量通常比單態低一點。</li>
+  </ul>
+  <p>關鍵規則：<b>光子幾乎不能改變總自旋</b>，所以輻射躍遷必須 \(\Delta S=0\)。單態 ↔ 三重態之間放光是「被禁止」的（不是完全不可能，但機率極小）。這和第七章氦原子的「仲氦/正氦」兩套能階彼此不躍遷是同一個原因。</p>
+
+  <figure class="fig"><svg viewBox="0 0 540 300" role="img" aria-label="螢光與磷光的能階圖">
+    <g stroke="var(--ink)" stroke-width="2"><line x1="40" y1="260" x2="250" y2="260"/><line x1="40" y1="110" x2="250" y2="110"/><line x1="330" y1="150" x2="500" y2="150"/></g>
+    <g stroke="var(--line)" stroke-width="1"><line x1="40" y1="248" x2="250" y2="248"/><line x1="40" y1="236" x2="250" y2="236"/><line x1="40" y1="98" x2="250" y2="98"/><line x1="40" y1="86" x2="250" y2="86"/><line x1="40" y1="74" x2="250" y2="74"/><line x1="330" y1="138" x2="500" y2="138"/><line x1="330" y1="126" x2="500" y2="126"/></g>
+    <text x="40" y="282">S₀ 基態（單態 S=0）</text><text x="40" y="128">S₁ 激發單態</text><text x="330" y="168">T₁ 三重態（S=1）</text>
+    <line x1="70" y1="258" x2="70" y2="78" stroke="#3f7ad1" stroke-width="2.5" marker-end="url(#ah1)"/><text x="76" y="190" style="fill:#3f7ad1">① 吸收</text>
+    <path d="M90,74 q5,6 0,12 q-5,6 0,12 q5,6 0,12" fill="none" stroke="var(--amber)" stroke-width="2"/><text x="98" y="70" style="fill:var(--amber)">② 碰撞掉振動能</text>
+    <line x1="160" y1="112" x2="160" y2="246" stroke="var(--good)" stroke-width="2.5" marker-end="url(#ah2)"/><text x="166" y="190" style="fill:var(--good)">③ 螢光（快）</text>
+    <path d="M250,104 C290,104 300,126 330,128" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/><text x="262" y="96" style="fill:var(--amber)">④ 跨到三重態</text>
+    <line x1="420" y1="152" x2="250" y2="246" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#ah3)"/><text x="350" y="215" style="fill:var(--bad)">⑤ 磷光（ΔS≠0，很慢）</text>
+    <defs><marker id="ah1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3f7ad1"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--good)"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--bad)"/></marker></defs>
+  </svg><figcaption>圖 6-1　粗線是電子能階，細線是疊在上面的振動能階。螢光走 ①②③；磷光走 ①②④⑤。（自繪示意，對應課本圖 8.24、8.25）</figcaption></figure>
+
+  <h3>6.2 螢光 fluorescence</h3>
   <ol class="steps-list">
-    <li>分子在<b>單態</b>基態（S = 0）吸收光子，跳到激發電子態的某個較高振動能階。</li>
-    <li>和其他分子碰撞，把多的振動能量丟掉（不放光），掉到激發態的最低振動能階。</li>
-    <li>從那裡往下跳回基態，放出光子。因為先丟了一些能量，<b>放出的光頻率比吸收的低</b>（波長變長）。過程很快（~10⁻⁸ s）。</li>
+    <li><b>吸收</b>：基態 S₀ 的分子吸收一個光子，跳到激發單態 S₁ 的某個<b>較高振動能階</b>（\(\Delta S=0\)，允許）。</li>
+    <li><b>碰撞降溫</b>：和周圍分子碰撞，把多餘的振動能量交出去（不放光），掉到 S₁ 的最低振動能階。</li>
+    <li><b>放光</b>：從那裡跳回 S₀，放出光子。很快，約 10⁻⁸ s。</li>
+    <li><b>結果</b>：第 2 步丟掉了一些能量，所以放出的光子能量比吸收的小，<b>頻率較低、波長較長</b>。例如吸收紫外光、放出藍光（螢光筆、洗衣精的增白劑）。</li>
   </ol>
-  <h3>磷光 phosphorescence</h3>
+
+  <h3>6.3 磷光 phosphorescence</h3>
   <ol class="steps-list">
-    <li>一樣吸光跳到激發單態，碰撞往下掉。</li>
-    <li>剛好某個振動能階的能量和<b>三重態</b>（S = 1）的某一階一樣，分子就可能跨過去（非輻射）。</li>
-    <li>三重態要回單態基態得放光，但分子光譜的選擇規則是 \(\Delta S=0\)：<b>不同總自旋之間的輻射躍遷被禁止</b>。所以它卡在那裡很久（秒到小時），慢慢才放光。關燈後還會亮。</li>
+    <li>前兩步和螢光一樣。</li>
+    <li>如果 S₁ 的某個振動能階剛好和三重態 T₁ 的某一階能量相同，碰撞時分子可能<b>跨到 T₁</b>（非輻射躍遷）。</li>
+    <li>T₁ 掉到 T₁ 的最低振動能階後，要回到 S₀ 必須放光，但 T₁ → S₀ 是 \(\Delta S=1\)，<b>被禁止</b>。</li>
+    <li>所以它卡在 T₁ 很久（幾秒到幾小時），偶爾才「違規」放一個光子。關燈後還會亮很久，就是夜光貼紙。</li>
   </ol>
   <div class="tbl"><table>
     <tr><th></th><th>螢光</th><th>磷光</th></tr>
-    <tr><td>放光的激發態</td><td>單態 singlet，S = 0</td><td>三重態 triplet，S = 1</td></tr>
-    <tr><td>躍遷</td><td>允許（\(\Delta S=0\)）</td><td>被禁止（\(\Delta S=1\)）</td></tr>
-    <tr><td>延遲</td><td>極短 ~10⁻⁸ s</td><td>長，秒~小時</td></tr>
+    <tr><td>放光的激發態</td><td>單態 S₁（S = 0）</td><td>三重態 T₁（S = 1）</td></tr>
+    <tr><td>回到基態的躍遷</td><td>\(\Delta S=0\)，允許</td><td>\(\Delta S=1\)，被禁止</td></tr>
+    <tr><td>延遲時間</td><td>極短 ~10⁻⁸ s</td><td>長，秒到小時</td></tr>
     <tr><td>放出頻率</td><td colspan="2">兩者都比吸收的頻率低（中間有能量被碰撞帶走）</td></tr>
+    <tr><td>關掉光源後</td><td>立刻停</td><td>繼續亮一陣子</td></tr>
   </table></div>
-  <div class="link"><b>連到第七章：</b>氦原子的「仲氦/正氦」兩套能階彼此幾乎不躍遷，原因一樣是 \(\Delta S=0\)。</div>
-  <div class="note"><b>溫室效應補充（圖 8.22）：</b>分子要吸收紅外光，振動時電荷分布必須改變。CO₂ 的非對稱伸縮和彎曲會吸收（4.26 μm、15 μm），對稱伸縮不會。N₂、O₂ 振動時電荷分布不變，所以不吸收紅外，不是溫室氣體。</div>
+  <div class="miscon"><b class="t">常見誤解：</b>不是「磷光的能量比較低所以比較慢」。慢的原因是<b>自旋選擇規則禁止</b>，跟能量大小無關。考試一定要寫出 \(\Delta S=0\) 和三重態。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>單態 / 三重態</td><td>S = 0 / S = 1</td></tr>
+    <tr><td>選擇規則</td><td>\(\Delta S=0\)：單態 ↔ 三重態不准放光</td></tr>
+    <tr><td>螢光</td><td>S₁ → S₀，快，頻率比吸收低</td></tr>
+    <tr><td>磷光</td><td>S₁ → T₁（碰撞）→ S₀（被禁止，慢）</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="elec">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
@@ -549,7 +896,11 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
       <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>相差 = ?</span></div><div class="body" hidden>振動能階等間距，相鄰兩階差 \(\hbar\omega=\hbar\sqrt{k/m'}\)。所以 \(k=m'\left(\frac{\Delta E}{\hbar}\right)^2\)。</div></div>
       <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>縮減質量</span></div><div class="body" hidden>\(m'=\frac{23\times35}{23+35}\,u=13.9\,u\)。記得乘 \(1.66\times10^{-27}\) kg。</div></div>
       <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
-        \[ m'=\frac{(23)(35)}{58}(1.66\times10^{-27})=2.30\times10^{-26}\ \text{kg},\qquad \omega=\frac{\Delta E}{\hbar}=\frac{(0.063)(1.602\times10^{-19})}{1.055\times10^{-34}}=9.57\times10^{13}\ \text{s}^{-1} \]
+        <p>Step 1　縮減質量：</p>
+        \[ m'=\frac{(23)(35)}{58}(1.66\times10^{-27})=2.30\times10^{-26}\ \text{kg} \]
+        <p>Step 2　最低兩階相差 \(\Delta E=\hbar\omega\)（½ 消掉），0.063 eV 先換成 J 再除以 ħ：</p>
+        \[ \omega=\frac{\Delta E}{\hbar}=\frac{(0.063)(1.602\times10^{-19})}{1.055\times10^{-34}}=9.57\times10^{13}\ \text{s}^{-1} \]
+        <p>Step 3　力常數：</p>
         \[ k=m'\omega^2=(2.30\times10^{-26})(9.57\times10^{13})^2\approx2.1\times10^2\ \text{N/m} \]
         <p>和 H₂（573 N/m）比，NaCl 的離子鍵彈簧比較軟。</p>
       </div></div>
@@ -620,7 +971,7 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 <script>
 (function(){
 const PREFIX='ch8:';
-const FEYN=['bond','h2','complex','rot','vib','elec'];
+const FEYN=['pre','bond','h2','complex','rot','vib','elec'];
 const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -704,6 +1055,11 @@ function plot(svg,o){
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
 }
 const QUIZ={
+ pre:[
+  {q:'\\(|\\psi(x)|^2\\) 代表什麼？',o:['電子的能量','電子在 x 附近出現的機率密度','電子的速度','電子的電荷'],a:1,e:'ψ 本身沒有直接意義，平方才是機率密度。'},
+  {q:'箱子變小（L 變小），箱中粒子的能階間距會？',o:['變小','變大','不變','變成 0'],a:1,e:'\\(E_n\\propto1/L^2\\)。關得越緊，能階間距越大。'},
+  {q:'一個 2.0 eV 的光子，波長大約是？',o:['62 nm','620 nm','6.2 μm','2.0 nm'],a:1,e:'λ(nm) = 1240 / 2.0 = 620 nm，紅光。'}
+ ],
  bond:[
   {q:'NaCl 是哪一種鍵？',o:['共價鍵','離子鍵','不成鍵','金屬鍵'],a:1,e:'Na 把 3s 電子給 Cl，形成 Na⁺ 和 Cl⁻ 互相吸引。'},
   {q:'兩個 1s 波函數「異號相減」組成 ψ_A，兩核正中間的電子機率是？',o:['最大','0','和外側一樣','無限大'],a:1,e:'正中間兩個 1s 一樣大，相減剛好 0（節點），所以沒有電子把兩核拉在一起。'},
@@ -801,6 +1157,45 @@ $$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
     let m=(near(a,0.357,.03)?OK:NO)+' HCl　'+(near(c,0.258,.03)?OK:NO)+' DCl　'+((near(d,0.049,.06)||near(d,0.098,.05))?OK:NO)+' 差';
     if(near(d,0.098,.05))m+='　（這是 ħω 的差；最低振動態 E₀ 的差是一半 0.049 eV）';$('#e2r').innerHTML=m}
 }));
+
+/* ---------- Prerequisite figures ---------- */
+plot($('#figBox'),{x:[0,1],y:[-1.1,7.4],xl:'x / L',yl:'',xt:[0,0.5,1],yt:[],
+  series:[1,2,3].map((n,i)=>({f:x=>[1,3.2,6][i]+0.9*Math.sin(n*Math.PI*x),color:['var(--accent)','#3f7ad1','var(--good)'][i]}))
+   .concat([1,3.2,6].map(y=>({f:()=>y,color:'var(--line)',w:1}))),
+  marks:[]});
+(function(){const svg=$('#figBox');[['n=1',1],['n=2',3.2],['n=3',6]].forEach(([t,y])=>{const Y=12+(1-(y+1.1)/8.5)*(260-48);svg.insertAdjacentHTML('beforeend',`<text x="${560-46}" y="${Y-4}">${t}</text>`)})})();
+plot($('#figHO'),{x:[-3.2,5.6],y:[0,5.2],xl:'x',yl:'U, E',xt:[],yt:[],
+  series:[{f:x=>0.5*x*x,color:'var(--accent)'}].concat([0,1,2,3,4].map(n=>({pts:[[-Math.sqrt(2*(n+.5)),n+.5],[Math.sqrt(2*(n+.5)),n+.5]],color:'#3f7ad1',w:2}))),marks:[]});
+(function(){const svg=$('#figHO');[0,1,2,3,4].forEach(n=>{const Y=12+(1-(n+.5)/5.2)*(260-48);svg.insertAdjacentHTML('beforeend',`<text x="${48+((3.3+3.2)/8.8)*(560-62)}" y="${Y+4}">n=${n}：(${n}+½) hν</text>`)})})();
+
+/* ---------- LCAO tool ---------- */
+function drawLCAO(){
+  const R=+$('#lcR').value,mode=$('#lcMode').value;$('#lcRv').textContent=R.toFixed(1)+' a₀';
+  const A=x=>Math.exp(-Math.abs(x+R/2)),B=x=>Math.exp(-Math.abs(x-R/2));
+  const S=x=>A(x)+B(x),AS=x=>A(x)-B(x);
+  const sq=f=>x=>f(x)*f(x);
+  const ser=mode==='psi'?[{f:S,color:'var(--accent)'},{f:AS,color:'#3f7ad1'}]:[{f:sq(S),color:'var(--accent)'},{f:sq(AS),color:'#3f7ad1'}];
+  const top=sq(S)(R/2)*1.15,y=mode==='psi'?[-1.3,2.2]:[0,Math.max(1.4,top)];
+  plot($('#lcaoSvg'),{x:[-6,6],y,xl:'x（單位 a₀）',yl:mode==='psi'?'ψ':'|ψ|²',xt:[-6,-3,0,3,6],yt:mode==='psi'?[-1,0,1,2]:[0,1,2,3,4].filter(v=>v<y[1]),
+    series:ser,marks:[{x:-R/2,label:'p⁺'},{x:R/2,label:'p⁺'}]});
+  $('#lcaoOut').innerHTML='正中間 x = 0：對稱 |ψ|² = <b>'+sq(S)(0).toFixed(2)+'</b>，反對稱 |ψ|² = <b>'+sq(AS)(0).toFixed(2)+'</b>（永遠是 0，節點）'+
+   (R<1.2?'<br>R 很小：對稱態像一顆 He⁺ 的 1s；反對稱態中間有節點，像 2p。':R>4?'<br>R 很大：兩邊幾乎不重疊，相加相減差不多，等於兩顆分開的 H 原子。':'<br>中等距離：對稱態把電子「堆」在兩個質子之間 → 成鍵。');
+}
+$('#lcR').addEventListener('input',drawLCAO);$('#lcMode').addEventListener('change',drawLCAO);drawLCAO();
+
+/* ---------- H2+ energy curves (qualitative) ---------- */
+(function(){
+  const De=2.65,R0=0.106,a=18; // Morse-shaped symmetric total; eV, nm
+  const tot=R=>De*Math.pow(1-Math.exp(-a*(R-R0)),2)-De;
+  const up=R=>1.44/R;
+  const el=R=>tot(R)-up(R);
+  const anti=R=>3.2*Math.exp(-22*(R-0.06));
+  plot($('#figH2'),{x:[0.04,0.4],y:[-16,10],xl:'R (nm)',yl:'E (eV)',xt:[0.1,0.2,0.3,0.4],yt:[-15,-10,-5,0,5],
+    series:[{f:up,color:'var(--muted)',dash:1,w:1.6},{f:el,color:'#3f7ad1',w:1.8},{f:tot,color:'var(--accent)',w:2.6},{f:anti,color:'var(--amber)',dash:1}],
+    marks:[{x:R0,label:'R₀ = 0.106',color:'var(--accent)'}]});
+  const svg=$('#figH2'),X=v=>48+(v-0.04)/0.36*(560-62),Y=v=>12+(1-(v+16)/26)*(260-48);
+  svg.insertAdjacentHTML('beforeend',`<text x="${X(0.22)}" y="${Y(7.6)}">質子互斥 1.44/R</text><text x="${X(0.25)}" y="${Y(-9)}" style="fill:#3f7ad1">電子能量</text><text x="${X(0.2)}" y="${Y(-2.4)}" style="fill:var(--accent)">總能量（對稱態）</text><text x="${X(0.16)}" y="${Y(2.2)}" style="fill:var(--amber)">反對稱態</text>`);
+})();
 initCore();
 })();
 </script>

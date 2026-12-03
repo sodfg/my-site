@@ -145,21 +145,38 @@ input[type=range]{accent-color:var(--accent)}
 .exam-tag{font-family:var(--f-mono);font-size:11px;color:var(--bad);margin-left:6px}
 @media (max-width:860px){nav.rail .chap{margin:0 8px 0 0}}
 ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
+/* textbook-style blocks */
+.goal{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:14px 0 18px;background:var(--surface);font-size:15px}
+.goal b.t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--good);margin-bottom:2px}
+.goal ul{margin:4px 0 0;padding-left:20px}
+.ex{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;background:var(--surface)}
+.ex>.t{font-family:var(--f-display);font-weight:700;margin-bottom:6px}
+.ex>.t span{font-family:var(--f-mono);font-size:11px;color:var(--amber);margin-right:6px}
+.miscon{border-left:3px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.miscon b.t{color:var(--bad)}
+figure.fig{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+figure.fig svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+figure.fig svg text{fill:var(--muted);font-size:12px}
+figure.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sumtbl th:first-child{width:28%}
+h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
+@media (max-width:600px){main mjx-container:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
 </style>
 <div class="wrap">
 <nav class="rail" id="rail">
   <div class="chap"><a href="Ch7_study.html">Ch7</a><a href="Ch8_study.html">Ch8</a><a href="Ch9_study.html" class="on">Ch9</a></div>
   <div class="brand">Ch9 統計力學</div>
-  <a href="#start" data-sec="start"><span class="dot"></span>怎麼用這頁</a>
-  <a href="#dist" data-sec="dist"><span class="dot"></span>分布函數與 MB<span class="hwtag">考</span></a>
-  <a href="#gas" data-sec="gas"><span class="dot"></span>理想氣體<span class="hwtag">考</span></a>
-  <a href="#quantum" data-sec="quantum"><span class="dot"></span>量子統計<span class="hwtag">考</span></a>
-  <a href="#blackbody" data-sec="blackbody"><span class="dot"></span>黑體輻射<span class="hwtag">考</span></a>
-  <a href="#einstein" data-sec="einstein"><span class="dot"></span>受激放射<span class="hwtag">考</span></a>
-  <a href="#heat" data-sec="heat"><span class="dot"></span>固體比熱<span class="hwtag">考</span></a>
-  <a href="#metal" data-sec="metal"><span class="dot"></span>金屬自由電子<span class="hwtag">考</span></a>
+  <a href="#start" data-sec="start"><span class="dot"></span>導讀</a>
+  <a href="#pre" data-sec="pre"><span class="dot"></span>0 先備知識</a>
+  <a href="#dist" data-sec="dist"><span class="dot"></span>1 分布函數與 MB<span class="hwtag">考</span></a>
+  <a href="#gas" data-sec="gas"><span class="dot"></span>2 理想氣體<span class="hwtag">考</span></a>
+  <a href="#quantum" data-sec="quantum"><span class="dot"></span>3 量子統計<span class="hwtag">考</span></a>
+  <a href="#blackbody" data-sec="blackbody"><span class="dot"></span>4 黑體輻射<span class="hwtag">考</span></a>
+  <a href="#einstein" data-sec="einstein"><span class="dot"></span>5 受激放射<span class="hwtag">考</span></a>
+  <a href="#heat" data-sec="heat"><span class="dot"></span>6 固體比熱<span class="hwtag">考</span></a>
+  <a href="#metal" data-sec="metal"><span class="dot"></span>7 金屬自由電子<span class="hwtag">考</span></a>
   <a href="#exam" data-sec="exam"><span class="dot"></span>考古題實戰</a>
-  <div class="prog">講會的段落 <span id="progTxt">0 / 7</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 8</span><div class="bar"><i id="progBar"></i></div></div>
 </nav>
 
 <main>
@@ -167,7 +184,7 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 <section id="start" style="padding-top:8px">
   <div class="eyebrow">Modern Physics EE3015 · Chapter 9</div>
   <h1>統計力學：粒子太多，只能問「平均」</h1>
-  <p class="lead">一杯氣體有 10²³ 個分子，不可能每個都解薛丁格方程式。這一章只問一件事：<b>在溫度 T 下，能量 ε 的狀態平均住了幾個粒子？</b>答案取決於粒子是哪一種：分得出誰是誰的古典粒子、愛擠在一起的玻色子、或互不相讓的費米子。</p>
+  <p class="lead">一杯水裡有 10²⁵ 個分子。就算知道每一個的運動方程式，也不可能全部解出來。好消息是我們通常也不需要：溫度、壓力、比熱這些量，都只跟「平均」有關。這一章只問一個問題：<b>在溫度 T 下，能量 ε 的狀態平均住了幾個粒子？</b>答案取決於粒子是哪一種。</p>
   <div class="strip" aria-label="三種統計：古典、玻色、費米">
     <span style="left:12px;bottom:auto;top:10px;color:#9ec5ff">Maxwell–Boltzmann：氣體分子</span>
     <span style="left:12px;bottom:auto;top:26px;color:#ffb38a">Bose–Einstein：光子、聲子</span>
@@ -175,71 +192,180 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
   </div>
   <p class="cap">整章的骨架：先數「有幾個狀態」g(ε)，再乘上「每個狀態平均住幾個」f(ε)。</p>
 
-  <h3>這頁怎麼用</h3>
-  <ol>
-    <li>每段：<b>一句話版</b> → 白話講解 → 公式卡 → <b>換你講</b>（打完再對照重點）→ 小測驗或互動圖。</li>
-    <li>第九章還沒有作業，所以最後一段改用<b>期末考古題</b>（2018、2020、2021）實戰，一樣分層提示。左邊標「考」的段落都出過考題。</li>
+  <h3>這章的故事線</h3>
+  <ol class="steps-list">
+    <li><b>工具</b>（第 1 節）：分布函數 n(ε) = g(ε) f(ε)，以及古典粒子的 Maxwell–Boltzmann 分布。</li>
+    <li><b>第一個應用：理想氣體</b>（第 2 節）：分子跑多快？平均能量多少？</li>
+    <li><b>量子粒子不一樣</b>（第 3 節）：玻色子愛擠在一起、費米子互不相讓，得到另外兩種分布。</li>
+    <li><b>三個量子應用</b>：光子 → 黑體輻射（第 4 節）與雷射原理（第 5 節）；原子振動 → 固體比熱（第 6 節）；電子 → 金屬（第 7 節）。</li>
   </ol>
 
-  <h3>開始前：五個名詞</h3>
-  <dl class="gloss">
-    <dt>kT</dt><dd>溫度 T 時「熱擾動的典型能量」。室溫 kT ≈ 0.026 eV（約 1/40 eV）。能量差比 kT 大很多的激發，熱就推不上去。</dd>
-    <dt>g(ε) 統計權重</dt><dd>能量 ε 有幾個不同的狀態可以住（簡併度）。例如氫原子 n=2 有 8 個（含自旋）。</dd>
-    <dt>f(ε) 分布函數</dt><dd>能量 ε 的<b>一個</b>狀態，平均住了幾個粒子（也可以看成被佔據的機率）。</dd>
-    <dt>玻色子 / 費米子</dt><dd>第七章學過：整數自旋 → 對稱波函數 → 可以擠同一態；半整數自旋 → 反對稱 → 包立不相容。</dd>
-    <dt>能量均分</dt><dd>古典系統中，能量式裡每一個「平方項」（如 ½mv<sub>x</sub>²、½kx²）平均分到 ½kT。</dd>
-  </dl>
-  <div class="link"><b>和前面章節的連結：</b>第二章黑體輻射只給了普朗克公式的結果，這章把它<b>推出來</b>。第七章的對稱/反對稱波函數變成兩種不同的統計。第八章的轉動、振動能階會用來說明「哪些自由度在室溫是活的」。</div>
+  <h3>這頁怎麼讀</h3>
+  <p>和 Ch8 一樣，設計成照順序讀就能自學。每節：<b>學習目標</b>（綠色）→ <b>一句話版</b>（淺橘）→ 正文與圖 → <b>例題</b>（黃線，先蓋答案自己算）→ <b>常見誤解</b>（紅線）→ <b>本節小結</b> → <b>換你講</b> → <b>小測驗</b>。</p>
+  <div class="link"><b>建議：</b>第九章大量用到機率、平均值和積分。就算量子力學很熟，也先看一下 <a href="#pre">第 0 節</a> 的 0.1、0.2、0.4。</div>
+  <p>第九章還沒有作業，所以最後一段用<b>期末考古題</b>（2018、2020、2021）實戰。左邊目錄標「考」的段落都出過考題。</p>
 
   <h3>考古題對應地圖</h3>
   <div class="map">
-    <a href="#gas"><b>2020·2021</b>Maxwell 速度分布：⟨1/v⟩、⟨v⟩、v<sub>rms</sub>、v<sub>p</sub><br><small>9.3 理想氣體</small></a>
-    <a href="#dist"><b>2020·2021</b>兩能階系統：C、⟨E⟩、比熱<br><small>9.2 MB 統計</small></a>
-    <a href="#quantum"><b>2018·2021</b>玻色、費米、古典誰機率最大<br><small>9.4 量子統計</small></a>
-    <a href="#blackbody"><b>2018</b>證明黑體輻射 ∝ ν³/(e<sup>hν/kT</sup>−1)<br><small>9.5–9.6</small></a>
-    <a href="#einstein"><b>2021</b>愛因斯坦係數 A/B、B₁₂/B₂₁<br><small>9.7</small></a>
-    <a href="#heat"><b>2020·2021</b>愛因斯坦比熱的高低溫極限<br><small>9.8</small></a>
-    <a href="#metal"><b>2021</b>二維電子氣的平均能量<br><small>9.9–9.10</small></a>
+    <a href="#gas"><b>2020·2021</b>Maxwell 速度分布：⟨1/v⟩、⟨v⟩、v<sub>rms</sub>、v<sub>p</sub><br><small>第 2 節</small></a>
+    <a href="#dist"><b>2020·2021</b>兩能階系統：C、⟨E⟩、比熱<br><small>第 1 節</small></a>
+    <a href="#quantum"><b>2018·2021</b>玻色、費米、古典誰機率最大<br><small>第 3 節</small></a>
+    <a href="#blackbody"><b>2018</b>證明黑體輻射 ∝ ν³/(e<sup>hν/kT</sup>−1)<br><small>第 4 節</small></a>
+    <a href="#einstein"><b>2021</b>愛因斯坦係數 A/B、B₁₂/B₂₁<br><small>第 5 節</small></a>
+    <a href="#heat"><b>2020·2021</b>愛因斯坦比熱的高低溫極限<br><small>第 6 節</small></a>
+    <a href="#metal"><b>2021</b>二維電子氣的平均能量<br><small>第 7 節</small></a>
   </div>
+</section>
+
+<!-- ============ PRE ============ -->
+<section id="pre">
+  <div class="eyebrow">第 0 節 · 先備知識</div>
+  <h2>開始前你需要知道的六件事</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>會用機率分布算平均值，知道「正規化」在做什麼</li><li>看到 \(e^{-\varepsilon/kT}\) 能馬上判斷大概多大</li><li>記得熱容量、莫耳、R 和 k 的關係</li><li>會用三個高斯積分</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>統計力學 = 機率 + 能階。你要會的數學只有：加權平均、指數函數、幾個標準積分。</div>
+
+  <h3>0.1 機率分布與平均值</h3>
+  <p><b>離散的例子：</b>擲一顆公正骰子，點數 x = 1…6，每個機率 P(x) = 1/6。平均（期望值）是「每個值乘上它的機率再加起來」：</p>
+  <div class="formula">\[ \langle x\rangle=\sum_xx\,P(x)=\frac{1+2+\dots+6}{6}=3.5,\qquad \sum_xP(x)=1 \]</div>
+  <p><b>連續的例子：</b>如果 x 是連續的（例如分子的速率 v），就用<b>機率密度</b> p(v)：速率落在 v 到 v+dv 之間的機率是 p(v)dv。加總換成積分：</p>
+  <div class="formula">\[ \int_0^\infty p(v)\,dv=1\ (\text{正規化}),\qquad \langle g(v)\rangle=\int_0^\infty g(v)\,p(v)\,dv \]</div>
+  <p>課本常用「粒子數」n(v)dv 而不是機率：n(v)dv = 速率在 v 到 v+dv 的分子<b>個數</b>，總數 \(\int n\,dv=N\)。兩者只差一個 N：\(p=n/N\)。</p>
+  <div class="miscon"><b class="t">常見誤解：</b>\(\langle1/v\rangle\neq1/\langle v\rangle\)、\(\langle v^2\rangle\neq\langle v\rangle^2\)。平均要對「你要的那個量」取，不能先平均再代函數。考古題就考了 ⟨1/v⟩。</div>
+
+  <h3>0.2 指數函數 e<sup>−x</sup> 與 kT</h3>
+  <p>這章每個公式都有 \(e^{-\varepsilon/kT}\)。k 是波茲曼常數，<b>kT 是溫度 T 時熱擾動的典型能量</b>。只要看 \(x=\varepsilon/kT\) 是多少，就知道這個因子多大：</p>
+  <div class="tbl"><table>
+    <tr><th>x = ε/kT</th><th>0</th><th>0.1</th><th>1</th><th>3</th><th>5</th><th>10</th><th>400</th></tr>
+    <tr><td>\(e^{-x}\)</td><td>1</td><td>0.90</td><td>0.37</td><td>0.050</td><td>0.0067</td><td>4.5×10⁻⁵</td><td>~10⁻¹⁷⁴</td></tr>
+  </table></div>
+  <ul>
+    <li>ε ≪ kT（x 很小）：\(e^{-x}\approx1-x\approx1\)，熱很容易推上去。</li>
+    <li>ε ≫ kT（x 很大）：幾乎是 0，熱推不上去，這個狀態「凍住」了。</li>
+  </ul>
+  <div class="formula">\[ k=1.381\times10^{-23}\ \text{J/K}=8.617\times10^{-5}\ \text{eV/K},\qquad kT(300\ \text{K})\approx0.026\ \text{eV}\approx\tfrac{1}{40}\ \text{eV} \]</div>
+
+  <h3>0.3 普物熱學複習</h3>
+  <ul>
+    <li><b>莫耳：</b>1 mol 有 \(N_A=6.02\times10^{23}\) 個粒子。氣體常數 \(R=N_Ak=8.31\) J/mol·K。所以「每個粒子 kT」乘上 N<sub>A</sub> 就是「每莫耳 RT」。</li>
+    <li><b>理想氣體：</b>\(PV=NkT\)，分子之間除了碰撞沒有作用力。</li>
+    <li><b>熱容量：</b>溫度升高 1 K 需要多少能量：\(C=\dfrac{dE}{dT}\)。每莫耳的叫莫耳比熱 \(c_V\)。<b>算比熱 = 先算平均能量 E(T)，再對 T 微分。</b></li>
+  </ul>
+
+  <h3>0.4 三個高斯積分</h3>
+  <p>Maxwell 分布裡都是 \(e^{-av^2}\) 乘上 v 的幾次方。只要背這三個（a > 0）：</p>
+  <div class="formula">\[ \int_0^\infty v\,e^{-av^2}dv=\frac{1}{2a},\qquad \int_0^\infty v^3e^{-av^2}dv=\frac{1}{2a^2},\qquad \int_0^\infty v^4e^{-av^2}dv=\frac38\sqrt{\frac{\pi}{a^5}} \]</div>
+  <p>（還有 \(\int_0^\infty v^2e^{-av^2}dv=\frac14\sqrt{\pi/a^3}\)，正規化會用到。）規律：v 的奇數次方結果沒有 π，偶數次方有 √π。第一個可以自己驗證：令 \(u=av^2\)，\(du=2av\,dv\)，積分變成 \(\frac{1}{2a}\int_0^\infty e^{-u}du=\frac{1}{2a}\)。</p>
+
+  <h3>0.5 駐波與「模式」</h3>
+  <p>普物的弦振動：長度 L 兩端固定的弦，只能有 \(\lambda=2L/j\)（j = 1, 2, 3…）的駐波，每個 j 叫一個<b>模式</b>。三維的盒子也一樣，每個方向各有一個整數，\((j_x,j_y,j_z)\) 決定一個模式。第 4 節數黑體腔裡的光、第 7 節數金屬裡的電子狀態，都是在「數模式」。數法的關鍵是：<b>模式數 = 整數格點的數目 ≈ 對應區域的體積</b>。</p>
+
+  <h3>0.6 全同粒子：玻色子與費米子（第七章）</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>玻色子 boson</th><th>費米子 fermion</th></tr>
+    <tr><td>自旋</td><td>整數 0, 1, 2…</td><td>半整數 ½, 3/2…</td></tr>
+    <tr><td>兩粒子對調</td><td>波函數不變（對稱）</td><td>波函數變號（反對稱）</td></tr>
+    <tr><td>同一狀態</td><td>可以放很多個</td><td>最多一個（包立不相容）</td></tr>
+    <tr><td>例子</td><td>光子、聲子、⁴He 原子</td><td>電子、質子、中子</td></tr>
+  </table></div>
+  <p>另外記得第二章的結論：Planck 假設振子的能量只能是 \(nh\nu\)，才解決了黑體輻射。第 4 節會用統計力學重新推一次。</p>
+
+  <div class="box feyn" data-feyn="pre">
+    <div class="hd"><span class="k">換你講</span>先備知識自我檢查</div>
+    <p>「怎麼用機率密度算一個量的平均？看到 \(e^{-\varepsilon/kT}\)，怎麼快速判斷某個狀態有沒有人住？」</p>
+    <textarea id="fy-pre" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="pre">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">平均 = ∫（那個量）×（機率密度）dv；機率密度要先正規化到 1</label></li>
+      <li><label><input type="checkbox">⟨1/v⟩ 不等於 1/⟨v⟩，要對要的量取平均</label></li>
+      <li><label><input type="checkbox">看 ε/kT：遠小於 1 → 很多人住；遠大於 1 → 幾乎沒人</label></li>
+      <li><label><input type="checkbox">比熱 = 平均能量對溫度微分</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>先備知識</div><div data-quiz="pre"></div></div>
 </section>
 
 <!-- ============ DIST ============ -->
 <section id="dist">
-  <div class="eyebrow">9.1–9.2 · 兩能階系統是必考題</div>
+  <div class="eyebrow">第 1 節 · 課本 9.1–9.2 · 兩能階系統是必考題</div>
   <h2>分布函數與 Maxwell–Boltzmann 統計</h2>
-  <div class="tldr"><span class="t">一句話版</span>能量 ε 的粒子數 = 狀態數 × 每個狀態住幾個：\(n(\varepsilon)=g(\varepsilon)f(\varepsilon)\)。古典粒子 \(f=Ae^{-\varepsilon/kT}\)：能量每高一個 kT，人數就少到 1/e。</div>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>分清楚 g(ε) 和 f(ε) 各代表什麼</li><li>用 \(n_2/n_1=\frac{g_2}{g_1}e^{-\Delta\varepsilon/kT}\) 算兩個能階的人數比（例 9.1）</li><li>完整解出兩能階系統的 C、⟨E⟩、比熱（考古題）</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>能量 ε 的粒子數 = 狀態數 × 每個狀態住幾個：\(n(\varepsilon)=g(\varepsilon)f(\varepsilon)\)。古典粒子 \(f=Ae^{-\varepsilon/kT}\)：能量每高一個 kT，每個狀態的平均人數就少到 1/e。</div>
 
-  <h3>一步一步來</h3>
+  <h3>1.1 旅館比喻：g 和 f</h3>
+  <p>把系統想成一間旅館：每個能量 ε 是一個樓層，每個量子狀態是一個房間。</p>
+  <ul>
+    <li><b>g(ε)：這層樓有幾個房間</b>（統計權重、簡併度）。由量子力學決定，跟溫度無關。例如氫原子 n = 2 有 8 個狀態（2s 一個、2p 三個，各乘自旋 2）。</li>
+    <li><b>f(ε)：每個房間平均住幾個人</b>（分布函數，也可以看成「這個房間有人住的機率」）。由溫度和粒子種類決定。</li>
+    <li><b>n(ε) = g(ε) f(ε)：這層樓總共住幾個人。</b></li>
+  </ul>
+  <div class="formula"><span class="tag">(9.1)</span>\[ n(\varepsilon)=g(\varepsilon)\,f(\varepsilon) \]</div>
+
+  <h3>1.2 古典粒子：Maxwell–Boltzmann 分布</h3>
+  <p>古典粒子（分得出誰是誰、彼此波函數幾乎不重疊，例如稀薄氣體的分子）的 f 是：</p>
+  <div class="formula"><span class="tag">(9.2)(9.3)</span>\[ f_{MB}(\varepsilon)=Ae^{-\varepsilon/kT},\qquad n(\varepsilon)=A\,g(\varepsilon)\,e^{-\varepsilon/kT} \]</div>
+  <p>A 是常數，由「總人數 = N」決定（正規化）。這個指數形式可以從「在總能量固定下，最多種排列方式的分配」推出來，課本沒有推，我們直接用。直覺上：能量越高，要從周圍「借」越多熱能才上得去，越不容易，而且是指數式地難。</p>
+  <p><b>最常用的一行：</b>比較兩個能階的人數，A 會消掉：</p>
+  <div class="formula">\[ \frac{n_2}{n_1}=\frac{g_2}{g_1}\,e^{-(\varepsilon_2-\varepsilon_1)/kT} \]</div>
+
+  <div class="ex"><div class="t"><span>例 9.1</span>熱的氫氣裡有多少原子在 n = 2？</div>
+    <p>0°C、1 atm 下 1 m³ 的氫約有 2.7×10²⁵ 個原子。求 0°C 和 10000°C 時，n = 2 的原子數。</p>
+    <p><b>Step 1　g 和能量差。</b>\(g_1=2\)（1s 乘自旋），\(g_2=8\)；\(\varepsilon_2-\varepsilon_1=-3.4-(-13.6)=10.2\) eV。</p>
+    <p><b>Step 2　0°C</b>（T = 273 K）：\(kT=(8.617\times10^{-5})(273)=0.0235\) eV，\(x=10.2/0.0235=434\)</p>
+    \[ \frac{n_2}{n_1}=4e^{-434}\approx2\times10^{-188}\ \Rightarrow\ n_2\approx(2.7\times10^{25})(2\times10^{-188})\approx10^{-163} \]
+    <p>也就是<b>一個都沒有</b>。（幾乎所有原子都在 n=1，所以 n₁ ≈ 總數。）</p>
+    <p><b>Step 3　10000°C</b>（T = 10273 K）：kT = 0.885 eV，x = 11.5，\(n_2/n_1=4e^{-11.5}=4.0\times10^{-5}\)，\(n_2\approx1.1\times10^{21}\) 個。</p>
+    <p><b>解讀：</b>要很高溫才有原子在 n = 2，才看得到巴耳麥線（從 n=2 往上跳的吸收）。恆星光譜就是用這個判斷表面溫度。</p></div>
+
+  <div class="ex"><div class="t"><span>例 9.2</span>雙原子分子的轉動態人數（接回第八章）</div>
+    <p>轉動能階 \(E_J=J(J+1)\hbar^2/2I\)，每個 J 有 \(g_J=2J+1\) 個狀態（\(M_J=-J\dots J\)）。所以</p>
+    \[ n_J\propto(2J+1)\,e^{-J(J+1)\hbar^2/2IkT} \]
+    <p>(2J+1) 隨 J 變大，指數隨 J 變小，乘起來<b>先升後降</b>：人最多的不是 J = 0，而是某個中間的 J。下面的工具可以看 CO 在不同溫度的情況。</p></div>
+  <div class="box" id="tool-rot">
+    <div class="hd"><span class="k">互動</span>CO 的轉動態人數分布</div>
+    <div class="row"><label for="rtT">T =</label><input type="range" id="rtT" min="5" max="1000" step="5" value="300" style="flex:1;min-width:160px"><span class="chip" id="rtTv"></span></div>
+    <svg id="rotSvg" class="plot" role="img" aria-label="CO 轉動態人數隨 J 的分布"></svg>
+    <div class="out" id="rotOut"></div>
+  </div>
+
+  <h3>1.3 考古題最愛：只有兩個能階的系統</h3>
+  <p>N 個粒子，每個只能在 \(E_1=0\) 或 \(E_2=\varepsilon\)（各一個狀態，g = 1）。照 MB：\(f_i=Ce^{-E_i/kT}\)。</p>
   <ol class="steps-list">
-    <li><b>先分開兩件事。</b>「有幾間房」是 g(ε)，由量子力學決定（簡併度）；「每間平均住幾人」是 f(ε)，由溫度和粒子種類決定。</li>
-    <li><b>古典粒子的 f 是指數。</b>\(f_{MB}=Ae^{-\varepsilon/kT}\)。A 由「總人數 = N」決定（正規化）。</li>
-    <li><b>比兩個能階的人數。</b>A 會消掉：\(\frac{n_2}{n_1}=\frac{g_2}{g_1}e^{-(\varepsilon_2-\varepsilon_1)/kT}\)。這是整章最常用的一行。</li>
-    <li><b>例 9.1 氫原子。</b>\(g_1=2\)、\(g_2=8\)、能量差 10.2 eV。0°C 時 kT = 0.0235 eV，指數是 \(e^{-434}\)，一立方米裡 n=2 的原子約 10⁻¹⁶³ 個，等於沒有。加熱到 10000°C（kT ≈ 0.89 eV），變成約 10²¹ 個。所以要很高溫才看得到氫的巴耳麥線。</li>
-    <li><b>例 9.2 接回第八章。</b>雙原子分子轉動能階 J 的簡併度是 2J+1，所以 \(n_J\propto(2J+1)e^{-J(J+1)\hbar^2/2IkT}\)。前面的 (2J+1) 往上長、指數往下掉，所以人數最多的不是 J=0，而是某個中間的 J。</li>
+    <li><b>正規化：</b>兩個機率加起來 = 1：\[C+Ce^{-\varepsilon/kT}=1\Rightarrow C=\dfrac{1}{1+e^{-\varepsilon/kT}}\]。</li>
+    <li><b>平均能量：</b>\[\langle E\rangle=0\cdot f_1+\varepsilon\cdot f_2=\dfrac{\varepsilon e^{-\varepsilon/kT}}{1+e^{-\varepsilon/kT}}=\dfrac{\varepsilon}{e^{\varepsilon/kT}+1}\]（上下同乘 \(e^{\varepsilon/kT}\)）。</li>
+    <li><b>低溫 T→0：</b>\(e^{\varepsilon/kT}\to\infty\)，⟨E⟩ → 0。全部在下層。</li>
+    <li><b>高溫 T→∞：</b>\(e^{\varepsilon/kT}\to1\)，⟨E⟩ → ε/2。上下各一半，<b>不會超過一半</b>。</li>
+    <li><b>比熱：</b>\[C=N\frac{d\langle E\rangle}{dT}=Nk\left(\frac{\varepsilon}{kT}\right)^2\frac{e^{\varepsilon/kT}}{(e^{\varepsilon/kT}+1)^2}\]。兩端都是 0，中間有峰。</li>
   </ol>
-  <div class="formula"><span class="tag">(9.1)(9.2)</span>\[ n(\varepsilon)=g(\varepsilon)f(\varepsilon),\qquad f_{MB}(\varepsilon)=Ae^{-\varepsilon/kT} \]</div>
-  <div class="formula">\[ \frac{n_2}{n_1}=\frac{g_2}{g_1}\,e^{-(\varepsilon_2-\varepsilon_1)/kT},\qquad k=1.381\times10^{-23}\ \text{J/K}=8.617\times10^{-5}\ \text{eV/K} \]</div>
-
-  <h3>考古題最愛：只有兩個能階的系統</h3>
-  <p>N 個粒子，能階 \(E_1=0\)、\(E_2=\varepsilon\)，各一個狀態。拉下面的溫度，看三件事怎麼變。</p>
   <div class="box" id="tool-two">
     <div class="hd"><span class="k">互動</span>兩能階系統</div>
     <div class="row"><label for="tT">kT / ε =</label><input type="range" id="tT" min="0.02" max="3" step="0.01" value="0.4" style="flex:1;min-width:160px"><span class="chip" id="tTv"></span></div>
     <svg id="twoSvg" class="plot" role="img" aria-label="兩能階系統的平均能量與比熱隨溫度變化"></svg>
     <div class="legend"><span><i style="background:var(--accent)"></i>⟨E⟩/ε</span><span><i style="background:var(--amber)"></i>比熱 C/(Nk)</span></div>
     <div class="out" id="twoOut"></div>
-    <p class="cap">注意比熱在低溫和高溫都趨近 0，中間 kT ≈ 0.42ε 有一個峰。高溫時上下兩層各一半，再加熱也塞不進更多能量了。</p>
+    <p class="cap">為什麼高溫比熱又回到 0？因為上下已經各一半，再加熱也塞不進更多能量，「能量對溫度的變化率」就是 0。</p>
   </div>
+  <div class="miscon"><b class="t">常見誤解：</b>「溫度無限高時，粒子全部跑到上層。」錯。MB 分布下上層人數永遠不超過下層（\(e^{-\varepsilon/kT}\le1\)），最多各一半。上層比下層多叫「居量反轉」，熱平衡做不到，雷射要靠別的方法（第 5 節）。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>n = g f</td><td>g：狀態數（量子力學決定）；f：每態平均人數（溫度決定）</td></tr>
+    <tr><td>MB</td><td>\(f=Ae^{-\varepsilon/kT}\)，A 由正規化決定</td></tr>
+    <tr><td>人數比</td><td>\(n_2/n_1=(g_2/g_1)e^{-\Delta\varepsilon/kT}\)</td></tr>
+    <tr><td>兩能階</td><td>\(\langle E\rangle=\varepsilon/(e^{\varepsilon/kT}+1)\)：0 → ε/2；比熱兩端為 0</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="dist">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
     <p>「兩能階系統（0 和 ε），低溫和高溫時平均能量各是多少？為什麼？」</p>
-    <textarea id="fy-dist" placeholder="先打完再按下面的按鈕……"></textarea>
+    <textarea id="fy-dist"></textarea>
     <div class="row"><button class="ghost" data-reveal="dist">對照重點</button></div>
     <ul class="checks" hidden>
       <li><label><input type="checkbox">\(n(\varepsilon)=g(\varepsilon)f(\varepsilon)\)，MB 的 \(f\propto e^{-\varepsilon/kT}\)</label></li>
       <li><label><input type="checkbox">正規化：\(C(1+e^{-\varepsilon/kT})=1\)（或 = N）</label></li>
-      <li><label><input type="checkbox">\(\langle E\rangle=\dfrac{\varepsilon e^{-\varepsilon/kT}}{1+e^{-\varepsilon/kT}}=\dfrac{\varepsilon}{e^{\varepsilon/kT}+1}\)</label></li>
+      <li><label><input type="checkbox">\[\langle E\rangle=\dfrac{\varepsilon e^{-\varepsilon/kT}}{1+e^{-\varepsilon/kT}}=\dfrac{\varepsilon}{e^{\varepsilon/kT}+1}\]</label></li>
       <li><label><input type="checkbox">T→0：全部在下層，⟨E⟩→0；T→∞：上下各一半，⟨E⟩→ε/2</label></li>
       <li><label><input type="checkbox">比熱 \(C=d\langle E\rangle/dT\) 在兩端都 → 0</label></li>
     </ul>
@@ -249,33 +375,63 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ GAS ============ -->
 <section id="gas">
-  <div class="eyebrow">9.3 · 考古題每年都有 Maxwell 分布</div>
-  <h2>理想氣體的分子能量與速率</h2>
+  <div class="eyebrow">第 2 節 · 課本 9.3 · 考古題每年都有 Maxwell 分布</div>
+  <h2>理想氣體：分子跑多快？</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明 g(ε) ∝ √ε 是怎麼「數」出來的（動量空間球殼）</li><li>寫出 Maxwell 速率分布，並算出 \(v_p,\bar v,v_{rms}\)、⟨1/v⟩</li><li>用能量均分算多原子分子的平均動能</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>速度越大的「球殼」越大（狀態越多，∝ v²），但能量越高人越少（∝ \(e^{-mv^2/2kT}\)）。兩者相乘就是 Maxwell 速率分布：先升後降。平均動能 \(\frac32kT\)，和氣體種類無關。</div>
 
-  <h3>一步一步來</h3>
+  <h3>2.1 數狀態：動量空間的球殼</h3>
+  <p>要用 \(n=g\,f\)，先要知道 g：動量大小在 p 到 p+dp 之間有幾個狀態？</p>
   <ol class="steps-list">
-    <li><b>數狀態：動量空間的球殼。</b>動量在 p 到 p+dp 的狀態數，正比於半徑 p、厚度 dp 的球殼體積 \(4\pi p^2dp\)（課本圖 9.1）。</li>
-    <li><b>乘上 MB 因子並正規化，</b>得到能量分布 \(n(\varepsilon)\propto\sqrt\varepsilon\,e^{-\varepsilon/kT}\)，或換成速率 \(n(v)\propto v^2e^{-mv^2/2kT}\)。</li>
-    <li><b>平均能量。</b>積分後 \(\bar\varepsilon=\frac32kT\)，N 個分子總能 \(E=\frac32NkT\)。這正好是「3 個平方項 × ½kT」，能量均分。</li>
-    <li><b>三種「典型速率」。</b>最可能 \(v_p\) < 平均 \(\bar v\) < 均方根 \(v_{rms}\)。尾巴拖向高速，所以平均被拉高。</li>
-    <li><b>例 9.3：</b>\(v_{rms}/\bar v=\sqrt{3\pi/8}=1.085\)，大 9%。<b>例 9.4：</b>0°C 的 O₂ 分子 \(v_{rms}=\sqrt{3kT/m}=461\) m/s。</li>
+    <li>把每個分子的動量 \((p_x,p_y,p_z)\) 畫成三維「動量空間」裡的一個點。狀態在這個空間裡<b>均勻分布</b>（0.5 節：格點密度固定）。</li>
+    <li>動量大小在 p 到 p+dp 的點，就是半徑 p、厚度 dp 的<b>球殼</b>。球殼體積 \(4\pi p^2dp\)，狀態數就正比於它。</li>
+    <li>所以 \(g(p)\,dp\propto p^2dp\)。動量越大，球殼越大，可以選的狀態越多。</li>
   </ol>
-  <div class="formula"><span class="tag">速率分布</span>\[ n(v)\,dv=4\pi N\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-mv^2/2kT}\,dv \]</div>
-  <div class="formula">\[ v_p=\sqrt{\frac{2kT}{m}},\qquad \bar v=\sqrt{\frac{8kT}{\pi m}},\qquad v_{rms}=\sqrt{\frac{3kT}{m}},\qquad \bar\varepsilon=\frac32kT \]</div>
-  <details class="deep"><summary>考試會用的高斯積分（背這三個就夠）</summary>
-    <div class="formula">\[ \int_0^\infty v\,e^{-av^2}dv=\frac{1}{2a},\qquad \int_0^\infty v^3e^{-av^2}dv=\frac{1}{2a^2},\qquad \int_0^\infty v^4e^{-av^2}dv=\frac{3}{8}\sqrt{\frac{\pi}{a^5}} \]</div>
-    <p>Maxwell 分布裡 \(a=m/2kT\)。奇數次方的積分沒有 π，偶數次方有 √π。</p>
-  </details>
+  <figure class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="動量空間球殼示意">
+    <g fill="var(--line)"></g>
+    <circle cx="160" cy="100" r="78" fill="none" stroke="var(--accent)" stroke-width="14" opacity=".25"/>
+    <circle cx="160" cy="100" r="71" fill="none" stroke="var(--accent)" stroke-width="1"/>
+    <circle cx="160" cy="100" r="85" fill="none" stroke="var(--accent)" stroke-width="1"/>
+    <line x1="160" y1="100" x2="210" y2="47" stroke="var(--ink)" stroke-width="1.5"/><text x="168" y="70" style="fill:var(--ink)">p</text>
+    <line x1="60" y1="100" x2="260" y2="100" stroke="var(--muted)"/><line x1="160" y1="5" x2="160" y2="195" stroke="var(--muted)"/>
+    <text x="262" y="104">pₓ</text><text x="166" y="14">p_y</text>
+    <text x="252" y="58" style="fill:var(--accent)">厚度 dp</text>
+    <text x="300" y="80">球殼體積 = 4πp² dp</text><text x="300" y="104">→ 狀態數 ∝ p²</text><text x="300" y="128">→ 換成能量：∝ √ε dε</text>
+  </svg><figcaption>圖 2-1　動量空間的球殼（畫成二維剖面）。半徑越大，殼越大，裡面的狀態越多。（自繪示意，對應課本圖 9.1）</figcaption></figure>
+  <p>換成能量：\[\varepsilon=p^2/2m\Rightarrow p\propto\sqrt\varepsilon,\ dp\propto d\varepsilon/\sqrt\varepsilon\]，所以 \(p^2dp\propto\sqrt\varepsilon\,d\varepsilon\)。乘上 MB 的 \(e^{-\varepsilon/kT}\)，正規化後：</p>
+  <div class="formula"><span class="tag">能量分布</span>\[ n(\varepsilon)\,d\varepsilon=\frac{2\pi N}{(\pi kT)^{3/2}}\sqrt\varepsilon\,e^{-\varepsilon/kT}\,d\varepsilon \]</div>
 
-  <h3>能量均分：多原子分子</h3>
+  <h3>2.2 平均能量與能量均分</h3>
+  <p>用 0.1 的方法算 \[\bar\varepsilon=\frac1N\int_0^\infty\varepsilon\,n(\varepsilon)d\varepsilon\]，結果：</p>
+  <div class="formula"><span class="tag">平均能量</span>\[ \bar\varepsilon=\tfrac32kT,\qquad E=\tfrac32NkT \]</div>
+  <p>這就是普物的「溫度 = 分子平均動能」。可以這樣記：動能 \(\frac12mv_x^2+\frac12mv_y^2+\frac12mv_z^2\) 有三個平方項，<b>每個平方項平均分到 ½kT</b>（能量均分定理）。</p>
   <div class="tbl"><table>
     <tr><th>分子</th><th>平移</th><th>轉動</th><th>平均動能（室溫）</th></tr>
     <tr><td>單原子（He）</td><td>3</td><td>0</td><td>\(\frac32kT\)</td></tr>
-    <tr><td>雙原子（N₂、O₂）、直線三原子（CO₂）</td><td>3</td><td>2（沿鍵軸轉的 I≈0，不算）</td><td>\(\frac52kT\)</td></tr>
+    <tr><td>雙原子（N₂）、直線三原子（CO₂）</td><td>3</td><td>2（沿鍵軸轉的 I≈0，不算）</td><td>\(\frac52kT\)</td></tr>
     <tr><td>非直線三原子（H₂O）</td><td>3</td><td>3</td><td>\(3kT\)</td></tr>
   </table></div>
-  <div class="link"><b>接回第八章：</b>為什麼室溫不算振動？因為振動間距 ~0.1–0.5 eV ≫ kT = 0.026 eV，幾乎全在 υ=0，「凍住」了。轉動間距 ~meV ≪ kT，所以轉動是活的。</div>
+  <div class="link"><b>接回第八章：</b>為什麼室溫不算振動？振動間距 ~0.1–0.5 eV ≫ kT = 0.026 eV，幾乎全在 υ=0，「凍住」了（0.2 節的表：x ≈ 10，\(e^{-10}\) 很小）。轉動間距 ~meV ≪ kT，所以轉動是「活的」，可以照能量均分。能量均分只對「活的」自由度成立。</div>
+
+  <h3>2.3 Maxwell 速率分布</h3>
+  <p>把能量換成速率（\(\varepsilon=\frac12mv^2\)）：</p>
+  <div class="formula"><span class="tag">速率分布</span>\[ n(v)\,dv=4\pi N\left(\frac{m}{2\pi kT}\right)^{3/2}v^2\,e^{-mv^2/2kT}\,dv \]</div>
+  <p>讀法：\(v^2\) 是球殼（狀態數），\(e^{-mv^2/2kT}\) 是 MB 因子，前面一串是正規化常數。三種「典型速率」：</p>
+  <div class="tbl"><table>
+    <tr><th>名稱</th><th>定義</th><th>結果</th><th>怎麼算</th></tr>
+    <tr><td>最可能速率 \(v_p\)</td><td>n(v) 最高點</td><td>\(\sqrt{2kT/m}\)</td><td>對 \(v^2e^{-av^2}\) 微分 = 0</td></tr>
+    <tr><td>平均速率 \(\bar v\)</td><td>⟨v⟩</td><td>\(\sqrt{8kT/\pi m}\)</td><td>用 \(\int v^3e^{-av^2}\)</td></tr>
+    <tr><td>均方根速率 \(v_{rms}\)</td><td>\(\sqrt{\langle v^2\rangle}\)</td><td>\(\sqrt{3kT/m}\)</td><td>用 \(\int v^4e^{-av^2}\)，或直接 \(\frac12m\langle v^2\rangle=\frac32kT\)</td></tr>
+  </table></div>
+  <p>大小順序 \(v_p<\bar v<v_{rms}\)（比例 1.41 : 1.60 : 1.73），因為分布往高速拖了一條長尾巴，把平均拉高。完整推導在 <a href="#x1">考古題 X1</a>。</p>
+
+  <div class="ex"><div class="t"><span>例 9.3</span>v<sub>rms</sub> 比平均速率大多少？</div>
+    <p>\[\dfrac{v_{rms}}{\bar v}=\dfrac{\sqrt{3kT/m}}{\sqrt{8kT/\pi m}}=\sqrt{\dfrac{3\pi}{8}}=1.085\]，大 <b>8.5%（約 9%）</b>，跟溫度、氣體都無關。</p></div>
+  <div class="ex"><div class="t"><span>例 9.4</span>0°C 的氧分子 v<sub>rms</sub></div>
+    <p>O₂ 質量 \(m=32\,u=32(1.66\times10^{-27})=5.31\times10^{-26}\) kg。</p>
+    \[ v_{rms}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3(1.381\times10^{-23})(273)}{5.31\times10^{-26}}}=461\ \text{m/s} \]
+    <p>比音速（331 m/s）還快。注意要用 O₂ <b>分子</b>的 32 u，不是 O 原子的 16 u。</p></div>
 
   <div class="box" id="tool-mx">
     <div class="hd"><span class="k">互動</span>Maxwell 速率分布</div>
@@ -283,7 +439,17 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
       <label for="mxT">T =</label><input type="range" id="mxT" min="50" max="1500" step="1" value="273" style="flex:1;min-width:140px"><span class="chip" id="mxTv"></span></div>
     <svg id="mxSvg" class="plot" role="img" aria-label="Maxwell 速率分布"></svg>
     <div class="out" id="mxOut"></div>
+    <p class="cap">試試：溫度升高，曲線變寬變矮（面積永遠是 1）；換成 H₂，跑快 4 倍（\(\sqrt{32/2}\)）。</p>
   </div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>狀態數</td><td>動量空間球殼 ∝ p²dp ∝ √ε dε</td></tr>
+    <tr><td>平均能量</td><td>\(\frac32kT\)（每個平方項 ½kT）</td></tr>
+    <tr><td>三種速率</td><td>\(\sqrt{2kT/m}<\sqrt{8kT/\pi m}<\sqrt{3kT/m}\)</td></tr>
+    <tr><td>能量均分</td><td>只對「活的」自由度：雙原子 5/2 kT，非直線三原子 3kT</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="gas">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -302,28 +468,47 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ QUANTUM ============ -->
 <section id="quantum">
-  <div class="eyebrow">9.4 · 觀念題常考</div>
+  <div class="eyebrow">第 3 節 · 課本 9.4 · 觀念題常考</div>
   <h2>量子統計：玻色子與費米子</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>用「兩個粒子放進兩個狀態」的數數，說明三種統計的差別</li><li>寫出 BE、FD 分布，知道 α 是什麼</li><li>回答「誰同態的機率最高」（考古題）</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>三個分布只差分母的一個數：古典 \(e^{\alpha}e^{\varepsilon/kT}\)、玻色 <b>−1</b>、費米 <b>+1</b>。−1 讓分母變小（更多人擠進同一態），+1 讓分母變大，而且 f 永遠不超過 1（包立）。</div>
 
-  <h3>什麼時候用哪一個</h3>
+  <h3>3.1 從數數開始：兩個粒子、兩個狀態</h3>
+  <p>最簡單的情況：兩個粒子，兩個狀態 a、b（能量一樣）。有幾種不同的安排？</p>
+  <div class="tbl"><table>
+    <tr><th>安排</th><th>古典（分得出 1、2 號）</th><th>玻色子（分不出）</th><th>費米子（分不出、不能同態）</th></tr>
+    <tr><td>兩個都在 a</td><td>1 種（1a 2a）</td><td>1 種</td><td>✗ 不允許</td></tr>
+    <tr><td>兩個都在 b</td><td>1 種</td><td>1 種</td><td>✗</td></tr>
+    <tr><td>一個 a 一個 b</td><td><b>2 種</b>（1a 2b、1b 2a）</td><td>1 種（分不出誰是誰）</td><td>1 種</td></tr>
+    <tr><td>總共</td><td>4 種</td><td>3 種</td><td>1 種</td></tr>
+    <tr><td>「擠在同一態」的機率</td><td>2/4 = <b>1/2</b></td><td>2/3 = <b>2/3</b></td><td><b>0</b></td></tr>
+  </table></div>
+  <p>假設每一種安排機率相同，馬上看到：<b>玻色子比古典粒子更常擠在一起，費米子完全不擠。</b>原因只是「分不分得出」和「能不能同態」改變了數數的方式。</p>
+
+  <h3>3.2 用波函數看同一件事</h3>
+  <ol class="steps-list">
+    <li><b>古典：</b>\(\psi=\psi_a(1)\psi_b(2)\)。兩個都在 a 的機率密度 \(|\psi_a(1)\psi_a(2)|^2\)。</li>
+    <li><b>玻色（對稱）：</b>\[\psi_B=\frac{1}{\sqrt2}[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)]\]。讓 a=b：\(\psi_B=\frac{2}{\sqrt2}\psi_a(1)\psi_a(2)\)，機率是古典的 <b>2 倍</b>。</li>
+    <li><b>費米（反對稱）：</b>中間是減號，a=b 時兩項相消，機率 <b>0</b>。這就是包立原理的來源，也是考古題「為什麼總波函數要反對稱」的答案。</li>
+  </ol>
+  <p>結論：同一個態被佔的機率 <b>玻色 > 古典 > 費米</b>。</p>
+
+  <h3>3.3 三個分布函數</h3>
+  <p>把 3.1 的數數推廣到很多粒子、很多狀態（課本沒有推導），結果是：</p>
+  <div class="formula"><span class="tag">(9.26)(9.27)</span>\[ f_{MB}=\frac{1}{e^{\alpha}e^{\varepsilon/kT}},\qquad f_{BE}=\frac{1}{e^{\alpha}e^{\varepsilon/kT}-1},\qquad f_{FD}=\frac{1}{e^{\alpha}e^{\varepsilon/kT}+1} \]</div>
+  <ul>
+    <li><b>α</b> 是由「總粒子數 = N」決定的常數（和 MB 的 A 同一個角色，\(A=e^{-\alpha}\)）。</li>
+    <li><b>光子：</b>數目不守恆（牆壁隨時吸收、放出），沒有「總數 = N」的限制，所以 <b>α = 0</b>。</li>
+    <li><b>電子：</b>習慣寫成 \(e^{\alpha}=e^{-\varepsilon_F/kT}\)，\(f_{FD}=\frac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1}\)，ε<sub>F</sub> 叫費米能量（第 7 節）。</li>
+  </ul>
   <div class="tbl"><table>
     <tr><th></th><th>Maxwell–Boltzmann</th><th>Bose–Einstein</th><th>Fermi–Dirac</th></tr>
-    <tr><td>粒子</td><td>分得出誰是誰（波函數幾乎不重疊）</td><td>分不出，自旋 0, 1, 2…</td><td>分不出，自旋 ½, 3/2…</td></tr>
-    <tr><td>波函數</td><td>—</td><td>對稱</td><td>反對稱</td></tr>
-    <tr><td>每個態可住</td><td>不限</td><td>不限，而且<b>更愛</b>擠</td><td>最多 1 個</td></tr>
-    <tr><td>f(ε)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}}\)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}-1}\)</td><td>\(\dfrac{1}{e^{\alpha}e^{\varepsilon/kT}+1}\)</td></tr>
-    <tr><td>例子</td><td>氣體分子</td><td>光子（α=0）、聲子</td><td>金屬電子（\(\alpha=-\varepsilon_F/kT\)）</td></tr>
+    <tr><td>粒子</td><td>分得出（波函數幾乎不重疊）</td><td>分不出，整數自旋</td><td>分不出，半整數自旋</td></tr>
+    <tr><td>每個態可住</td><td>不限</td><td>不限，而且<b>更愛</b>擠</td><td>最多 1 個（f ≤ 1）</td></tr>
+    <tr><td>例子</td><td>氣體分子</td><td>光子（α=0）、聲子</td><td>金屬電子</td></tr>
   </table></div>
-
-  <h3>為什麼玻色子「更愛擠」？兩個粒子的例子</h3>
-  <ol class="steps-list">
-    <li><b>古典（分得出）：</b>粒子 1 在態 a、粒子 2 在態 b，\(\psi=\psi_a(1)\psi_b(2)\)。兩個都在同一態 a 的機率密度 \(|\psi_a(1)\psi_a(2)|^2\)。</li>
-    <li><b>玻色（對稱）：</b>\(\psi_B=\frac{1}{\sqrt2}[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)]\)。讓 a=b：\(\psi_B=\frac{2}{\sqrt2}\psi_a(1)\psi_a(2)\)，機率是古典的 <b>2 倍</b>。</li>
-    <li><b>費米（反對稱）：</b>相減，a=b 時兩項相消，機率 <b>0</b>。（就是第七章包立原理的證明，也是考古題「為什麼總波函數要反對稱」的答案。）</li>
-    <li><b>結論：</b>同一個態被佔的機率 <b>玻色 > 古典 > 費米</b>。這正是課本圖 9.5 的三條線。</li>
-  </ol>
-  <div class="note"><b>什麼時候三者一樣？</b>當 \(e^{\alpha}e^{\varepsilon/kT}\gg1\)（每個態平均人數 ≪ 1，非常稀疏），±1 可以忽略，量子統計都退化成 MB。氣體分子就是這種情況。</div>
+  <div class="note"><b>什麼時候三者一樣？</b>當 \(e^{\alpha}e^{\varepsilon/kT}\gg1\)（每個態平均人數 ≪ 1，非常稀疏），±1 可以忽略，量子統計都退化成 MB。常溫常壓的氣體分子就是這樣，所以第 1、2 節用 MB 是對的。</div>
 
   <div class="box" id="tool-dist">
     <div class="hd"><span class="k">互動</span>三種分布函數比一比（同一個 α）</div>
@@ -333,6 +518,15 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     <p class="cap">α 調大（越稀疏）→ 三條線越靠近。α 很小時，BE 在低能量會衝很高；FD 永遠不超過 1。</p>
   </div>
 
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>差別來源</td><td>分不分得出、能不能同態 → 數法不同</td></tr>
+    <tr><td>分母</td><td>MB 無修正；BE −1；FD +1</td></tr>
+    <tr><td>同態機率</td><td>玻色 > 古典 > 費米</td></tr>
+    <tr><td>稀薄極限</td><td>三者都 → MB</td></tr>
+  </table></div>
+
   <div class="box feyn" data-feyn="quantum">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋（考古題原題）</div>
     <p>「同樣能量下，光子、電子、理想氣體分子，哪一個被找到的機率最高？哪一個最低？為什麼？」</p>
@@ -340,7 +534,7 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     <div class="row"><button class="ghost" data-reveal="quantum">對照重點</button></div>
     <ul class="checks" hidden>
       <li><label><input type="checkbox">光子是玻色子（BE）、電子是費米子（FD）、氣體分子是古典（MB）</label></li>
-      <li><label><input type="checkbox">分母：MB 沒有修正，BE −1（變大），FD +1（變小）</label></li>
+      <li><label><input type="checkbox">分母：MB 沒有修正，BE −1（分母變小、f 變大），FD +1（f 變小）</label></li>
       <li><label><input type="checkbox">所以最高是光子，最低是電子</label></li>
       <li><label><input type="checkbox">物理原因：對稱波函數讓同態機率加倍，反對稱讓它歸零</label></li>
     </ul>
@@ -350,21 +544,61 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ BLACKBODY ============ -->
 <section id="blackbody">
-  <div class="eyebrow">9.5–9.6 · 第二章的普朗克公式，這次自己推</div>
+  <div class="eyebrow">第 4 節 · 課本 9.5–9.6 · 2018 考古題</div>
   <h2>黑體輻射：Rayleigh–Jeans 到 Planck</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明腔內模式數為什麼 ∝ ν²</li><li>指出 Rayleigh–Jeans 錯在哪（紫外災難）</li><li>用 BE 統計推出 Planck 公式（考古題）</li><li>使用 Wien 和 Stefan–Boltzmann 定律（例 9.6、9.7）</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>先數腔體裡有幾種駐波（模式）：\(\propto\nu^2\)。古典說每個模式分到 kT → 高頻爆掉（紫外災難）。Planck 說模式裡的是光子（玻色子），每個模式平均只有 \(\frac{h\nu}{e^{h\nu/kT}-1}\)，高頻被指數壓下去。</div>
 
-  <h3>一步一步來</h3>
+  <h3>4.1 黑體是什麼</h3>
+  <p>黑體 = 完全吸收照到它的所有光的物體。實際做法是一個有小洞的空腔：光從小洞進去，在裡面反彈很多次，幾乎不可能出來。腔壁加熱到溫度 T，腔裡充滿電磁波，從小洞漏出來的光就是<b>黑體輻射</b>。它的光譜只跟溫度有關，跟材料無關。我們要算：<b>頻率 ν 附近，每單位體積有多少能量</b>，記作 u(ν)dν。</p>
+
+  <h3>4.2 第一步：數模式</h3>
   <ol class="steps-list">
-    <li><b>數模式。</b>邊長 L 的立方腔，駐波要滿足 \(j_x,j_y,j_z\) 為正整數。在「j 空間」每個點是一個模式，半徑 j 的 1/8 球殼，乘 2（兩種偏振）：\(g(j)dj=\pi j^2dj\)。換成頻率：\(g(\nu)d\nu=\frac{8\pi L^3}{c^3}\nu^2d\nu\)。</li>
-    <li><b>古典：每個模式 kT（能量均分）。</b>\(u(\nu)d\nu=\frac{8\pi kT}{c^3}\nu^2d\nu\)，這是 Rayleigh–Jeans。低頻對，但 ν→∞ 時無限大，總能量發散。</li>
-    <li><b>量子：每個模式是光子的一個狀態。</b>光子是玻色子，而且數目不守恆（牆壁可以任意吸收、放出），所以 α=0：\(f=\frac{1}{e^{h\nu/kT}-1}\)。每個光子能量 hν。</li>
-    <li><b>相乘就是 Planck。</b>模式數 × 每模式光子數 × 每個光子能量。</li>
-    <li><b>低頻檢查：</b>\(h\nu\ll kT\) 時 \(e^{x}-1\approx x\)，\(\frac{h\nu}{e^{h\nu/kT}-1}\approx kT\)，回到 Rayleigh–Jeans。</li>
+    <li><b>腔裡只能有駐波。</b>邊長 L 的立方腔，每個方向都要放整數個半波長：\(j_x,j_y,j_z=1,2,3,\dots\)。每組整數是一個模式。</li>
+    <li><b>畫成「j 空間」。</b>每個模式是 j 空間裡的一個格點。頻率和 j 的關係：\(j=\sqrt{j_x^2+j_y^2+j_z^2}=\frac{2L\nu}{c}\)。</li>
+    <li><b>數 j 到 j+dj 之間的格點。</b>格點密度是 1，所以就是球殼體積。但 j 都是正的，只取 <b>1/8 個球殼</b>；每個模式有兩種偏振，<b>乘 2</b>：
+      \[ g(j)dj=2\cdot\tfrac18\cdot4\pi j^2dj=\pi j^2dj \]</li>
+    <li><b>換成頻率</b>（\(j=2L\nu/c\)），除以體積 L³：每單位體積 \(g(\nu)d\nu=\dfrac{8\pi\nu^2}{c^3}d\nu\)。</li>
   </ol>
-  <div class="formula"><span class="tag">(9.38)</span>\[ u(\nu)\,d\nu=\frac{8\pi h}{c^3}\,\frac{\nu^3\,d\nu}{e^{h\nu/kT}-1} \]</div>
-  <div class="formula"><span class="tag">(9.40)(9.41)</span>\[ \lambda_{max}T=2.898\times10^{-3}\ \text{m·K}\quad(\text{Wien}),\qquad R=e\sigma T^4,\ \ \sigma=5.67\times10^{-8}\ \text{W/m}^2\text{K}^4 \]</div>
-  <div class="link"><b>例子：</b>例 9.5，1000 K 時 1 cm³ 的腔裡約有 2×10¹⁰ 個光子，平均能量 2.70 kT = 0.23 eV。例 9.6，宇宙背景輻射 2.7 K → λ<sub>max</sub> ≈ 1.1 mm（微波）。例 9.7，從地球收到的 1.4 kW/m² 反推太陽表面約 5800 K。</div>
+  <figure class="fig"><svg id="figJ" viewBox="0 0 520 230" role="img" aria-label="j 空間格點與四分之一圓殼"></svg>
+    <figcaption>圖 4-1　j 空間（畫成二維）：每個點是一個駐波模式。只取正的 j（三維時是 1/8 球），落在殼裡的點數 ∝ j² dj。（自繪示意，對應課本圖 9.7）</figcaption></figure>
+  <p><b>重點：頻率越高，模式越多（∝ ν²）。</b>這和第 2 節「速度越大，球殼越大」是同一個道理。</p>
+
+  <h3>4.3 古典：Rayleigh–Jeans 與紫外災難</h3>
+  <p>古典物理說：每個模式像一個振子，能量均分給它平均 <b>kT</b>（動能 ½kT + 位能 ½kT）。所以：</p>
+  <div class="formula"><span class="tag">RJ</span>\[ u(\nu)d\nu=\frac{8\pi kT}{c^3}\nu^2d\nu\qquad(\text{Rayleigh–Jeans}) \]</div>
+  <p>低頻和實驗吻合。但 ν 越高越大，對所有頻率積分是<b>無限大</b>：任何溫度的物體都會放出無限多的紫外光，這叫<b>紫外災難</b>。錯的不是數模式，而是「每個模式都分到 kT」。</p>
+
+  <h3>4.4 量子：Planck 公式</h3>
+  <ol class="steps-list">
+    <li><b>腔裡的電磁波其實是光子。</b>每個模式是光子可以住的一個狀態，光子能量 hν。</li>
+    <li><b>光子是玻色子，數目不守恆</b> → BE 分布，α = 0：每個模式平均住 \(f=\dfrac{1}{e^{h\nu/kT}-1}\) 個光子。</li>
+    <li><b>三者相乘：</b>（模式數）×（每模式光子數）×（每個光子能量）：</li>
+  </ol>
+  <div class="formula"><span class="tag">(9.38)</span>\[ u(\nu)d\nu=\underbrace{\frac{8\pi\nu^2}{c^3}d\nu}_{\text{模式數}}\times\underbrace{\frac{1}{e^{h\nu/kT}-1}}_{\text{每模式光子數}}\times\underbrace{h\nu}_{\text{光子能量}}=\frac{8\pi h}{c^3}\frac{\nu^3\,d\nu}{e^{h\nu/kT}-1} \]</div>
+  <p><b>檢查兩個極限：</b></p>
+  <ul>
+    <li>低頻 \(h\nu\ll kT\)：\(e^{x}-1\approx x\)，所以 \(\frac{h\nu}{e^{h\nu/kT}-1}\approx kT\)，回到 Rayleigh–Jeans ✓。</li>
+    <li>高頻 \(h\nu\gg kT\)：分母 ≈ \(e^{h\nu/kT}\)，指數衰減壓過 ν³，積分有限 ✓。物理意義：一個光子要 hν，熱擾動只有 kT，高頻模式根本「激發不起來」，跟第 0.2 節的凍住同一件事。</li>
+  </ul>
+
+  <h3>4.5 兩個推論</h3>
+  <div class="formula"><span class="tag">(9.40)</span>\[ \lambda_{max}T=2.898\times10^{-3}\ \text{m·K}\qquad(\text{Wien 位移定律}) \]</div>
+  <p>（令 \(du/d\lambda=0\) 得到。）越熱，峰值波長越短：電爐從暗紅到橘黃，就是這個。</p>
+  <div class="formula"><span class="tag">(9.41)</span>\[ R=e\sigma T^4,\qquad \sigma=5.67\times10^{-8}\ \text{W/m}^2\text{K}^4\qquad(\text{Stefan–Boltzmann}) \]</div>
+  <p>R 是每單位面積放出的總功率（對所有頻率積分），e 是放射率（黑體 e = 1）。溫度加倍，功率變 16 倍。</p>
+
+  <div class="ex"><div class="t"><span>例 9.6</span>宇宙背景輻射</div>
+    <p>大爆炸留下的輻射今天對應 2.7 K 的黑體。峰值波長：\[\lambda_{max}=\frac{2.898\times10^{-3}}{2.7}=1.1\times10^{-3}\] m = 1.1 mm，<b>微波</b>。1964 年就是在微波波段意外偵測到的。</p></div>
+  <div class="ex"><div class="t"><span>例 9.7</span>從地球反推太陽表面溫度</div>
+    <p>太陽光到地球是 1.4 kW/m²，地球軌道半徑 \(r_e=1.5\times10^{11}\) m，太陽半徑 \(r_s=7.0\times10^8\) m。</p>
+    <p><b>Step 1　太陽總功率。</b>所有能量均勻穿過半徑 r<sub>e</sub> 的球面：\(P=(1.4\times10^3)(4\pi r_e^2)=3.96\times10^{26}\) W</p>
+    <p><b>Step 2　太陽表面每單位面積。</b>\(R=\frac{P}{4\pi r_s^2}=6.43\times10^7\) W/m²</p>
+    <p><b>Step 3　Stefan–Boltzmann（e = 1）。</b>\[T=(R/\sigma)^{1/4}=(6.43\times10^7/5.67\times10^{-8})^{1/4}=5.8\times10^3\] K</p>
+    <p>再用 Wien：λ<sub>max</sub> = 500 nm，正好在可見光中間，眼睛演化成看這段光不是巧合。</p></div>
+  <div class="ex"><div class="t"><span>例 9.5</span>1000 K 的腔裡有幾個光子？</div>
+    <p>把 Planck 公式的每個模式光子數對所有頻率積分（令 x = hν/kT，用到 \(\int_0^\infty\frac{x^2}{e^x-1}dx=2.404\)），得到每單位體積 \(\frac NV=8\pi\left(\frac{kT}{hc}\right)^3(2.404)\)。1000 K 時 1 cm³ 約 <b>2.0×10¹⁰</b> 個光子，平均能量 <b>2.70 kT = 0.23 eV</b>（紅外）。</p></div>
 
   <div class="box" id="tool-planck">
     <div class="hd"><span class="k">互動</span>Planck vs Rayleigh–Jeans</div>
@@ -373,6 +607,15 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     <div class="legend"><span><i style="background:var(--accent)"></i>Planck</span><span><i style="background:var(--muted)"></i>Rayleigh–Jeans（虛線）</span><span><i style="background:linear-gradient(90deg,#8b5cf6,#3b82f6,#22c55e,#eab308,#ef4444)"></i>可見光 400–700 nm</span></div>
     <div class="out" id="planckOut"></div>
   </div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>模式數</td><td>\(8\pi\nu^2/c^3\)（1/8 球殼 × 2 偏振）</td></tr>
+    <tr><td>RJ</td><td>每模式 kT → 紫外災難</td></tr>
+    <tr><td>Planck</td><td>每模式 \(h\nu/(e^{h\nu/kT}-1)\)（BE，α=0）→ \(u\propto\nu^3/(e^{h\nu/kT}-1)\)</td></tr>
+    <tr><td>Wien / SB</td><td>\(\lambda_{max}T=2.898\times10^{-3}\) m·K；\(R=e\sigma T^4\)</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="blackbody">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋（2018 考古題）</div>
@@ -383,7 +626,7 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
       <li><label><input type="checkbox">腔內駐波模式數 \(g(\nu)\propto\nu^2\)（j 空間球殼，×2 偏振，×1/8 只取正）</label></li>
       <li><label><input type="checkbox">古典每模式 kT → \(u\propto\nu^2T\)，高頻發散（紫外災難）</label></li>
       <li><label><input type="checkbox">光子是玻色子、數目不守恆 α=0，每模式平均 \(\frac{1}{e^{h\nu/kT}-1}\) 個光子</label></li>
-      <li><label><input type="checkbox">每個光子 hν，三者相乘 → \(\nu^2\cdot h\nu\cdot\frac{1}{e^{h\nu/kT}-1}\propto\frac{h\nu^3}{e^{h\nu/kT}-1}\)</label></li>
+      <li><label><input type="checkbox">每個光子 hν，三者相乘 → \[\nu^2\cdot h\nu\cdot\frac{1}{e^{h\nu/kT}-1}\propto\frac{h\nu^3}{e^{h\nu/kT}-1}\]</label></li>
     </ul>
   </div>
   <div class="box"><div class="hd"><span class="k">小測驗</span>黑體輻射</div><div data-quiz="blackbody"></div></div>
@@ -391,20 +634,55 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ EINSTEIN ============ -->
 <section id="einstein">
-  <div class="eyebrow">9.7 · 2021 期末考</div>
+  <div class="eyebrow">第 5 節 · 課本 9.7 · 2021 期末考</div>
   <h2>愛因斯坦的處理方法：受激放射</h2>
-  <div class="tldr"><span class="t">一句話版</span>兩個能階之間有三種過程：吸收、自發放射、受激放射。要求熱平衡時的光場剛好是 Planck 公式，就能推出 \(B_{12}=B_{21}\)（吸收和受激放射機率一樣），以及 \(A_{21}/B_{21}=8\pi h\nu^3/c^3\)。</div>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說出吸收、自發放射、受激放射三種過程與各自的速率</li><li>從平衡條件推出 \(B_{12}=B_{21}\)、\(A_{21}/B_{21}=8\pi h\nu^3/c^3\)（考古題）</li><li>說明受激放射和雷射的關係</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>兩個能階之間有三種過程。要求熱平衡時的光場剛好是 Planck 公式，就能推出 \(B_{12}=B_{21}\)（吸收和受激放射機率一樣），以及 \(A_{21}/B_{21}=8\pi h\nu^3/c^3\)。</div>
 
-  <h3>一步一步來</h3>
+  <h3>5.1 三種過程</h3>
+  <p>原子有下層 1、上層 2，能量差 \(h\nu=E_2-E_1\)。周圍光場的能量密度是 u(ν)。每秒發生的次數：</p>
+  <figure class="fig"><svg viewBox="0 0 540 170" role="img" aria-label="吸收、自發放射、受激放射">
+    <g stroke="var(--ink)" stroke-width="2"><line x1="30" y1="40" x2="150" y2="40"/><line x1="30" y1="120" x2="150" y2="120"/><line x1="210" y1="40" x2="330" y2="40"/><line x1="210" y1="120" x2="330" y2="120"/><line x1="390" y1="40" x2="510" y2="40"/><line x1="390" y1="120" x2="510" y2="120"/></g>
+    <line x1="90" y1="118" x2="90" y2="46" stroke="#3f7ad1" stroke-width="2.5" marker-end="url(#eA)"/><path d="M20,80 q8,-8 16,0 t16,0 t16,0" fill="none" stroke="var(--amber)" stroke-width="2"/>
+    <line x1="270" y1="42" x2="270" y2="114" stroke="var(--good)" stroke-width="2.5" marker-end="url(#eB)"/><path d="M280,80 q8,-8 16,0 t16,0 t16,0" fill="none" stroke="var(--amber)" stroke-width="2"/>
+    <line x1="450" y1="42" x2="450" y2="114" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#eC)"/><path d="M370,80 q8,-8 16,0 t16,0 t16,0" fill="none" stroke="var(--amber)" stroke-width="2"/><path d="M462,72 q8,-8 16,0 t16,0 t16,0" fill="none" stroke="var(--amber)" stroke-width="2"/><path d="M462,90 q8,-8 16,0 t16,0 t16,0" fill="none" stroke="var(--amber)" stroke-width="2"/>
+    <text x="40" y="150">吸收 N₁B₁₂u</text><text x="210" y="150">自發放射 N₂A₂₁</text><text x="390" y="150">受激放射 N₂B₂₁u</text>
+    <text x="156" y="44">E₂</text><text x="156" y="124">E₁</text>
+    <defs><marker id="eA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3f7ad1"/></marker><marker id="eB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--good)"/></marker><marker id="eC" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--bad)"/></marker></defs>
+  </svg><figcaption>圖 5-1　黃色波浪是光子。吸收：吃掉一個光子往上跳。自發放射：自己掉下來，光子方向隨機。受激放射：被一個光子「碰」一下掉下來，變成兩個一模一樣的光子。（自繪示意，對應課本圖 9.9）</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>過程</th><th>每秒次數</th><th>需要外來光？</th><th>放出的光</th></tr>
+    <tr><td>吸收 1→2</td><td>\(N_1B_{12}u(\nu)\)</td><td>要</td><td>—</td></tr>
+    <tr><td>自發放射 2→1</td><td>\(N_2A_{21}\)</td><td>不用</td><td>方向、相位隨機</td></tr>
+    <tr><td>受激放射 2→1</td><td>\(N_2B_{21}u(\nu)\)</td><td>要</td><td>和入射光<b>同頻率、同方向、同相位</b></td></tr>
+  </table></div>
+
+  <h3>5.2 推導（考古題原題）</h3>
   <ol class="steps-list">
-    <li><b>三種過程（課本圖 9.9）。</b>下層 1、上層 2，光場能量密度 u(ν)。每秒：吸收 \(N_1B_{12}u\)；自發放射 \(N_2A_{21}\)（不需要光）；受激放射 \(N_2B_{21}u\)（入射光子「誘發」，放出的光子同方向、同相位，這就是雷射）。</li>
     <li><b>平衡：上去的 = 下來的。</b>\(N_1B_{12}u=N_2(A_{21}+B_{21}u)\)。</li>
-    <li><b>解出 u。</b>\[u=\frac{A_{21}/B_{21}}{(B_{12}/B_{21})(N_1/N_2)-1}\]而 MB 給 \(N_1/N_2=e^{h\nu/kT}\)。</li>
-    <li><b>和 Planck 比對。</b>Planck 是 \(\dfrac{8\pi h\nu^3/c^3}{e^{h\nu/kT}-1}\)。要對所有 T 都成立，只能 \(B_{12}/B_{21}=1\)、\(A_{21}/B_{21}=8\pi h\nu^3/c^3\)。</li>
-    <li><b>意義：</b>三個係數只要知道一個，其他就決定了。自發/受激的比例 ∝ ν³：頻率越高越難做雷射（X 光雷射很難）。</li>
+    <li><b>解出 u。</b>移項：\(u(N_1B_{12}-N_2B_{21})=N_2A_{21}\)，兩邊除以 \(N_2B_{21}\)：
+      \[ u=\frac{A_{21}/B_{21}}{(B_{12}/B_{21})(N_1/N_2)-1} \]</li>
+    <li><b>代入 MB（第 1 節）。</b>\(N_1/N_2=e^{(E_2-E_1)/kT}=e^{h\nu/kT}\)（兩層 g 一樣）。</li>
+    <li><b>和 Planck 比對。</b>Planck 是 \(u=\dfrac{8\pi h\nu^3/c^3}{e^{h\nu/kT}-1}\)。要對<b>所有溫度</b>都相等，指數前的係數必須是 1，分子也必須相等：</li>
   </ol>
-  <div class="formula">\[ N_1B_{12}u(\nu)=N_2\big[A_{21}+B_{21}u(\nu)\big],\qquad \frac{N_1}{N_2}=e^{h\nu/kT} \]</div>
   <div class="formula">\[ B_{12}=B_{21},\qquad \frac{A_{21}}{B_{21}}=\frac{8\pi h\nu^3}{c^3} \]</div>
+  <p><b>意義：</b>三個係數只要量到一個，另外兩個就決定了。而且受激放射一定存在（沒有它，推不出 Planck 公式）。</p>
+
+  <h3>5.3 和雷射的關係</h3>
+  <ul>
+    <li>受激放射：1 個光子進去，2 個一模一樣的光子出來 → <b>光放大</b>。雷射（LASER）就是 Light Amplification by Stimulated Emission of Radiation。</li>
+    <li>但 \(B_{12}=B_{21}\)：吸收和受激放射機率一樣。要放大多於吸收，必須 <b>N₂ > N₁（居量反轉）</b>。第 1 節說過熱平衡做不到，所以雷射要用額外的「抽運」方法。</li>
+    <li>\(A/B\propto\nu^3\)：頻率越高，自發放射越強，搶走受激放射的機會 → X 光雷射很難做。</li>
+  </ul>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>平衡式</td><td>\(N_1B_{12}u=N_2(A_{21}+B_{21}u)\)，\(N_1/N_2=e^{h\nu/kT}\)</td></tr>
+    <tr><td>結果</td><td>\(B_{12}=B_{21}\)，\(A_{21}/B_{21}=8\pi h\nu^3/c^3\)</td></tr>
+    <tr><td>受激放射</td><td>同頻、同向、同相 → 雷射；需要居量反轉</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="einstein">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -424,21 +702,42 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ HEAT ============ -->
 <section id="heat">
-  <div class="eyebrow">9.8 · 2020、2021 期末考</div>
+  <div class="eyebrow">第 6 節 · 課本 9.8 · 2020、2021 期末考</div>
   <h2>固體的比熱</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>用能量均分推出 Dulong–Petit 的 3R</li><li>說明愛因斯坦模型為什麼讓低溫比熱趨近 0</li><li>會取 Einstein 比熱公式的高溫、低溫極限（考古題）</li></ul></div>
   <div class="tldr"><span class="t">一句話版</span>古典：每個原子是三維彈簧，6 個平方項 → 3kT → 莫耳比熱 3R（Dulong–Petit）。但低溫實驗比熱趨近 0。愛因斯坦：把原子振動量子化（間距 hν），低溫時 kT 推不動，比熱就被凍掉。</div>
 
-  <h3>一步一步來</h3>
+  <h3>6.1 古典：Dulong–Petit 定律</h3>
   <ol class="steps-list">
-    <li><b>古典。</b>每個原子在 x、y、z 三個方向都是諧振子，每方向動能 + 位能 2 個平方項 → 每原子 \(6\times\frac12kT=3kT\)。一莫耳 \(E=3N_0kT=3RT\)，\(c_V=3R\approx25\) J/mol·K（5.97 kcal/kmol·K）。</li>
-    <li><b>實驗不同意。</b>課本圖 9.10：低溫時 c<sub>V</sub> 都掉到 0，鑽石室溫就已經比 3R 低很多。</li>
-    <li><b>愛因斯坦：原子是量子諧振子。</b>每個振子的平均能量不是 kT，而是和光子一樣的形式 \(\frac{h\nu}{e^{h\nu/kT}-1}\)（零點能是常數，微分後不影響比熱）。</li>
-    <li><b>微分得比熱。</b>令 \(x=h\nu/kT\)：\(c_V=3R\,\dfrac{x^2e^{x}}{(e^{x}-1)^2}\)。</li>
-    <li><b>兩個極限（必考）。</b>高溫 x→0：\(e^x-1\approx x\)，分式 → 1，\(c_V\to3R\)。低溫 x→∞：分式 ≈ \(x^2e^{-x}\to0\)，指數贏過平方。</li>
+    <li><b>模型：</b>固體裡每個原子被鄰居用「彈簧」拉住，在平衡位置附近振動（第八章：小振動 = 諧振子）。</li>
+    <li><b>數平方項：</b>x、y、z 三個方向，每個方向有動能 \(\frac12mv_x^2\) 和位能 \(\frac12kx^2\) 兩個平方項，共 <b>6 個</b>。</li>
+    <li><b>能量均分：</b>每個 ½kT → 每原子 3kT → 每莫耳 \(E=3N_AkT=3RT\)。</li>
+    <li><b>比熱：</b>\(c_V=dE/dT=3R\approx25\) J/mol·K（課本單位 5.97 kcal/kmol·K）。</li>
   </ol>
-  <div class="formula"><span class="tag">(9.50)(9.51)</span>\[ E=3N_0kT=3RT,\qquad c_V=3R=24.9\ \text{J/mol·K} \]</div>
-  <div class="formula"><span class="tag">Einstein</span>\[ E=\frac{3N_0h\nu}{e^{h\nu/kT}-1},\qquad c_V=3R\left(\frac{h\nu}{kT}\right)^2\frac{e^{h\nu/kT}}{(e^{h\nu/kT}-1)^2} \]</div>
-  <div class="note"><b>考卷陷阱：</b>2020 年考卷 (b) 寫「Show that C<sub>V</sub>→∞ as T→∞」。這是錯字：C<sub>V</sub> 在高溫趨近 3R，不會無限大；2021 年同題改成「C<sub>V</sub>→0 as T→0」。考試遇到就寫出真正的極限並說明。<br>Einstein 模型在極低溫掉得太快（指數），實驗是 T³，要用 Debye 模型修正。</div>
+  <div class="formula"><span class="tag">(9.50)(9.51)</span>\[ E=3RT,\qquad c_V=3R=24.9\ \text{J/mol·K} \]</div>
+  <p>室溫下大部分金屬真的接近 3R。但<b>低溫時所有固體的比熱都掉到 0</b>（課本圖 9.10），鑽石甚至在室溫就遠低於 3R。古典理論解釋不了。</p>
+
+  <h3>6.2 愛因斯坦模型</h3>
+  <ol class="steps-list">
+    <li><b>原子振動是量子諧振子</b>，每個方向能階間距 hν（所有原子同一個頻率 ν，這是簡化）。</li>
+    <li><b>平均能量不是 kT。</b>量子振子的平均能量（扣掉不影響比熱的零點能）是 \(\dfrac{h\nu}{e^{h\nu/kT}-1}\)。這個形式和第 4 節每個光子模式的平均能量一模一樣（Planck 第二章就是這樣假設的）。</li>
+    <li><b>總能量：</b>每莫耳 3N<sub>A</sub> 個振子：\(E=\dfrac{3N_Ah\nu}{e^{h\nu/kT}-1}\)。</li>
+    <li><b>微分得比熱。</b>令 \(x=h\nu/kT\)：
+      \[ c_V=\frac{dE}{dT}=3R\,\frac{x^2e^{x}}{(e^{x}-1)^2} \]</li>
+  </ol>
+  <div class="formula"><span class="tag">Einstein</span>\[ c_V=3R\left(\frac{h\nu}{kT}\right)^2\frac{e^{h\nu/kT}}{(e^{h\nu/kT}-1)^2} \]</div>
+
+  <h3>6.3 兩個極限（必考）</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>高溫 T→∞（x→0）</th><th>低溫 T→0（x→∞）</th></tr>
+    <tr><td>近似</td><td>\(e^x\approx1+x\)，\(e^x-1\approx x\)</td><td>\(e^x-1\approx e^x\)</td></tr>
+    <tr><td>代入</td><td>\(\frac{x^2(1+x)}{x^2}\to1\)</td><td>\(\frac{x^2e^x}{e^{2x}}=x^2e^{-x}\)</td></tr>
+    <tr><td>結果</td><td>\(c_V\to3R\)（Dulong–Petit）✓</td><td>\(c_V\to0\)（指數贏過平方）✓</td></tr>
+    <tr><td>物理</td><td>hν ≪ kT，量子化看不出來，回到古典</td><td>hν ≫ kT，熱推不上第一個激發態，振動凍住</td></tr>
+  </table></div>
+  <div class="miscon"><b class="t">考卷錯字：</b>2020 年考卷 (b) 寫「Show that C<sub>V</sub>→∞ as T→∞」。C<sub>V</sub> 在高溫趨近 3R，不會無限大；2021 年同題改成「C<sub>V</sub>→0 as T→0」。遇到就寫出正確的極限並說明。</div>
+  <p><b>鑽石為什麼室溫就小於 3R？</b>\(\nu\propto\sqrt{k/m}\)：碳原子輕、鍵很硬 → hν 很大，室溫對它來說還是「低溫」。另外，Einstein 模型在極低溫掉得太快（指數），實驗是 \(T^3\)，要用 Debye 模型（讓原子有很多不同頻率）修正，這門課不考。</p>
 
   <div class="box" id="tool-heat">
     <div class="hd"><span class="k">互動</span>Einstein 比熱 vs 溫度</div>
@@ -447,6 +746,14 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     <div class="legend"><span><i style="background:var(--accent)"></i>Einstein c<sub>V</sub>/3R</span><span><i style="background:var(--muted)"></i>Dulong–Petit 3R（虛線）</span></div>
     <div class="out" id="heatOut"></div>
   </div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>古典</td><td>6 平方項 → 3kT/原子 → \(c_V=3R\)</td></tr>
+    <tr><td>Einstein</td><td>每振子 \(h\nu/(e^{h\nu/kT}-1)\) → \(c_V=3R\,x^2e^x/(e^x-1)^2\)</td></tr>
+    <tr><td>極限</td><td>高溫 → 3R；低溫 → \(3Rx^2e^{-x}\to0\)</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="heat">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -465,21 +772,46 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 
 <!-- ============ METAL ============ -->
 <section id="metal">
-  <div class="eyebrow">9.9–9.10 · 2021 期末考 + 第十章伏筆</div>
+  <div class="eyebrow">第 7 節 · 課本 9.9–9.10 · 2021 期末考 + 第十章伏筆</div>
   <h2>金屬中的自由電子</h2>
-  <div class="tldr"><span class="t">一句話版</span>電子是費米子，每個狀態只能放一個（自旋上下各一）。絕對零度時電子從最低能量一路填到<b>費米能量 ε<sub>F</sub></b>。銅的 ε<sub>F</sub> = 7 eV，遠大於 kT，所以只有最上面薄薄一層電子能被熱激發。</div>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明 0 K 時電子怎麼填，什麼是費米能量</li><li>算銅的 ε<sub>F</sub>（例 9.8），以及 3D、2D 的平均能量（考古題）</li><li>解釋為什麼電子幾乎不貢獻比熱</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>電子是費米子，每個狀態只能放一個。絕對零度時電子從最低能量一路填到<b>費米能量 ε<sub>F</sub></b>。銅的 ε<sub>F</sub> = 7 eV，遠大於 kT，所以只有最上面薄薄一層電子能被熱激發。</div>
 
-  <h3>一步一步來</h3>
+  <h3>7.1 自由電子模型</h3>
+  <p>金屬原子把最外層電子（銅是 4s 那一個）貢獻出來，這些電子不屬於任何原子，可以在整塊金屬裡自由移動，像關在盒子裡的「電子氣」。我們忽略它們彼此的作用，也忽略原子核的週期性位能（第十章才處理）。</p>
+
+  <h3>7.2 數狀態</h3>
+  <p>和第 4 節數光子模式一樣，只是：(1) 電子的能量 \(\varepsilon=p^2/2m\)（不是 \(pc\)）；(2) ×2 是自旋上下（不是偏振）。結果狀態數 ∝ √ε（和第 2 節氣體一樣的形狀）：</p>
+  <div class="formula"><span class="tag">(9.55)</span>\[ g(\varepsilon)\,d\varepsilon=\frac{8\sqrt2\,\pi Vm^{3/2}}{h^3}\sqrt\varepsilon\,d\varepsilon \]</div>
+
+  <h3>7.3 0 K：一路填到費米能量</h3>
   <ol class="steps-list">
-    <li><b>數狀態。</b>和黑體腔一樣數駐波，只是電子的 \(\varepsilon=p^2/2m\)、×2 是自旋。結果 \(g(\varepsilon)d\varepsilon=\frac{8\sqrt2\pi Vm^{3/2}}{h^3}\sqrt\varepsilon\,d\varepsilon\)：狀態數 ∝ √ε。</li>
-    <li><b>T = 0 時填到 ε<sub>F</sub>。</b>\(\int_0^{\varepsilon_F}g(\varepsilon)d\varepsilon=N\) 解出 \(\varepsilon_F=\frac{h^2}{2m}\left(\frac{3N}{8\pi V}\right)^{2/3}\)。只跟電子密度有關。</li>
-    <li><b>例 9.8 銅：</b>每個原子給一個 4s 電子，N/V = 8.5×10²⁸ m⁻³ → ε<sub>F</sub> = 7.04 eV，對應速度 1.6×10⁶ m/s。就算在 0 K，電子也跑得飛快（簡併電子氣）。</li>
-    <li><b>平均能量。</b>3D：\(\bar\varepsilon_0=\frac{\int\varepsilon\sqrt\varepsilon\,d\varepsilon}{\int\sqrt\varepsilon\,d\varepsilon}=\frac35\varepsilon_F\)。（2D 的 g 是常數，答案變 \(\frac12\varepsilon_F\)，考古題。）</li>
-    <li><b>T > 0：</b>\(f_{FD}=\frac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1}\)。只有 ε<sub>F</sub> 附近約 kT 寬的電子會被激發，在 ε = ε<sub>F</sub> 處 f 永遠 = ½。</li>
-    <li><b>所以電子幾乎不貢獻比熱。</b>能動的只佔 ~kT/ε<sub>F</sub> ≈ 0.4%。這解釋了 9.8 節為什麼只算原子振動。</li>
+    <li><b>包立：</b>每個狀態最多一個電子。所以不能全部擠在最低能量。</li>
+    <li><b>0 K 時</b>，系統能量最低的方式：從 ε = 0 開始，每個狀態放一個，一路往上填，直到 N 個電子放完。最上面那一層的能量就是<b>費米能量 ε<sub>F</sub></b>。像往杯子裡倒水，水面就是 ε<sub>F</sub>（「費米海」）。</li>
+    <li><b>算 ε<sub>F</sub>：</b>\(\int_0^{\varepsilon_F}g(\varepsilon)d\varepsilon=N\)，積出來解 ε<sub>F</sub>：</li>
   </ol>
-  <div class="formula"><span class="tag">(9.56)</span>\[ \varepsilon_F=\frac{h^2}{2m}\left(\frac{3N}{8\pi V}\right)^{2/3},\qquad \bar\varepsilon_0=\frac35\varepsilon_F \]</div>
-  <div class="formula"><span class="tag">(9.57)(9.58)</span>\[ n(\varepsilon)\,d\varepsilon=\frac{(3N/2)\,\varepsilon_F^{-3/2}\sqrt\varepsilon\,d\varepsilon}{e^{(\varepsilon-\varepsilon_F)/kT}+1} \]</div>
+  <div class="formula"><span class="tag">(9.56)</span>\[ \varepsilon_F=\frac{h^2}{2m}\left(\frac{3N}{8\pi V}\right)^{2/3} \]</div>
+  <p>只跟<b>電子密度 N/V</b> 有關。密度越高，填得越高。</p>
+  <div class="ex"><div class="t"><span>例 9.8</span>銅的費米能量</div>
+    <p>每個 Cu 原子貢獻一個電子。密度 8.94×10³ kg/m³，原子質量 63.5 u。</p>
+    <p><b>Step 1　電子密度 = 原子密度。</b>\[\frac NV=\frac{8.94\times10^3}{(63.5)(1.66\times10^{-27})}=8.48\times10^{28}\ \text{m}^{-3}\]</p>
+    <p><b>Step 2　代入 (9.56)。</b>\[\varepsilon_F=\frac{(6.63\times10^{-34})^2}{2(9.11\times10^{-31})}\left(\frac{3\times8.48\times10^{28}}{8\pi}\right)^{2/3}=1.13\times10^{-18}\ \text{J}=7.04\ \text{eV}\]</p>
+    <p><b>解讀：</b>就算在 0 K，最上面的電子動能也有 7 eV，速度 \(\sqrt{2\varepsilon_F/m}=1.6\times10^6\) m/s。理想氣體在 0 K 所有分子都靜止，金屬電子完全不是這樣（叫<b>簡併</b>電子氣）。</p></div>
+
+  <h3>7.4 平均能量</h3>
+  <p>0 K 時，\[\bar\varepsilon_0=\frac{\int_0^{\varepsilon_F}\varepsilon\,g\,d\varepsilon}{\int_0^{\varepsilon_F}g\,d\varepsilon}\]。3D 的 g ∝ ε<sup>1/2</sup>：</p>
+  <div class="formula">\[ \bar\varepsilon_0=\frac{\int_0^{\varepsilon_F}\varepsilon^{3/2}d\varepsilon}{\int_0^{\varepsilon_F}\varepsilon^{1/2}d\varepsilon}=\frac{\frac25\varepsilon_F^{5/2}}{\frac23\varepsilon_F^{3/2}}=\frac35\varepsilon_F \]</div>
+  <p>二維（考古題）：狀態數 ∝ 圓環面積 \(2\pi p\,dp\propto d\varepsilon\)，g 是常數，\(\bar\varepsilon_0=\frac12\varepsilon_F\)。</p>
+
+  <h3>7.5 T > 0：只有表面一層會動</h3>
+  <div class="formula"><span class="tag">(9.57)(9.58)</span>\[ f_{FD}=\frac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1},\qquad n(\varepsilon)d\varepsilon=\frac{(3N/2)\,\varepsilon_F^{-3/2}\sqrt\varepsilon\,d\varepsilon}{e^{(\varepsilon-\varepsilon_F)/kT}+1} \]</div>
+  <ul>
+    <li>ε 比 ε<sub>F</sub> 低很多：f ≈ 1，全滿。ε 比 ε<sub>F</sub> 高很多：f ≈ 0，全空。</li>
+    <li>只有 ε<sub>F</sub> 附近幾個 kT 寬的範圍，「階梯」被抹平。ε = ε<sub>F</sub> 處 f 永遠 = ½。</li>
+    <li><b>為什麼深處的電子不動？</b>它吸收 ~kT 的熱能，要跳到的上面幾個 kT 的狀態全部住滿了，沒地方去（包立）。只有靠近水面的電子，上面才有空房。</li>
+  </ul>
+  <p><b>所以電子幾乎不貢獻比熱：</b>能被激發的電子只佔 ~kT/ε<sub>F</sub> ≈ 0.026/7 ≈ 0.4%。這解釋了第 6 節為什麼只算原子振動就夠了。古典理論（每個電子 3/2 kT）會預測金屬比熱多一大截，實驗沒有，這是 FD 統計的一大勝利。</p>
 
   <div class="box" id="tool-fermi">
     <div class="hd"><span class="k">互動</span>銅的電子能量分布（ε<sub>F</sub> = 7.04 eV）</div>
@@ -487,7 +819,17 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
     <svg id="fermiSvg" class="plot" role="img" aria-label="費米狄拉克分布與電子能量分布"></svg>
     <div class="legend"><span><i style="background:#8a5cc7"></i>f<sub>FD</sub>(ε)</span><span><i style="background:var(--accent)"></i>n(ε) ∝ √ε · f</span></div>
     <div class="out" id="fermiOut"></div>
+    <p class="cap">拉到 30000 K（比太陽表面還熱）才看得出明顯的抹平。室溫下幾乎是完美的階梯。</p>
   </div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>費米能量</td><td>0 K 填到的最高能量，\(\varepsilon_F=\frac{h^2}{2m}(3N/8\pi V)^{2/3}\)；銅 7.04 eV</td></tr>
+    <tr><td>平均能量</td><td>3D：\(\frac35\varepsilon_F\)；2D：\(\frac12\varepsilon_F\)</td></tr>
+    <tr><td>T > 0</td><td>只有 ε<sub>F</sub> ± 幾 kT 被抹平；f(ε<sub>F</sub>) = ½</td></tr>
+    <tr><td>比熱</td><td>只有 ~kT/ε<sub>F</sub> 的電子能動 → 貢獻很小</td></tr>
+  </table></div>
 
   <div class="box feyn" data-feyn="metal">
     <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
@@ -623,7 +965,7 @@ ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
 <script>
 (function(){
 const PREFIX='ch9:';
-const FEYN=['dist','gas','quantum','blackbody','einstein','heat','metal'];
+const FEYN=['pre','dist','gas','quantum','blackbody','einstein','heat','metal'];
 const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -707,6 +1049,11 @@ function plot(svg,o){
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
 }
 const QUIZ={
+ pre:[
+  {q:'擲一顆公正骰子，⟨x²⟩ 是多少？',o:['12.25','15.17','3.5','21'],a:1,e:'(1+4+9+16+25+36)/6 = 91/6 ≈ 15.17，不等於 ⟨x⟩² = 12.25。'},
+  {q:'某激發需要 0.26 eV，室溫 kT ≈ 0.026 eV。玻茲曼因子大約是？',o:['0.37','0.1','4.5×10⁻⁵','≈1'],a:2,e:'x = 10，\\(e^{-10}\\approx4.5\\times10^{-5}\\)：幾乎凍住。'},
+  {q:'每莫耳的熱容量 3R，換成每個原子是？',o:['3k','3R/k','3kT','R/3'],a:0,e:'R = N_A k，除以 N_A 就是 3k。'}
+ ],
  dist:[
   {q:'n(ε) = g(ε) f(ε) 裡，g(ε) 代表什麼？',o:['能量 ε 的一個態平均住幾個粒子','能量 ε 有幾個不同的狀態','粒子總數','溫度'],a:1,e:'g 是「有幾間房」（統計權重/簡併度），f 是「每間住幾人」。'},
   {q:'兩能階系統（0 和 ε），T→∞ 時平均能量是？',o:['0','ε/2','ε','∞'],a:1,e:'指數因子都 → 1，兩態人數一樣，平均 ε/2。上層人數永遠不會超過下層（熱平衡下）。'},
@@ -832,6 +1179,38 @@ $$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
   if(k==='x5'){const a=parseNum($('#x5a').value);let m=near(a,0.5,.01)?OK+' 對了':NO;
     if(near(a,0.6,.01))m+=' 那是 3D 的答案，2D 的 g(ε) 是常數。';$('#x5r').innerHTML=m}
 }));
+
+/* ---------- CO rotational populations ---------- */
+function drawRot(){
+  const T=+$('#rtT').value;$('#rtTv').textContent=T+' K';
+  const B=HB*HB/(2*1.46e-46)/(KB*T); // E_J/kT = J(J+1)B
+  const n=J=>(2*J+1)*Math.exp(-J*(J+1)*B);
+  const Jmax=40,vals=[];let sum=0,best=0;
+  for(let J=0;J<=Jmax;J++){const v=n(J);vals.push(v);sum+=v;if(v>vals[best])best=J}
+  const top=Math.max(...vals)*1.15;
+  const svg=$('#rotSvg'),W=560,Hh=230,L=48,R=14,Tp=12,Bt=36,bw=(W-L-R)/(Jmax+1);
+  let h=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Hh-Bt}" y2="${Hh-Bt}"/>`;
+  vals.forEach((v,J)=>{const y=Tp+(1-v/top)*(Hh-Tp-Bt);h+=`<rect x="${L+J*bw+1}" y="${y}" width="${bw-2}" height="${Hh-Bt-y}" fill="${J===best?'var(--accent)':'#3f7ad1'}" opacity="${J===best?1:.7}"/>`;
+    if(J%5===0)h+=`<text x="${L+J*bw+bw/2}" y="${Hh-Bt+16}" text-anchor="middle">${J}</text>`});
+  h+=`<text x="${W-R}" y="${Hh-4}" text-anchor="end">J</text><text x="4" y="${Tp+4}">相對人數</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
+  const Jcl=Math.sqrt(1/(2*B))-0.5;
+  $('#rotOut').innerHTML='人最多的是 <b>J = '+best+'</b>（公式估計 ≈ √(IkT)/ħ − ½ = '+Jcl.toFixed(1)+'）　J=0 只佔 '+(100*vals[0]/sum).toFixed(1)+'%<br>'+(T<20?'很冷時才幾乎全在 J=0、1。':'(2J+1) 往上長、指數往下掉 → 先升後降。');
+}
+$('#rtT').addEventListener('input',drawRot);drawRot();
+
+/* ---------- j-space figure ---------- */
+(function(){
+  const svg=$('#figJ');let h='';const ox=40,oy=210,s=18,R1=8.2,R2=9.2;
+  for(let i=1;i<=13;i++)for(let j=1;j<=10;j++){const r=Math.hypot(i,j),inS=r>=R1&&r<R2;
+    h+=`<circle cx="${ox+i*s}" cy="${oy-j*s}" r="${inS?3.6:2.2}" fill="${inS?'var(--accent)':'var(--muted)'}" opacity="${inS?1:.45}"/>`}
+  const arc=r=>`M${ox+r*s},${oy} A${r*s},${r*s} 0 0,0 ${ox},${oy-r*s}`;
+  h+=`<path d="${arc(R1)}" fill="none" stroke="var(--accent)"/><path d="${arc(R2)}" fill="none" stroke="var(--accent)"/>`;
+  h+=`<line x1="${ox}" y1="${oy}" x2="${ox+14*s}" y2="${oy}" stroke="var(--muted)"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-11*s}" stroke="var(--muted)"/>`;
+  h+=`<text x="${ox+14*s+4}" y="${oy+4}">jₓ</text><text x="${ox-4}" y="${oy-11*s-4}">j_y</text>`;
+  h+=`<text x="${ox+14*s+14}" y="70">半徑 j、厚 dj 的殼</text><text x="${ox+14*s+14}" y="90">只取正的 j</text><text x="${ox+14*s+14}" y="110">三維：⅛ × 4πj²dj</text><text x="${ox+14*s+14}" y="130">× 2 種偏振 = πj²dj</text>`;
+  svg.innerHTML=h;
+})();
 initCore();
 })();
 </script>
