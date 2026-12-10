@@ -168,13 +168,14 @@ h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
   <div class="brand">Ch9 統計力學</div>
   <a href="#start" data-sec="start"><span class="dot"></span>導讀</a>
   <a href="#pre" data-sec="pre"><span class="dot"></span>0 先備知識</a>
-  <a href="#dist" data-sec="dist"><span class="dot"></span>1 分布函數與 MB<span class="hwtag">考</span></a>
-  <a href="#gas" data-sec="gas"><span class="dot"></span>2 理想氣體<span class="hwtag">考</span></a>
-  <a href="#quantum" data-sec="quantum"><span class="dot"></span>3 量子統計<span class="hwtag">考</span></a>
+  <a href="#dist" data-sec="dist"><span class="dot"></span>1 分布函數與 MB<span class="hwtag">HW1·考</span></a>
+  <a href="#gas" data-sec="gas"><span class="dot"></span>2 理想氣體<span class="hwtag">HW2·4·考</span></a>
+  <a href="#quantum" data-sec="quantum"><span class="dot"></span>3 量子統計<span class="hwtag">HW5·考</span></a>
   <a href="#blackbody" data-sec="blackbody"><span class="dot"></span>4 黑體輻射<span class="hwtag">考</span></a>
   <a href="#einstein" data-sec="einstein"><span class="dot"></span>5 受激放射<span class="hwtag">考</span></a>
   <a href="#heat" data-sec="heat"><span class="dot"></span>6 固體比熱<span class="hwtag">考</span></a>
-  <a href="#metal" data-sec="metal"><span class="dot"></span>7 金屬自由電子<span class="hwtag">考</span></a>
+  <a href="#metal" data-sec="metal"><span class="dot"></span>7 金屬自由電子<span class="hwtag">HW3–5·考</span></a>
+  <a href="#hw" data-sec="hw"><span class="dot"></span>作業 9 實戰</a>
   <a href="#exam" data-sec="exam"><span class="dot"></span>考古題實戰</a>
   <div class="prog">講會的段落 <span id="progTxt">0 / 8</span><div class="bar"><i id="progBar"></i></div></div>
 </nav>
@@ -203,7 +204,17 @@ h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
   <h3>這頁怎麼讀</h3>
   <p>和 Ch8 一樣，設計成照順序讀就能自學。每節：<b>學習目標</b>（綠色）→ <b>一句話版</b>（淺橘）→ 正文與圖 → <b>例題</b>（黃線，先蓋答案自己算）→ <b>常見誤解</b>（紅線）→ <b>本節小結</b> → <b>換你講</b> → <b>小測驗</b>。</p>
   <div class="link"><b>建議：</b>第九章大量用到機率、平均值和積分。就算量子力學很熟，也先看一下 <a href="#pre">第 0 節</a> 的 0.1、0.2、0.4。</div>
-  <p>第九章還沒有作業，所以最後一段用<b>期末考古題</b>（2018、2020、2021）實戰。左邊目錄標「考」的段落都出過考題。</p>
+  <p>最後兩段是<b>作業 9 實戰</b>和<b>期末考古題</b>（2018、2020、2021）。左邊目錄標「HW」的段落是作業會用到的，標「考」的段落出過考題。</p>
+
+  <h3>作業 9 對應地圖</h3>
+  <div class="map">
+    <a href="#dist"><b>HW 1</b>H₂ 振動態在 5000 K 的人數比<br><small>第 1 節</small></a>
+    <a href="#gas"><b>HW 2</b>證明 ⟨1/v⟩ 和最可能速率<br><small>第 2 節</small></a>
+    <a href="#metal"><b>HW 3</b>0 K 電子氣的中位數能量<br><small>第 7 節</small></a>
+    <a href="#metal"><b>HW 4</b>銀的平均電子能量、等效溫度、速率<br><small>第 2、7 節</small></a>
+    <a href="#quantum"><b>HW 5</b>FD 佔據機率 5% 和 95% 的能量<br><small>第 3、7 節</small></a>
+  </div>
+  <div class="note">作業 9 截止 <b>2026/12/12</b>，不收遲交。上傳 NTU Cool，檔名 <code>學號_hw9.pdf</code>，要寫推導過程。</div>
 
   <h3>考古題對應地圖</h3>
   <div class="map">
@@ -847,11 +858,133 @@ h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
   <div class="box"><div class="hd"><span class="k">小測驗</span>自由電子</div><div data-quiz="metal"></div></div>
 </section>
 
+<!-- ============ HW ============ -->
+<section id="hw">
+  <div class="eyebrow">Homework 9 · 截止 2026/12/12（不收遲交）</div>
+  <h2>作業 9 實戰</h2>
+  <p>每題先自己寫在紙上。卡住就打開下一層提示，<b>一次只開一層</b>。數值題可以輸入答案檢查。最後一層是完整解答，用來對照，寫作業時請用自己的話重寫。助教要看<b>推導過程</b>，不能只寫答案。</p>
+
+  <div class="hw" id="hw1">
+    <div class="top"><div class="no">Problem 1 · 第 1 節</div>
+      H₂ 的振動頻率是 1.32×10¹⁴ Hz。(a) 在 5000 K 時，υ = 0、1、2、3、4 各振動態的相對人數是多少？(b) υ = 2 和 υ = 3 的人數有可能相等嗎？如果可以，在什麼溫度？</div>
+    <div class="steps">
+      <div class="row"><label for="h1a">n₁/n₀ =</label><input type="text" id="h1a" style="width:90px">
+        <label for="h1b">n₄/n₀ =</label><input type="text" id="h1b" style="width:90px">
+        <button data-check="1">檢查</button><span id="h1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>用哪個分布</span></div><div class="body" hidden>分子可以分辨、溫度高，用 Maxwell–Boltzmann：\(n(\varepsilon)=g(\varepsilon)\,Ae^{-\varepsilon/kT}\)。振動能階每階只有一個狀態，g = 1。相對人數就是兩階的比值，A 會消掉。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>能量差</span></div><div class="body" hidden>\(E_\upsilon=(\upsilon+\frac12)h\nu\)。和 υ = 0 比，差 \(\upsilon h\nu\)，½ 消掉。所以 \(\frac{n_\upsilon}{n_0}=e^{-\upsilon h\nu/kT}=\left(e^{-h\nu/kT}\right)^\upsilon\)。先算一個 \(h\nu/kT\) 就好。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 怎麼想</span></div><div class="body" hidden>\(\frac{n_3}{n_2}=e^{-h\nu/kT}\)。要等於 1，指數要等於 0。什麼樣的 T 會讓 \(h\nu/kT=0\)？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) \(h\nu=(6.626\times10^{-34})(1.32\times10^{14})=8.75\times10^{-20}\) J = 0.546 eV；\(kT=(1.381\times10^{-23})(5000)=6.91\times10^{-20}\) J = 0.431 eV。</p>
+        \[ \frac{h\nu}{kT}=1.267,\qquad e^{-h\nu/kT}=0.282 \]
+        <div class="tbl"><table><tr><th>υ</th><th>\(n_\upsilon/n_0=e^{-1.267\upsilon}\)</th></tr>
+          <tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0.282</td></tr><tr><td>2</td><td>0.0794</td></tr><tr><td>3</td><td>0.0224</td></tr><tr><td>4</td><td>0.0063</td></tr></table></div>
+        <p>所以 \(n_0:n_1:n_2:n_3:n_4\approx1:0.282:0.079:0.022:0.0063\)。就算 5000 K，大部分分子還在基態。</p>
+        <p>(b) \(\dfrac{n_3}{n_2}=e^{-h\nu/kT}\)，只要 T 有限，指數就是負數，比值 &lt; 1。只有 \(T\to\infty\) 時比值才趨近 1。所以<b>任何有限溫度都不可能相等</b>（MB 分布下，能量高的態人數永遠比較少）。</p>
+        <p>延伸：要讓高能態比低能態多（人口反轉），熱平衡做不到，必須另外「打」上去。這就是第 5 節雷射需要激發的原因。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw2">
+    <div class="top"><div class="no">Problem 2 · 第 2 節</div>
+      (a) 證明理想氣體分子 1/v 的平均值是 \(\sqrt{2m/\pi kT}\)。(b) 證明理想氣體分子的最可能速率是 \(\sqrt{2kT/m}\)。</div>
+    <div class="steps">
+      <div class="link" style="margin:0 0 8px"><b>和考古題 X1 的 (a)(d) 一模一樣。</b>這裡的提示比較細，完整推導可以對照 <a href="#x1">X1</a>。</div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>從哪裡出發</span></div><div class="body" hidden>Maxwell 速率分布 \(n(v)dv=4\pi N\left(\frac{m}{2\pi kT}\right)^{3/2}v^2e^{-mv^2/2kT}dv\)。任何量的平均：\(\langle g\rangle=\frac1N\int_0^\infty g(v)\,n(v)\,dv\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(a) 的積分</span></div><div class="body" hidden>\(g=1/v\)，乘上 \(v^2\) 剩 \(v\)。令 \(a=m/2kT\)，要 \(\int_0^\infty ve^{-av^2}dv\)。用代換 \(u=av^2\)（第 0 節 0.4 的表也有），答案 \(\frac1{2a}\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 最可能 = 最大值</span></div><div class="body" hidden>「最可能速率」是 n(v) 曲線最高點的位置，不是平均。對 \(v^2e^{-av^2}\) 微分、令它等於 0，v = 0 那個解是最小值，丟掉。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>令 \(a=\frac{m}{2kT}\)，\(\frac{n(v)}{N}=4\pi\left(\frac a\pi\right)^{3/2}v^2e^{-av^2}\)。</p>
+        <p>(a)</p>
+        \[ \Big\langle\frac1v\Big\rangle=4\pi\Big(\frac a\pi\Big)^{3/2}\int_0^\infty ve^{-av^2}dv=4\pi\frac{a^{3/2}}{\pi^{3/2}}\cdot\frac1{2a}=\frac{2\sqrt a}{\sqrt\pi} \]
+        \[ =2\sqrt{\frac{m}{2\pi kT}}=\sqrt{\frac{4m}{2\pi kT}}=\sqrt{\frac{2m}{\pi kT}} \]
+        <p>(b) 對 v 微分：</p>
+        \[ \frac{d}{dv}\left(v^2e^{-av^2}\right)=\left(2v-2av^3\right)e^{-av^2}=2v\left(1-av^2\right)e^{-av^2}=0 \]
+        \[ v\neq0\ \Rightarrow\ v_p^2=\frac1a=\frac{2kT}{m}\ \Rightarrow\ v_p=\sqrt{\frac{2kT}{m}} \]
+        <p>寫作業時記得說明：v = 0 時 n(v) = 0 是最小值，\(v\to\infty\) 也趨近 0，所以唯一的非零解就是最大值。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw3">
+    <div class="top"><div class="no">Problem 3 · 第 7 節</div>
+      證明 T = 0 K 時，自由電子氣的<b>中位數能量</b>是 \(\varepsilon_F/2^{2/3}=0.630\,\varepsilon_F\)。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>中位數是什麼</span></div><div class="body" hidden>中位數 \(\varepsilon_m\)：能量低於 \(\varepsilon_m\) 的電子剛好佔一半。不是平均值（平均是 \(\frac35\varepsilon_F\)，第 7 節算過）。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>T = 0 的分布</span></div><div class="body" hidden>T = 0 時 \(f(\varepsilon)=1\)（\(\varepsilon&lt;\varepsilon_F\)），0（\(\varepsilon&gt;\varepsilon_F\)）。所以電子數 \(n(\varepsilon)d\varepsilon=g(\varepsilon)d\varepsilon\propto\varepsilon^{1/2}d\varepsilon\)，從 0 填到 \(\varepsilon_F\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>列方程式</span></div><div class="body" hidden>\(\int_0^{\varepsilon_m}\varepsilon^{1/2}d\varepsilon=\frac12\int_0^{\varepsilon_F}\varepsilon^{1/2}d\varepsilon\)。常數 C 兩邊消掉。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>T = 0 時電子從最低能量往上填滿到 \(\varepsilon_F\)，能量分布 \(n(\varepsilon)=C\varepsilon^{1/2}\)（\(0\le\varepsilon\le\varepsilon_F\)）。中位數 \(\varepsilon_m\) 滿足「低於它的電子 = 總數的一半」：</p>
+        \[ \int_0^{\varepsilon_m}C\varepsilon^{1/2}d\varepsilon=\frac12\int_0^{\varepsilon_F}C\varepsilon^{1/2}d\varepsilon \]
+        \[ \frac23\varepsilon_m^{3/2}=\frac12\cdot\frac23\varepsilon_F^{3/2}\ \Rightarrow\ \varepsilon_m^{3/2}=\frac12\varepsilon_F^{3/2} \]
+        \[ \varepsilon_m=\left(\frac12\right)^{2/3}\varepsilon_F=\frac{\varepsilon_F}{2^{2/3}}=0.630\,\varepsilon_F \]
+        <p>檢查合理性：g(ε) 往高能量增加，高能的電子比較多，所以中位數 0.630 ε<sub>F</sub> 比一半（0.5 ε<sub>F</sub>）高，也比平均 0.6 ε<sub>F</sub> 高一點。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw4">
+    <div class="top"><div class="no">Problem 4 · 第 2、7 節</div>
+      銀的費米能量是 5.51 eV。(a) 0 K 時自由電子的平均能量是多少？(b) 理想氣體分子的平均能量要等於這個值，溫度要多高？(c) 這個能量的電子速率是多少？</div>
+    <div class="steps">
+      <div class="row"><label for="h4a">(a)</label><input type="text" id="h4a" style="width:80px"><span class="cap">eV</span>
+        <label for="h4b">(b)</label><input type="text" id="h4b" style="width:90px"><span class="cap">K</span>
+        <label for="h4c">(c)</label><input type="text" id="h4c" style="width:90px"><span class="cap">m/s</span>
+        <button data-check="4">檢查</button><span id="h4r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>(a)</span></div><div class="body" hidden>第 7 節推過：3D 電子氣在 0 K 的平均能量 \(\bar\varepsilon_0=\frac35\varepsilon_F\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(b)</span></div><div class="body" hidden>理想氣體分子平均動能 \(\bar\varepsilon=\frac32kT\)（第 2 節）。讓它等於 (a) 的答案，解 T。用 \(k=8.617\times10^{-5}\) eV/K 最省事。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(c)</span></div><div class="body" hidden>\(\frac12m_ev^2=\bar\varepsilon\)，m 是<b>電子</b>質量 9.11×10⁻³¹ kg。eV 要先換成 J。算出來遠小於光速，非相對論可以用。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) \(\bar\varepsilon_0=\frac35(5.51\ \text{eV})=3.31\ \text{eV}\)</p>
+        <p>(b)</p>
+        \[ \frac32kT=3.31\ \text{eV}\ \Rightarrow\ T=\frac{2(3.31)}{3(8.617\times10^{-5})}=2.56\times10^4\ \text{K} \]
+        <p>(c)</p>
+        \[ v=\sqrt{\frac{2\bar\varepsilon}{m_e}}=\sqrt{\frac{2(3.31)(1.602\times10^{-19})}{9.11\times10^{-31}}}=1.08\times10^6\ \text{m/s} \]
+        <p>物理意義：就算在絕對零度，金屬裡的電子平均能量也相當於兩萬多度的氣體。因為包立原理不讓它們都擠在最低能態，只能一層層往上填。這也是第 7 節說「電子對比熱幾乎沒貢獻」的原因：kT ≈ 0.026 eV 和幾 eV 比太小，只有 ε<sub>F</sub> 附近一點點電子能被加熱。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw5">
+    <div class="top"><div class="no">Problem 5 · 第 3、7 節</div>
+      溫度 T 的電子氣，費米能量為 \(\varepsilon_F\)。(a) 在什麼能量，一個狀態被佔據的機率是 5.00%？(b) 在什麼能量，機率是 95.00%？答案用 \(\varepsilon_F\) 和 kT 表示。</div>
+    <div class="steps">
+      <div class="row"><label for="h5a">(a) ε = ε<sub>F</sub> + </label><input type="text" id="h5a" style="width:80px"><span class="cap">kT</span>
+        <button data-check="5">檢查</button><span id="h5r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>佔據機率是哪個函數</span></div><div class="body" hidden>電子是費米子，佔據機率是 Fermi–Dirac：\(f(\varepsilon)=\dfrac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1}\)。令 f = 0.05，解 ε。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>代數</span></div><div class="body" hidden>\(\frac1f-1=e^{(\varepsilon-\varepsilon_F)/kT}\)。f = 0.05 時左邊是 19。兩邊取 ln。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 有捷徑</span></div><div class="body" hidden>f = 0.95 時 \(\frac1f-1=\frac1{19}\)，\(\ln\frac1{19}=-\ln19\)。FD 曲線對 \(\varepsilon_F\) 是對稱的（點對稱）：高於 ε<sub>F</sub> x 處的佔據機率 = 1 − 低於 ε<sub>F</sub> x 處的佔據機率。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>由 \(f=\dfrac{1}{e^{(\varepsilon-\varepsilon_F)/kT}+1}\)：</p>
+        \[ e^{(\varepsilon-\varepsilon_F)/kT}=\frac1f-1\ \Rightarrow\ \varepsilon=\varepsilon_F+kT\ln\left(\frac1f-1\right) \]
+        <p>(a) f = 0.05：\(\frac1f-1=19\)</p>
+        \[ \varepsilon=\varepsilon_F+kT\ln19=\varepsilon_F+2.94\,kT \]
+        <p>(b) f = 0.95：\(\frac1f-1=\frac{1}{19}\)</p>
+        \[ \varepsilon=\varepsilon_F-kT\ln19=\varepsilon_F-2.94\,kT \]
+        <p>兩個答案對 ε<sub>F</sub> 對稱。意思是：費米能量上下各約 3kT 的範圍內，佔據機率才從 95% 掉到 5%。室溫 3kT ≈ 0.08 eV，比 ε<sub>F</sub>（幾 eV）小很多，所以 FD 分布在室溫看起來仍幾乎是一個直角階梯。可以用第 7 節的費米分布工具拉溫度看看。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="box feyn" data-feyn="hw">
+    <div class="hd"><span class="k">最後一關</span>寫完作業後</div>
+    <p>挑一題，用三句話向沒上過課的人解釋它在算什麼、為什麼這樣算。</p>
+    <textarea id="fy-hw"></textarea>
+    <div class="row"><button class="ghost" data-reveal="hw">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">說得出這題用 MB、BE 還是 FD，為什麼</label></li>
+      <li><label><input type="checkbox">分得清平均值、最可能值、中位數</label></li>
+      <li><label><input type="checkbox">數值有單位，並用 kT（室溫 0.026 eV）判斷大小是否合理</label></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============ EXAM ============ -->
 <section id="exam">
   <div class="eyebrow">期末考古題 · 第九章相關</div>
   <h2>考古題實戰</h2>
-  <p>第九章還沒有作業，這些是 2018、2020、2021 期末考出過的題目（題目已改寫）。<b>先在紙上寫</b>，再一層一層開提示。有數值的可以輸入檢查。</p>
+  <p>這些是 2018、2020、2021 期末考出過的第九章題目（題目已改寫）。<b>先在紙上寫</b>，再一層一層開提示。有數值的可以輸入檢查。</p>
   <div class="note"><b>範圍提醒：</b>同幾份考卷也考了晶格結構（fcc/bcc、配位數）、自由電子模型的漂移速度與電阻率、半導體費米能階，那些屬於下一章（固態），等投影片出來再補。</div>
 
   <div class="hw" id="x1">
@@ -1170,6 +1303,18 @@ $('#fT').addEventListener('input',drawFermi);drawFermi();
 /* ---------- Exam checks ---------- */
 $$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.check;
+  if(k==='1'){const a=parseNum($('#h1a').value),c=parseNum($('#h1b').value);
+    let m=(near(a,0.2817,.02)?OK:NO)+' n₁/n₀　'+(near(c,0.0063,.04)?OK:NO)+' n₄/n₀';
+    if(near(a,Math.exp(-1.267*1.5),.03))m+='　½hν 在相減時會消掉，能量差是 υhν。';
+    if(near(a,Math.exp(-1.267*2*Math.PI),.05)||near(a,Math.exp(-1.267/(2*Math.PI)),.05))m+='　題目給的是 ν（Hz），能量用 hν，不是 ħν。';$('#h1r').innerHTML=m}
+  if(k==='4'){const a=parseNum($('#h4a').value),c=parseNum($('#h4b').value),d=parseNum($('#h4c').value);
+    let m=(near(a,3.306,.02)?OK:NO)+' (a)　'+(near(c,2.56e4,.03)?OK:NO)+' (b)　'+(near(d,1.078e6,.03)?OK:NO)+' (c)';
+    if(near(a,5.51/2,.02))m+='　平均不是 ε_F/2：高能量狀態比較多，是 3/5。';
+    if(near(c,2.56e4*1.5,.03))m+='　(b) 用的是 ⅔ 而不是 3/2？⟨ε⟩ = (3/2)kT。';
+    if(near(d,1.078e6*Math.SQRT2,.03))m+='　(c) 少了 ½：½mv² = ε。';$('#h4r').innerHTML=m}
+  if(k==='5'){const a=parseNum($('#h5a').value);let m=near(a,Math.log(19),.008)?OK+' 對了，ln 19 ≈ 2.94；(b) 就是 −2.94':NO;
+    if(near(a,-Math.log(19),.02))m+=' 正負號反了：機率只有 5%，能量應該在 ε_F 上方。';
+    if(near(a,Math.log(20),.008))m+=' 1/f − 1 = 19，不是 20。';$('#h5r').innerHTML=m}
   if(k==='x1'){const a=parseNum($('#x1a').value),c=parseNum($('#x1b').value);
     let m=(near(a,461,.02)?OK:NO)+' v_rms　'+(near(c,4/Math.PI,.02)?OK:NO)+' 乘積';
     if(near(a,461*Math.SQRT2,.02))m+='　m 用成 O 原子（16 u）了？題目是 O₂ 分子 32 u。';
