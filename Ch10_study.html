@@ -1,0 +1,1309 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固態 Ch10 學習站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky chapter rail on the left (top strip on phones), one reading column; each section = 白話 → 公式 → 換你講 → 小測驗 */
+:root{
+  --bg:#f5f4ed; --surface:#fbfaf6; --ink:#2b2a26; --muted:#6b675c; --line:#e2ddd0;
+  --accent:#c15f3c; --accent-soft:#f3e3da;
+  --amber:#86691c; --amber-soft:#f1ead3;
+  --good:#3f7a4a; --good-soft:#e3eedd; --bad:#b0402b; --bad-soft:#f6e1da;
+  --strip:#1f1e1b;
+  --f-display:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --f-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#262624; --surface:#30302e; --ink:#ece9e1; --muted:#a9a497; --line:#42413c;
+  --accent:#d97757; --accent-soft:#45322a; --amber:#d6b765; --amber-soft:#3b3424;
+  --good:#8cc497; --good-soft:#26352a; --bad:#ec8a72; --bad-soft:#47291f; --strip:#151513; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.rail .brand{font-family:var(--f-display);font-weight:700;font-size:15px;margin-bottom:10px;letter-spacing:.02em}
+nav.rail a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.rail a:hover{background:var(--accent-soft);color:var(--ink)}
+nav.rail a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+nav.rail a.done .dot{background:var(--good);border-color:var(--good)}
+nav.rail a .hwtag{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--amber)}
+nav.rail .prog{margin-top:14px;font-size:12px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+h2{font-size:26px;margin:0 0 4px}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{padding-top:56px;scroll-margin-top:16px}
+section+section{border-top:1px solid var(--line);margin-top:48px}
+.lead{color:var(--muted);font-size:17px}
+.strip{background:var(--strip);border-radius:8px;height:64px;position:relative;margin:22px 0 6px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;width:2px;background:#ff5a4e;box-shadow:0 0 12px #ff5a4e}
+.strip span{position:absolute;bottom:6px;font-family:var(--f-mono);font-size:11px;color:#c9cbe0}
+.cap{font-size:13px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.map a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.map a b{font-family:var(--f-mono);color:var(--amber);font-size:13px;display:block}
+.map a small{color:var(--muted);font-size:13px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+.formula .tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);float:right}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.tbl{overflow-x:auto;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.link{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+/* tool + feynman + quiz blocks */
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px 18px;margin:22px 0}
+.box>.hd{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;margin-bottom:10px}
+.box>.hd .k{font-family:var(--f-mono);font-size:11px;font-weight:400;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.box.feyn>.hd .k{background:var(--amber-soft);color:var(--amber)}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{width:100%;min-height:96px;resize:vertical}
+input[type=text],input[type=number]{width:110px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:6px;padding:7px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.row label{font-size:14px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.checks input{margin-top:6px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .stem{font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.opts button.right{background:var(--good-soft);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{margin-top:8px;font-size:15px;padding:8px 12px;border-radius:6px}
+.fb.ok{background:var(--good-soft);color:var(--ink)}
+.fb.no{background:var(--bad-soft);color:var(--ink)}
+.out{font-family:var(--f-mono);font-size:14px;margin-top:10px;line-height:1.9;overflow-x:auto}
+.out b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--f-mono);font-size:13px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+.chip.outer{border-color:var(--amber);background:var(--amber-soft)}
+.svgbox{overflow-x:auto}
+svg text{font-family:var(--f-mono)}
+/* homework */
+.hw{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:22px 0;overflow:hidden}
+.hw .top{padding:14px 18px;border-bottom:1px solid var(--line)}
+.hw .top .no{font-family:var(--f-mono);color:var(--amber);font-size:13px}
+.hw .steps{padding:6px 18px 16px}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step:first-child{border-top:0}
+.step .sh{display:flex;align-items:center;gap:10px}
+.step .sh span{font-size:14px;color:var(--muted)}
+.step .body{margin-top:8px}
+.ok-t{color:var(--good);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.tldr{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:14px 0 20px;font-size:16.5px}
+.tldr .t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);margin-bottom:2px;font-weight:600}
+details.deep{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:18px 0;background:var(--surface)}
+details.deep summary{cursor:pointer;font-weight:500;color:var(--muted)}
+details.deep[open] summary{margin-bottom:10px}
+ol.steps-list{counter-reset:s;list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:12px}
+ol.steps-list>li{counter-increment:s;position:relative;padding-left:40px}
+ol.steps-list>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:13px;display:grid;place-items:center;font-family:var(--f-mono)}
+dl.gloss{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;margin:12px 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  nav.rail .brand,nav.rail .prog{display:none}
+  nav.rail a .hwtag{margin-left:4px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+/* chapter switcher + plots (Ch8/Ch9 additions) */
+nav.rail .chap{display:flex;gap:4px;margin-bottom:12px}
+nav.rail .chap a{padding:3px 8px;border:1px solid var(--line);border-radius:5px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+nav.rail .chap a.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.plot{width:100%;max-width:560px;display:block}
+.plot .ax{stroke:var(--muted);stroke-width:1}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot text{fill:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+input[type=range]{accent-color:var(--accent)}
+.exam-tag{font-family:var(--f-mono);font-size:11px;color:var(--bad);margin-left:6px}
+@media (max-width:860px){nav.rail .chap{margin:0 8px 0 0}}
+ol.steps-list>li,.checks label,.q .stem{min-width:0;overflow-wrap:anywhere}
+/* textbook-style blocks */
+.goal{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:14px 0 18px;background:var(--surface);font-size:15px}
+.goal b.t{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--good);margin-bottom:2px}
+.goal ul{margin:4px 0 0;padding-left:20px}
+.ex{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;background:var(--surface)}
+.ex>.t{font-family:var(--f-display);font-weight:700;margin-bottom:6px}
+.ex>.t span{font-family:var(--f-mono);font-size:11px;color:var(--amber);margin-right:6px}
+.miscon{border-left:3px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:15px}
+.miscon b.t{color:var(--bad)}
+figure.fig{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+figure.fig svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+figure.fig svg text{fill:var(--muted);font-size:12px}
+figure.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sumtbl th:first-child{width:28%}
+h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
+@media (max-width:600px){main mjx-container:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<div class="wrap">
+<nav class="rail" id="rail">
+  <div class="chap"><a href="Ch7_study.html">Ch7</a><a href="Ch8_study.html">Ch8</a><a href="Ch9_study.html">Ch9</a><a href="Ch10_study.html" class="on">Ch10</a></div>
+  <div class="brand">Ch10 固態</div>
+  <a href="#start" data-sec="start"><span class="dot"></span>導讀</a>
+  <a href="#pre" data-sec="pre"><span class="dot"></span>0 先備知識</a>
+  <a href="#crystal" data-sec="crystal"><span class="dot"></span>1 晶體結構<span class="hwtag">HW4·考</span></a>
+  <a href="#bonds" data-sec="bonds"><span class="dot"></span>2 四種鍵結<span class="hwtag">考</span></a>
+  <a href="#metal" data-sec="metal"><span class="dot"></span>3 金屬導電<span class="hwtag">考</span></a>
+  <a href="#bands" data-sec="bands"><span class="dot"></span>4 能帶理論<span class="hwtag">HW1</span></a>
+  <a href="#doping" data-sec="doping"><span class="dot"></span>5 半導體摻雜<span class="hwtag">HW2</span></a>
+  <a href="#devices" data-sec="devices"><span class="dot"></span>6 半導體元件</a>
+  <a href="#zones" data-sec="zones"><span class="dot"></span>7 布里淵區<span class="hwtag">HW3</span></a>
+  <a href="#hw" data-sec="hw"><span class="dot"></span>作業 10 實戰</a>
+  <a href="#exam" data-sec="exam"><span class="dot"></span>考古題實戰</a>
+  <div class="prog">講會的段落 <span id="progTxt">0 / 8</span><div class="bar"><i id="progBar"></i></div></div>
+</nav>
+
+<main>
+<!-- ============ START ============ -->
+<section id="start" style="padding-top:8px">
+  <div class="eyebrow">Modern Physics EE3015 · Chapter 10</div>
+  <h1>固態：10²³ 個原子排好隊之後</h1>
+  <p class="lead">第八章兩個原子靠近，能階分裂成「成鍵」和「反鍵」兩條。如果是 10²³ 個原子排成整齊的晶體呢？能階會分裂成 10²³ 條，擠成一整片連續的<b>能帶</b>，帶和帶之間留下<b>能隙</b>。這一章的核心問題只有一個：<b>電子把能帶填到哪裡？</b>答案決定了一塊材料是導體、絕緣體還是半導體，也決定它透不透明。</p>
+  <div class="strip" aria-label="三種固體：導體、半導體、絕緣體">
+    <span style="left:12px;bottom:auto;top:10px;color:#ffb38a">導體：能帶只填一半，電子隨時可以動</span>
+    <span style="left:12px;bottom:auto;top:26px;color:#9ec5ff">半導體：能隙約 1 eV，室溫有少數電子跳得過去</span>
+    <span style="left:12px;bottom:auto;top:42px;color:#c8a6ff">絕緣體：能隙 5 eV 以上，幾乎沒有電子跳得過去</span>
+  </div>
+  <p class="cap">整章的骨架：原子怎麼排（晶體結構）→ 怎麼黏在一起（鍵結）→ 電子的能量長什麼樣（能帶）→ 怎麼用（半導體）。</p>
+
+  <h3>這章的故事線</h3>
+  <ol class="steps-list">
+    <li><b>原子怎麼排</b>（第 1 節）：簡單立方、體心、面心、鑽石結構，數原子、算配位數和鍵角。</li>
+    <li><b>原子怎麼黏</b>（第 2 節）：離子鍵、共價鍵、凡德瓦鍵、金屬鍵。</li>
+    <li><b>金屬為什麼導電</b>（第 3 節）：自由電子在電場中漂移，推出歐姆定律和電阻率。</li>
+    <li><b>能帶</b>（第 4 節）：N 個原子 → N 條能階 → 能帶。用能帶解釋導體、絕緣體、半導體，以及透明度。</li>
+    <li><b>半導體摻雜</b>（第 5 節）：加一點點五價或三價原子，得到 n 型和 p 型。</li>
+    <li><b>元件</b>（第 6 節）：p-n 接面二極體、LED、穿隧二極體、電晶體。</li>
+    <li><b>能帶的另一種看法</b>（第 7 節）：電子波在晶格上被布拉格反射 → 能隙出現在 k = nπ/a → 布里淵區。</li>
+  </ol>
+
+  <h3>這頁怎麼讀</h3>
+  <p>和 Ch8、Ch9 一樣，照順序讀就能自學。每節：<b>學習目標</b>（綠色）→ <b>一句話版</b>（淺橘）→ 正文與圖 → <b>例題</b>（黃線，先蓋答案自己算）→ <b>常見誤解</b>（紅線）→ <b>本節小結</b> → <b>換你講</b> → <b>小測驗</b>。</p>
+  <div class="link"><b>建議：</b>這章會用到第八章的「能階分裂」和第九章的「費米能量」。如果忘了，先看 <a href="#pre">第 0 節</a> 的 0.4、0.5。第 7 節（布里淵區）投影片沒有，是照課本 10.8 補的。</div>
+  <p>最後兩段是<b>作業 10 實戰</b>和<b>期末考古題</b>（2020、2021 的固態題）。左邊目錄標「HW」的段落是作業會用到的，標「考」的段落出過考題。</p>
+
+  <h3>作業 10 對應地圖</h3>
+  <div class="map">
+    <a href="#bands"><b>HW 1</b>為什麼有的固體透明？矽和鑽石對哪些波長透明<br><small>第 0、4 節</small></a>
+    <a href="#doping"><b>HW 2</b>鍺摻鋁是 n 型還是 p 型？為什麼<br><small>第 5 節</small></a>
+    <a href="#zones"><b>HW 3</b>畫二維正方晶格的第三布里淵區<br><small>第 7 節</small></a>
+    <a href="#crystal"><b>HW 4</b>鑽石晶胞有幾個原子、位置、四面體鍵角<br><small>第 0、1 節</small></a>
+  </div>
+  <div class="note">作業 10 截止 <b>2026/12/18</b>，不收遲交。上傳 NTU Cool，檔名 <code>學號_hw10.pdf</code>，要寫推導過程。</div>
+
+  <h3>考古題對應地圖</h3>
+  <div class="map">
+    <a href="#crystal"><b>2020</b>sc、bcc、fcc、鑽石的配位數與堆積密度<br><small>第 1 節</small></a>
+    <a href="#crystal"><b>2020</b>簡單立方的第一、二、三近鄰座標<br><small>第 1 節</small></a>
+    <a href="#metal"><b>2021</b>解電子運動方程式 → 漂移速度、歐姆定律、電阻率<br><small>第 3 節</small></a>
+    <a href="#metal"><b>2021</b>用 ε<sub>F</sub>、ρ、n 表示平均自由徑<br><small>第 3 節</small></a>
+    <a href="#bonds"><b>2020·2021</b>Lennard-Jones 位能的平衡距離<br><small>第 2 節（Ch8 有完整解）</small></a>
+  </div>
+</section>
+
+<!-- ============ PRE ============ -->
+<section id="pre">
+  <div class="eyebrow">第 0 節 · 先備知識</div>
+  <h2>開始前你需要知道的六件事</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>會用 \(E=hc/\lambda\)，記得 hc ≈ 1240 eV·nm 和可見光的能量範圍</li><li>會用內積算兩個向量的夾角</li><li>記得 III、IV、V 族元素各有幾個價電子</li><li>知道「兩個原子靠近 → 能階分裂」和「費米能量」是什麼</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>這章的計算都很短：光子能量換波長、向量夾角、數原子。真正要懂的是「能階怎麼變成能帶、電子填到哪裡」。</div>
+
+  <h3>0.1 光子能量與波長</h3>
+  <p>第二章：光子能量 \(E=h\nu=hc/\lambda\)。用 eV 和 nm 算最方便：</p>
+  <div class="formula">\[ hc=1240\ \text{eV·nm}\qquad\Rightarrow\qquad \lambda\,(\text{nm})=\frac{1240}{E\,(\text{eV})} \]</div>
+  <div class="tbl"><table>
+    <tr><th>光</th><th>紅外</th><th>紅</th><th>綠</th><th>紫</th><th>紫外</th></tr>
+    <tr><td>λ (nm)</td><td>&gt; 700</td><td>700</td><td>530</td><td>400</td><td>&lt; 400</td></tr>
+    <tr><td>E (eV)</td><td>&lt; 1.8</td><td>1.8</td><td>2.3</td><td>3.1</td><td>&gt; 3.1</td></tr>
+  </table></div>
+  <p><b>要記住的一句：可見光光子的能量是 1.8 到 3.1 eV。</b>波長越短，能量越大（反比）。</p>
+
+  <h3>0.2 向量夾角</h3>
+  <p>兩個向量 \(\vec A,\vec B\) 的夾角 θ 由內積決定：</p>
+  <div class="formula">\[ \cos\theta=\frac{\vec A\cdot\vec B}{|\vec A|\,|\vec B|},\qquad \vec A\cdot\vec B=A_xB_x+A_yB_y+A_zB_z \]</div>
+  <p>例：\(\vec A=(1,0,0)\)、\(\vec B=(1,1,0)\)：\(\cos\theta=\frac{1}{1\cdot\sqrt2}\)，θ = 45°。晶體裡的位置都用「晶格常數 a 的幾分之幾」表示，例如 \((\tfrac14,\tfrac14,\tfrac14)a\)，叫<b>分數座標</b>。</p>
+
+  <h3>0.3 週期表：價電子數</h3>
+  <div class="tbl"><table>
+    <tr><th>族</th><th>價電子</th><th>元素</th><th>在矽/鍺裡的角色</th></tr>
+    <tr><td>III</td><td>3</td><td>B 硼、Al 鋁、Ga 鎵、In 銦</td><td>少一個電子 → 受子（p 型）</td></tr>
+    <tr><td>IV</td><td>4</td><td>C 碳、Si 矽、Ge 鍺</td><td>半導體本身</td></tr>
+    <tr><td>V</td><td>5</td><td>P 磷、As 砷、Sb 銻</td><td>多一個電子 → 施子（n 型）</td></tr>
+  </table></div>
+  <p>記法：鋁在矽的左邊、磷在矽的右邊（第三週期：Na Mg <b>Al Si P</b> S Cl Ar）。</p>
+
+  <h3>0.4 兩個原子靠近：能階分裂（第八章）</h3>
+  <p>第八章的 H₂⁺：兩個氫原子的 1s 波函數可以「同號相加」（成鍵，能量較低）或「異號相加」（反鍵，能量較高）。<b>原本一條能階分裂成兩條</b>，越靠近分得越開。三個原子 → 三條，N 個原子 → N 條。第 4 節就從這裡開始。</p>
+
+  <h3>0.5 費米能量（第九章）</h3>
+  <p>電子是費米子，每個狀態最多一個。T = 0 時電子從最低能量往上填，填到的最高能量就是<b>費米能量 ε<sub>F</sub></b>。金屬的 ε<sub>F</sub> 有幾 eV，室溫 kT 只有 0.026 eV，所以只有 ε<sub>F</sub> 附近的電子會被熱擾動。這一章的導體、絕緣體之分，就是在問「ε<sub>F</sub> 落在能帶中間，還是能隙裡」。</p>
+
+  <h3>0.6 波向量 k 與布拉格反射</h3>
+  <p>波長 λ 的波，波數 \(k=2\pi/\lambda\)。德布羅意：電子動量 \(p=\hbar k\)，自由電子能量 \(E=\dfrac{\hbar^2k^2}{2m}\)（拋物線）。</p>
+  <p>第二章的 X 光繞射：間距 d 的原子平面，當 \(2d\sin\theta=n\lambda\) 時反射波全部同相加強（布拉格條件）。如果波垂直打向間距 a 的一排原子（θ = 90°）：</p>
+  <div class="formula">\[ n\lambda=2a\quad\Leftrightarrow\quad k=\frac{2\pi}{\lambda}=\frac{n\pi}{a},\quad n=\pm1,\pm2,\dots \]</div>
+  <p>先記住這個 \(k=n\pi/a\)。第 7 節會看到，能隙就出現在這些 k 值。</p>
+
+  <div class="box feyn" data-feyn="pre">
+    <div class="hd"><span class="k">換你講</span>先備知識自我檢查</div>
+    <p>「1.1 eV 的光子波長大約多少？是可見光嗎？兩個原子靠近時，原本的一條能階會怎樣？」</p>
+    <textarea id="fy-pre" placeholder="先打完再按下面的按鈕……"></textarea>
+    <div class="row"><button class="ghost" data-reveal="pre">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">λ = 1240/1.1 ≈ 1130 nm，是紅外光，不是可見光</label></li>
+      <li><label><input type="checkbox">可見光光子 1.8–3.1 eV；能量和波長成反比</label></li>
+      <li><label><input type="checkbox">兩個原子 → 一條能階分裂成兩條（成鍵、反鍵）；N 個原子 → N 條</label></li>
+      <li><label><input type="checkbox">鋁 3 個價電子、矽和鍺 4 個、磷 5 個</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>先備知識</div><div data-quiz="pre"></div></div>
+</section>
+
+<!-- ============ CRYSTAL ============ -->
+<section id="crystal">
+  <div class="eyebrow">第 1 節 · 課本 10.1–10.3 · 作業第 4 題、2020 考題</div>
+  <h2>晶體結構：數原子、配位數、鍵角</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>分清楚晶態（長距序）和非晶態（只有短距序）</li><li>會數 sc、bcc、fcc、鑽石的晶胞裡有幾個原子</li><li>知道配位數和堆積密度怎麼算</li><li>用向量算出鑽石的四面體鍵角 109.5°</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>晶體就是一個小方塊（晶胞）一直重複。數晶胞裡的原子時，角上的原子只算 1/8、面上的算 1/2、裡面的算 1，因為它們被相鄰的晶胞共用。</div>
+
+  <h3>1.1 晶態與非晶態</h3>
+  <p><b>晶態</b>固體的原子排成整齊、一直重複的圖案，從這裡走到一公分外，圖案還是對得上，叫<b>長距序</b>。<b>非晶態</b>（玻璃、很多塑膠）只有<b>短距序</b>：每個原子附近幾個鄰居的排法差不多，但走遠一點就亂掉了。非晶態沒有固定熔點，加熱是慢慢變軟。</p>
+  <p>真實晶體也不完美，有<b>缺陷</b>：空位（少一個原子）、間隙（多擠一個）、雜質（換成別的原子）、錯位（一整排錯開）。金屬容易彎曲就是因為錯位可以一排一排移動，不必一次推動整層原子。第 5 節的摻雜就是故意加「取代雜質」。</p>
+
+  <h3>1.2 四種立方結構</h3>
+  <p>邊長 a 的立方體叫<b>晶胞</b>，a 叫<b>晶格常數</b>。原子放在哪些位置，決定是哪一種結構：</p>
+  <ul>
+    <li><b>簡單立方 sc：</b>只有 8 個角。</li>
+    <li><b>體心立方 bcc：</b>8 個角 + 正中心 1 個（例：鈉、鐵）。</li>
+    <li><b>面心立方 fcc：</b>8 個角 + 6 個面的中心（例：銅、鋁、金）。NaCl 是兩套 fcc 交錯。</li>
+    <li><b>鑽石：</b>fcc 的 14 個位置，再加上晶胞裡面 4 個原子，位在 \((\frac14,\frac14,\frac14)\) 那種位置（碳、矽、鍺）。</li>
+  </ul>
+  <p><b>數晶胞裡的原子：</b>角上的原子同時屬於 8 個晶胞，面上的屬於 2 個，裡面的只屬於自己：</p>
+  <div class="formula">\[ N=\frac18\times(\text{角})+\frac12\times(\text{面})+1\times(\text{內部}) \]</div>
+  <div class="tbl"><table>
+    <tr><th>結構</th><th>晶胞原子數</th><th>配位數（最近鄰數）</th><th>最近鄰距離</th><th>堆積密度</th></tr>
+    <tr><td>sc</td><td>8×⅛ = 1</td><td>6</td><td>a</td><td>π/6 = 0.52</td></tr>
+    <tr><td>bcc</td><td>1 + 1 = 2</td><td>8</td><td>√3a/2</td><td>√3π/8 = 0.68</td></tr>
+    <tr><td>fcc</td><td>1 + 6×½ = 4</td><td>12</td><td>a/√2</td><td>√2π/6 = 0.74</td></tr>
+    <tr><td>鑽石</td><td>1 + 3 + 4 = 8</td><td>4</td><td>√3a/4</td><td>√3π/16 = 0.34</td></tr>
+  </table></div>
+  <p><b>配位數</b> = 一個原子有幾個最近的鄰居。<b>堆積密度</b> = 把原子當成剛好互相碰到的硬球，球的體積佔晶胞的比例。算法：球半徑 r = 最近鄰距離 / 2，堆積密度 = \(N\cdot\frac43\pi r^3/a^3\)。</p>
+
+  <div class="box" id="tool-cell">
+    <div class="hd"><span class="k">互動</span>晶胞檢視器</div>
+    <div class="row" role="group" aria-label="選擇結構">
+      <button class="ghost" data-cell="sc">sc</button><button class="ghost" data-cell="bcc">bcc</button><button class="ghost" data-cell="fcc">fcc</button><button data-cell="dia">鑽石</button>
+      <label style="margin-left:8px"><input type="checkbox" id="cellBonds" checked> 畫出四面體鍵（鑽石）</label>
+    </div>
+    <svg id="cellSvg" class="plot" role="img" aria-label="立方晶胞的原子位置"></svg>
+    <div class="legend"><span><i style="background:#8a8a8a"></i>角（算 ⅛）</span><span><i style="background:#3f7ad1"></i>面心（算 ½）</span><span><i style="background:var(--accent)"></i>內部（算 1）</span></div>
+    <div class="out" id="cellOut"></div>
+  </div>
+
+  <h3>1.3 鑽石的四面體鍵角</h3>
+  <p>鑽石裡每個碳原子和 4 個鄰居形成共價鍵。看位在 \((\frac14,\frac14,\frac14)a\) 的原子，它的 4 個鄰居是 \((0,0,0)\)、\((\frac12,\frac12,0)\)、\((\frac12,0,\frac12)\)、\((0,\frac12,\frac12)\)（單位 a）。從它指向鄰居的鍵向量，乘以 4 之後是：</p>
+  <div class="formula">\[ (-1,-1,-1),\quad(1,1,-1),\quad(1,-1,1),\quad(-1,1,1) \]</div>
+  <p>這 4 個向量正好指向一個小立方體（邊長 a/2）的 4 個<b>不相鄰</b>的角，也就是小立方體的<b>體對角線</b>方向。所以題目說「四面體鍵角 = 立方體體對角線之間的夾角」。</p>
+  <figure class="fig"><svg id="figTet" viewBox="0 0 520 250" role="img" aria-label="立方體中心指向四個不相鄰角落的四面體鍵"></svg>
+    <figcaption>小立方體（邊長 a/2）中心的原子，鍵指向 4 個彼此不相鄰的角。任兩個角都隔著一條面對角線。</figcaption></figure>
+
+  <div class="ex"><div class="t"><span>例 1</span>鑽石的晶格常數</div>
+    <p>鑽石的 C–C 鍵長是 0.154 nm，求晶格常數 a。</p>
+    <p><b>Step 1　鍵長在晶胞裡是哪段？</b>從 \((0,0,0)\) 到 \((\frac14,\frac14,\frac14)a\)，長度 \(\sqrt{3\cdot(a/4)^2}=\dfrac{\sqrt3}{4}a\)。</p>
+    <p><b>Step 2　</b>\(a=\dfrac{4}{\sqrt3}(0.154\ \text{nm})=0.356\ \text{nm}\)。實驗值 0.357 nm。</p></div>
+
+  <div class="ex"><div class="t"><span>例 2</span>fcc 的堆積密度（2020 考題的一部分）</div>
+    <p><b>Step 1　原子碰在哪裡？</b>fcc 沿面對角線碰：面對角線長 √2a 上排了 4 個半徑，\(4r=\sqrt2a\)，\(r=\frac{\sqrt2}{4}a\)。</p>
+    <p><b>Step 2　</b>晶胞裡 4 個原子：\(\dfrac{4\cdot\frac43\pi r^3}{a^3}=\dfrac{16\pi}{3}\Big(\dfrac{\sqrt2}{4}\Big)^3=\dfrac{\sqrt2\,\pi}{6}=0.740\)。</p>
+    <p>這是相同硬球能堆到的最大密度。其他三種留在 <a href="#x1">考古題 X1</a> 自己算。</p></div>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「兩條體對角線的夾角是 70.5°，所以鍵角是 70.5°。」兩條<b>直線</b>相交會形成 70.5° 和 109.5° 兩個角。鍵是從中心<b>往外</b>指向兩個不同角落的向量，用向量內積算出來 cos θ = −1/3，是鈍角 109.5°。</div>
+  <div class="miscon"><b class="t">常見誤解：</b>「fcc 有 14 個原子。」那是畫在圖上的球數（8 角 + 6 面）。角和面上的原子被別的晶胞共用，<b>真正屬於一個晶胞的只有 4 個</b>。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>晶態 / 非晶態</td><td>長距序 / 只有短距序</td></tr>
+    <tr><td>數原子</td><td>角 ⅛、面 ½、內部 1；sc 1、bcc 2、fcc 4、鑽石 8</td></tr>
+    <tr><td>配位數</td><td>sc 6、bcc 8、fcc 12、鑽石 4</td></tr>
+    <tr><td>四面體鍵角</td><td>\(\cos\theta=-\frac13\)，θ = 109.47°</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="crystal">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「鑽石的晶胞有幾個原子？為什麼不是畫在圖上的 18 個？四面體鍵角怎麼算？」</p>
+    <textarea id="fy-crystal"></textarea>
+    <div class="row"><button class="ghost" data-reveal="crystal">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">角上原子被 8 個晶胞共用算 ⅛，面上被 2 個共用算 ½</label></li>
+      <li><label><input type="checkbox">鑽石 = 8×⅛ + 6×½ + 4 = 8 個</label></li>
+      <li><label><input type="checkbox">內部 4 個原子在 (¼,¼,¼)、(¾,¾,¼)、(¾,¼,¾)、(¼,¾,¾)</label></li>
+      <li><label><input type="checkbox">鍵向量 ∝ (−1,−1,−1) 和 (1,1,−1)，cos θ = −1/3 → 109.5°</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>晶體結構</div><div data-quiz="crystal"></div></div>
+</section>
+
+<!-- ============ BONDS ============ -->
+<section id="bonds">
+  <div class="eyebrow">第 2 節 · 課本 10.2–10.5</div>
+  <h2>四種鍵結：原子靠什麼黏在一起</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說出離子、共價、凡德瓦、金屬四種鍵的來源和典型性質</li><li>看懂離子晶體的位能曲線：吸引 + 排斥 → 平衡距離</li><li>會算 NaCl 的聚合能（例 10.1）</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>所有鍵都是「遠處吸引、太近排斥」，差別在吸引力從哪來：正負離子（離子鍵）、共用電子（共價鍵）、偶極（凡德瓦鍵）、共享的電子海（金屬鍵）。</div>
+
+  <h3>2.1 四種鍵比較</h3>
+  <div class="tbl"><table>
+    <tr><th>鍵</th><th>吸引力來源</th><th>例子</th><th>典型性質</th></tr>
+    <tr><td>離子鍵</td><td>正負離子的庫侖吸引</td><td>NaCl、LiF</td><td>硬、熔點高、不導電、溶於水</td></tr>
+    <tr><td>共價鍵</td><td>相鄰原子共用電子對</td><td>鑽石、矽、SiC</td><td>最硬、熔點最高、多為絕緣體或半導體</td></tr>
+    <tr><td>凡德瓦鍵</td><td>偶極和偶極（含瞬間偶極）</td><td>固態氬、冰（氫鍵）、石墨層間</td><td>弱、熔點低、軟</td></tr>
+    <tr><td>金屬鍵</td><td>正離子泡在共享的自由電子氣裡</td><td>Na、Cu、Fe</td><td>導電導熱好、有光澤、可延展</td></tr>
+  </table></div>
+  <p>同樣是碳：鑽石每個原子 4 個共價鍵（三維網狀，超硬、絕緣）；石墨每個原子 3 個鍵排成六角形平面，層與層之間只有凡德瓦力（容易滑開，所以鉛筆寫得出字），而且第四個電子可以在平面內移動，所以石墨會導電。</p>
+
+  <h3>2.2 離子晶體的能量</h3>
+  <p>一個離子受到的庫侖位能，要把晶體裡<b>所有</b>其他離子（有吸引也有排斥）加起來。結果寫成最近鄰距離 r 的函數乘上一個常數 α，叫<b>馬德隆常數</b>（NaCl 是 1.748）。太近時電子雲重疊產生排斥，用 \(B/r^n\) 表示：</p>
+  <div class="formula"><span class="tag">(10.1)–(10.5)</span>\[ U_{\text{total}}=-\frac{\alpha e^2}{4\pi\varepsilon_0r}+\frac{B}{r^n}\quad\xrightarrow{\ dU/dr=0\ }\quad U_0=-\frac{\alpha e^2}{4\pi\varepsilon_0r_0}\left(1-\frac1n\right) \]</div>
+  <p>在平衡距離 r₀，力（\(-dU/dr\)）等於零，位能最低。用 \(dU/dr=0\) 把 B 用 r₀ 表示再代回去，就得到 U₀。這個「微分令 0 → 求平衡距離 → 代回求最低位能」的步驟，和考古題的 Lennard-Jones 位能完全一樣。</p>
+
+  <div class="ex"><div class="t"><span>例 10.1</span>NaCl 的聚合能</div>
+    <p>NaCl 的 r₀ = 0.281 nm，α = 1.748，n ≈ 9。求每個原子的聚合能。</p>
+    <p><b>Step 1　每對離子的位能。</b>用 \(\frac{e^2}{4\pi\varepsilon_0}=1.44\ \text{eV·nm}\)：</p>
+    \[ U_0=-\frac{(1.748)(1.44\ \text{eV·nm})}{0.281\ \text{nm}}\left(1-\frac19\right)=-7.96\ \text{eV} \]
+    <p>一對離子有 2 個原子，每個原子 −3.98 eV。</p>
+    <p><b>Step 2　別忘了先把中性原子變成離子要花能量。</b>Na 的游離能 +5.14 eV，Cl 的電子親和力 −3.61 eV，合計 +1.53 eV，每個原子 +0.77 eV。</p>
+    <p><b>Step 3　</b>聚合能 = −3.98 + 0.77 = <b>−3.21 eV/原子</b>，實驗值 −3.28 eV，相當接近。</p></div>
+
+  <h3>2.3 凡德瓦鍵與氫鍵</h3>
+  <p>水分子是<b>極性</b>分子：氧那端帶負、氫那端帶正，彼此吸引。非極性分子（例如氬）平均來說電荷對稱，但任何一瞬間電子雲都可能偏一邊，形成瞬間偶極，再誘發鄰居的偶極，所以還是會互相吸引，強度約 \(1/r^7\)（力），非常短程。冰的氫鍵讓水分子排成開放的六角形，比液態水鬆，所以冰浮在水上。</p>
+
+  <div class="link"><b>考古題：</b>2020、2021 期末都考了 Lennard-Jones 位能 \(U=U_0[(a/r)^{12}-2(a/r)^6]\) 的平衡距離。解法和上面一樣，完整推導在 <a href="Ch8_study.html#e1">Ch8 考古題 E1</a>。答案：r₀ = a，U(r₀) = −U₀。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>強弱</td><td>共價、離子最強；金屬鍵強弱差很多；凡德瓦最弱</td></tr>
+    <tr><td>平衡距離</td><td>\(dU/dr=0\)，位能最低點</td></tr>
+    <tr><td>離子晶體</td><td>\(U_0=-\frac{\alpha e^2}{4\pi\varepsilon_0r_0}(1-\frac1n)\)；還要加上形成離子的能量</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="bonds">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「鑽石和石墨都是純碳，為什麼一個超硬又絕緣，一個軟又導電？」</p>
+    <textarea id="fy-bonds"></textarea>
+    <div class="row"><button class="ghost" data-reveal="bonds">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">鑽石：每個碳 4 個共價鍵，三維網狀，電子都被鍵綁住</label></li>
+      <li><label><input type="checkbox">石墨：每個碳 3 個鍵排成平面，層間只有弱的凡德瓦力 → 軟、易滑</label></li>
+      <li><label><input type="checkbox">石墨第 4 個電子可在平面內移動 → 導電</label></li>
+      <li><label><input type="checkbox">平衡距離 = 位能對 r 微分等於 0 的位置</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>鍵結</div><div data-quiz="bonds"></div></div>
+</section>
+
+<!-- ============ METAL ============ -->
+<section id="metal">
+  <div class="eyebrow">第 3 節 · 課本 10.5 · 2021 考題兩題</div>
+  <h2>金屬導電：自由電子的漂移</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>知道漂移速度比電子的熱速率小非常多</li><li>從「每次碰撞後重新加速」推出歐姆定律和 \(\rho=\dfrac{m\bar v}{ne^2\lambda}\)</li><li>會解考古題的運動方程式 \(m\dot v+mv/\tau=-eE\)</li><li>知道為什麼要用費米速率而不是熱速率</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>電子本來就以約 10⁶ m/s 亂跑，電場只在上面疊加一個很慢的平均漂移（約 10⁻⁴ m/s）。漂移速度正比於電場，所以電流正比於電壓：這就是歐姆定律。</div>
+
+  <h3>3.1 電流與漂移速度</h3>
+  <p>導線截面積 A、每單位體積 n 個自由電子、平均漂移速度 v<sub>d</sub>。時間 t 內通過截面的電子，是長度 \(v_dt\) 那段圓柱裡的電子：數目 \(nAv_dt\)，電荷 \(neAv_dt\)。所以</p>
+  <div class="formula">\[ I=neAv_d\qquad\Rightarrow\qquad v_d=\frac{I}{neA} \]</div>
+  <div class="ex"><div class="t"><span>例 10.2</span>銅線裡電子漂多快？</div>
+    <p>1.0 A 的電流流過截面 1.0 mm² 的銅線。銅每個原子給一個自由電子，n = 8.48×10²⁸ m⁻³。</p>
+    \[ v_d=\frac{1.0}{(8.48\times10^{28})(1.60\times10^{-19})(1.0\times10^{-6})}=7.4\times10^{-5}\ \text{m/s} \]
+    <p>不到 0.1 mm/s！但打開開關燈立刻亮，因為是<b>電場</b>以接近光速傳過去，整條線的電子同時開始漂移。</p></div>
+
+  <h3>3.2 推出歐姆定律</h3>
+  <p>模型：電子在兩次碰撞之間被電場加速，加速度 \(a=eE/m\)；一碰撞就「忘記」方向，平均從 0 重新開始。兩次碰撞的平均時間 τ = λ / v̄（λ 是<b>平均自由徑</b>，v̄ 是電子的平均速率）。所以</p>
+  <div class="formula"><span class="tag">(10.12)–(10.16)</span>\[ v_d=a\tau=\frac{eE\tau}{m}\ \Rightarrow\ J=\frac IA=nev_d=\frac{ne^2\tau}{m}E\ \Rightarrow\ \rho=\frac{m}{ne^2\tau}=\frac{m\bar v}{ne^2\lambda} \]</div>
+  <p>電流密度 J 正比於 E，比例常數和 E 無關，這就是歐姆定律 \(J=E/\rho\)（等價於 V = IR）。</p>
+  <div class="note"><b>用哪個速率？</b>課本先用古典的熱速率 \(\sqrt{8kT/\pi m}\approx10^5\) m/s，算出的 λ 太小，而且 ρ ∝ √T 和實驗（ρ ∝ T）不符。正確做法：電子是費米子，能參與碰撞的是費米面附近的電子，速率是<b>費米速率</b> \(v_F=\sqrt{2\varepsilon_F/m}\)（銅 1.57×10⁶ m/s），幾乎和溫度無關。電阻的溫度依賴來自 λ：溫度越高晶格振動越大，λ 越短。</div>
+
+  <div class="ex"><div class="t"><span>例 10.3</span>銅的平均自由徑</div>
+    <p>20°C 銅 ρ = 1.72×10⁻⁸ Ω·m，用 v<sub>F</sub> = 1.57×10⁶ m/s。</p>
+    \[ \lambda=\frac{mv_F}{ne^2\rho}=\frac{(9.11\times10^{-31})(1.57\times10^{6})}{(8.48\times10^{28})(1.60\times10^{-19})^2(1.72\times10^{-8})}=3.8\times10^{-8}\ \text{m} \]
+    <p>約 38 nm，是銅原子間距（0.26 nm）的一百多倍。電子是波，在<b>完美</b>週期晶格裡不會被散射；只有晶格振動和雜質、缺陷才會散射它。所以極低溫時剩下的電阻由雜質決定（圖 10.18）。</p></div>
+
+  <div class="box" id="tool-drift">
+    <div class="hd"><span class="k">互動</span>金屬的漂移速度與平均自由徑</div>
+    <div class="row"><label for="drM">金屬</label><select id="drM"><option value="cu" selected>銅 Cu</option><option value="ag">銀 Ag</option><option value="al">鋁 Al</option><option value="na">鈉 Na</option></select>
+      <label for="drI">電流 I =</label><input type="range" id="drI" min="0.1" max="20" step="0.1" value="1" style="flex:1;min-width:120px"><span class="chip" id="drIv"></span><span class="cap">截面 1 mm²</span></div>
+    <div class="out" id="drOut"></div>
+  </div>
+
+  <h3>3.3 考古題的版本：運動方程式</h3>
+  <p>2021 期末把同一個模型寫成微分方程：碰撞像摩擦力 \(-mv/\tau\)。</p>
+  <div class="formula">\[ m\frac{dv}{dt}+\frac{m}{\tau}v=-eE \]</div>
+  <p>這和普物「有空氣阻力的落體」是同一個方程式。穩態時 dv/dt = 0，直接得到 \(v_d=-eE\tau/m\)。完整解法在 <a href="#x3">考古題 X3</a>。</p>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「電子在導線裡跑得很快，所以電流傳得快。」電子的<b>亂跑</b>很快（10⁶ m/s），但方向隨機，平均為 0；<b>漂移</b>只有 10⁻⁴ m/s。訊號快是因為電場傳得快。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>電流</td><td>\(I=neAv_d\)</td></tr>
+    <tr><td>漂移速度</td><td>\(v_d=eE\tau/m\)，約 10⁻⁴ m/s</td></tr>
+    <tr><td>電阻率</td><td>\(\rho=\dfrac{m}{ne^2\tau}=\dfrac{mv_F}{ne^2\lambda}\)</td></tr>
+    <tr><td>平均自由徑</td><td>\(\lambda=v_F\tau\)，銅約 38 nm</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="metal">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼金屬遵守歐姆定律？電阻率公式裡的 τ 是什麼？」</p>
+    <textarea id="fy-metal"></textarea>
+    <div class="row"><button class="ghost" data-reveal="metal">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">電場讓電子在兩次碰撞間加速，碰撞後方向重設</label></li>
+      <li><label><input type="checkbox">平均漂移 \(v_d=eE\tau/m\) 正比於 E → J 正比於 E（歐姆定律）</label></li>
+      <li><label><input type="checkbox">τ 是平均碰撞間隔 = λ / v，v 用費米速率</label></li>
+      <li><label><input type="checkbox">\(\rho=m/(ne^2\tau)\)：電子越多、碰撞越少，電阻越小</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>金屬導電</div><div data-quiz="metal"></div></div>
+</section>
+
+<!-- ============ BANDS ============ -->
+<section id="bands">
+  <div class="eyebrow">第 4 節 · 課本 10.6 · 作業第 1 題</div>
+  <h2>能帶理論：導體、絕緣體、半導體</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明 N 個原子的能階怎麼變成能帶</li><li>用「能帶有沒有填滿、能隙多大」區分導體、絕緣體、半導體</li><li>用能隙判斷材料對哪些波長透明（作業第 1 題）</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>電子要動（導電、吸收光）就必須跳到一個<b>空的</b>能態。能帶半滿 → 旁邊就有空位，是導體；能帶全滿且上面隔著大能隙 → 跳不上去，是絕緣體；能隙小 → 半導體。</div>
+
+  <h3>4.1 能階變能帶</h3>
+  <p>接續第 0 節 0.4：兩個鈉原子靠近，3s 能階分成兩條；5 個原子分成 5 條；一塊鈉有 10²³ 個原子，就分成 10²³ 條，間隔小到看起來是連續的一片，叫<b>能帶</b>。內層電子（1s、2s、2p）的波函數幾乎不重疊，分裂很小，仍是窄窄的能階；外層的 3s 重疊多，展成寬的能帶。</p>
+  <div class="box" id="tool-split">
+    <div class="hd"><span class="k">互動</span>N 個原子 → N 條能階</div>
+    <div class="row"><label for="spN">原子數 N =</label><input type="range" id="spN" min="1" max="7" step="1" value="2" style="flex:1;min-width:160px"><span class="chip" id="spNv"></span></div>
+    <svg id="splitSvg" class="plot" role="img" aria-label="能階隨原子間距分裂成能帶"></svg>
+    <div class="out" id="splitOut"></div>
+  </div>
+  <p><b>每條能帶可以放幾個電子？</b>N 個原子的一條 s 能階變成 N 個狀態，每個狀態可放自旋上下 2 個電子，所以一條 s 能帶可放 2N 個電子（p 能帶 6N）。</p>
+
+  <h3>4.2 三種固體</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>導體（金屬）</th><th>絕緣體</th><th>半導體</th></tr>
+    <tr><td>最高的有電子能帶</td><td>只填一部分，或和空帶重疊</td><td>全滿（價帶）</td><td>全滿（價帶）</td></tr>
+    <tr><td>能隙 E<sub>g</sub></td><td>沒有（ε<sub>F</sub> 在能帶中間）</td><td>大，例如鑽石 6 eV</td><td>小，矽 1.1 eV、鍺 0.7 eV</td></tr>
+    <tr><td>室溫</td><td>大量電子可移動</td><td>幾乎沒有電子能跳過能隙</td><td>少數電子被熱激發到傳導帶</td></tr>
+    <tr><td>溫度升高</td><td>電阻變大（碰撞變多）</td><td>—</td><td>電阻變小（被激發的電子變多）</td></tr>
+  </table></div>
+  <p>名詞：被填滿的最高能帶叫<b>價帶</b>，它上面那條（室溫幾乎全空）叫<b>傳導帶</b>，中間的禁止帶寬度就是<b>能隙 E<sub>g</sub></b>。鈉的 3s 帶只填一半（每個原子 1 個電子，但能放 2 個），所以是金屬。鑽石和矽的 s、p 能帶混合後分成上下兩條，下面那條剛好被 4 個價電子填滿，所以是絕緣體或半導體，差別只在能隙大小。</p>
+
+  <h3>4.3 為什麼有的固體透明？（作業第 1 題）</h3>
+  <p>光子進到固體，能不能被吸收？<b>要看有沒有電子吸收這個能量之後，能跳到一個空的狀態。</b></p>
+  <ul>
+    <li><b>金屬：</b>費米面上方緊接著就有空態，任何能量的光子都能被自由電子吸收（再立刻放出，所以金屬會反光）。→ <b>不透明</b>，有光澤。</li>
+    <li><b>絕緣體、半導體：</b>價帶電子至少要拿到 E<sub>g</sub> 才跳得過能隙。光子能量 \(h\nu&lt;E_g\) 就沒有電子能吸收它，光直接穿過去。→ <b>對 \(h\nu&lt;E_g\) 的光透明</b>。</li>
+  </ul>
+  <div class="formula">\[ \text{透明}\iff h\nu&lt;E_g\iff \lambda&gt;\lambda_c=\frac{hc}{E_g}=\frac{1240\ \text{eV·nm}}{E_g} \]</div>
+  <p>所以：能隙 &gt; 3.1 eV（比最藍的可見光還大）的材料，整個可見光都穿得過，看起來透明無色，例如鑽石、玻璃、食鹽。能隙 &lt; 1.8 eV 的材料，所有可見光都被吸收，看起來不透明（矽是灰黑色），但對紅外線可能是透明的。能隙在兩者之間的，只吸收藍的那端，看起來有顏色（GaP 是黃橘色）。</p>
+
+  <div class="box" id="tool-gap">
+    <div class="hd"><span class="k">互動</span>能隙決定哪些光穿得過</div>
+    <div class="row"><label for="gE">E<sub>g</sub> =</label><input type="range" id="gE" min="0.3" max="8" step="0.05" value="1.1" style="flex:1;min-width:160px"><span class="chip" id="gEv"></span></div>
+    <div class="row" role="group" aria-label="材料"><button class="ghost" data-gap="0.67">Ge 0.67</button><button class="ghost" data-gap="1.1">Si 1.1</button><button class="ghost" data-gap="1.42">GaAs 1.42</button><button class="ghost" data-gap="2.26">GaP 2.26</button><button class="ghost" data-gap="3.4">GaN 3.4</button><button class="ghost" data-gap="6">鑽石 6</button></div>
+    <svg id="gapSvg" class="plot" role="img" aria-label="光譜上被吸收和可穿透的波長範圍"></svg>
+    <div class="out" id="gapOut"></div>
+  </div>
+
+  <div class="ex"><div class="t"><span>例 3</span>GaAs 對哪些波長透明？</div>
+    <p>E<sub>g</sub> = 1.42 eV：\(\lambda_c=1240/1.42=873\) nm。波長比 873 nm 長的（紅外）穿得過，可見光全被吸收。同一個數字也是 GaAs LED 發的光的波長：電子從傳導帶掉回價帶，放出約 E<sub>g</sub> 的光子（第 6 節）。</p></div>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「能隙越大，能吸收的光越多。」相反。能隙越大，越多光子能量<b>不夠</b>跨過去，越多光被放行，越透明。吸收的條件是 hν ≥ E<sub>g</sub>，所以 λ<sub>c</sub> 是「最長能被吸收的波長」，比它長的才透明。</div>
+  <div class="miscon"><b class="t">常見誤解：</b>「絕緣體的電子完全不能動。」電子在填滿的能帶裡也會動，但每個往右的電子都有一個往左的對應，加起來淨電流為 0。要有淨電流，必須有電子能換到空的狀態。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>能帶</td><td>N 個原子 → 每條能階分成 N 條 → 一條帶，可放 2N 電子（s）</td></tr>
+    <tr><td>導體</td><td>最高的有電子能帶沒填滿，ε<sub>F</sub> 在帶中間</td></tr>
+    <tr><td>絕緣體 / 半導體</td><td>價帶全滿；能隙大 / 小（約 1 eV）</td></tr>
+    <tr><td>透明</td><td>\(\lambda&gt;hc/E_g\) 的光穿得過；E<sub>g</sub> &gt; 3.1 eV → 可見光全透</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="bands">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼鑽石透明、矽不透明、銅會反光？只用能帶和光子能量來講。」</p>
+    <textarea id="fy-bands"></textarea>
+    <div class="row"><button class="ghost" data-reveal="bands">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">吸收光子 = 電子吸收 hν 後跳到空的狀態</label></li>
+      <li><label><input type="checkbox">銅：ε<sub>F</sub> 上方就有空態，任何光都能吸收（再放出 → 反光）</label></li>
+      <li><label><input type="checkbox">鑽石：E<sub>g</sub> = 6 eV &gt; 3.1 eV，可見光能量不夠 → 透明</label></li>
+      <li><label><input type="checkbox">矽：E<sub>g</sub> = 1.1 eV &lt; 1.8 eV，可見光全被吸收；λ &gt; 1.13 μm 的紅外光才透明</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>能帶理論</div><div data-quiz="bands"></div></div>
+</section>
+
+<!-- ============ DOPING ============ -->
+<section id="doping">
+  <div class="eyebrow">第 5 節 · 課本 10.6 · 作業第 2 題</div>
+  <h2>半導體摻雜：n 型與 p 型</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明五價雜質為什麼給出 n 型、三價雜質為什麼給出 p 型</li><li>知道施子能階、受子能階在能隙的哪裡</li><li>理解「電洞」是什麼、為什麼往負極移動</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>矽和鍺每個原子 4 個鍵。塞進一個 5 價原子，多一個電子沒地方去 → 很容易跑到傳導帶（n 型，帶負電的載子）。塞進一個 3 價原子，少一個電子 → 留下一個「洞」，鄰居電子補過來，洞就跑掉了（p 型，帶正電的載子）。</div>
+
+  <h3>5.1 純半導體（本質半導體）</h3>
+  <p>純矽在室溫，有少數價帶電子被熱激發到傳導帶。每跳上去一個電子，價帶就留下一個空位，叫<b>電洞</b>。所以傳導電子數 = 電洞數。矽的 E<sub>g</sub> = 1.1 eV 是 kT 的 40 多倍，被激發的電子很少，純矽導電很差。</p>
+
+  <h3>5.2 n 型：加五價原子（P、As、Sb）</h3>
+  <p>砷取代一個矽的位置。砷的 5 個價電子中，4 個和周圍 4 個矽形成共價鍵，<b>第 5 個電子沒有鍵可以待</b>，只被砷離子微弱地吸住。把它游離只需要約 0.05 eV，比 1.1 eV 小得多。在能帶圖上，這個電子的能階在<b>傳導帶底部正下方</b>，叫<b>施子能階</b>（donor：給出電子的）。室溫 kT = 0.026 eV 就足以把大部分施子電子推進傳導帶。多數載子是<b>電子（negative）→ n 型</b>。</p>
+
+  <h3>5.3 p 型：加三價原子（B、Al、Ga、In）</h3>
+  <p>鎵取代一個矽。鎵只有 3 個價電子，和 4 個矽鄰居只能形成 3 個完整的鍵，<b>第 4 個鍵缺一個電子</b>。附近價帶的電子只要一點點能量（約 0.05 eV）就能跳過來補這個缺，原來的位置就變成空位，也就是電洞。在能帶圖上，這是<b>價帶頂部正上方</b>的空能階，叫<b>受子能階</b>（acceptor：接受電子的）。多數載子是<b>電洞（positive）→ p 型</b>。</p>
+  <p><b>電洞為什麼像正電荷？</b>外加電場時，電子往正極跳進前方的洞，洞就往後（負極）退一格。一連串下來，看起來是一個正電荷往負極移動。</p>
+
+  <div class="box" id="tool-dope">
+    <div class="hd"><span class="k">互動</span>摻雜判斷器</div>
+    <div class="row"><label for="dpHost">本體</label><select id="dpHost"><option value="Si">矽 Si（E<sub>g</sub> 1.1 eV）</option><option value="Ge" selected>鍺 Ge（E<sub>g</sub> 0.67 eV）</option></select>
+      <label for="dpX">摻入</label><select id="dpX"><option value="B">硼 B</option><option value="Al">鋁 Al</option><option value="Ga">鎵 Ga</option><option value="In">銦 In</option><option value="P">磷 P</option><option value="As">砷 As</option><option value="Sb">銻 Sb</option></select>
+      <button id="dpGo">判斷</button></div>
+    <svg id="dopeSvg" class="plot" role="img" aria-label="摻雜後的能帶圖"></svg>
+    <div class="out" id="dopeOut">先自己判斷，再按「判斷」。</div>
+  </div>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「n 型半導體帶負電。」整塊材料仍是<b>電中性</b>：每個多出來的自由電子，都對應一個留在原地的正離子（As⁺）。n、p 指的是<b>多數載子</b>的電性，不是整塊材料的電荷。</div>
+  <div class="miscon"><b class="t">常見誤解：</b>「鋁有 3 個電子要『給出去』，所以是施子。」關鍵不是雜質有幾個電子，而是和本體的 4 個鍵比起來<b>多還是少</b>。3 &lt; 4，缺一個，所以是受子。</div>
+
+  <h3>5.4 有效質量</h3>
+  <p>晶體裡的電子受外力 F 時，加速度不是 F/m，而是 \(F=m^*a\)。週期位能的效果全部塞進<b>有效質量 m*</b>。m* 可以比 m 大或小（表 10.2 列了幾種金屬的 m*/m），在能帶頂端甚至是負的，那正是把電洞當成「正電荷、正質量」來處理的原因。</p>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th></th><th>n 型</th><th>p 型</th></tr>
+    <tr><td>雜質</td><td>V 族（P、As、Sb），5 個價電子</td><td>III 族（B、Al、Ga、In），3 個價電子</td></tr>
+    <tr><td>名稱</td><td>施子 donor</td><td>受子 acceptor</td></tr>
+    <tr><td>雜質能階</td><td>傳導帶底下方約 0.01–0.05 eV</td><td>價帶頂上方約 0.01–0.05 eV</td></tr>
+    <tr><td>多數載子</td><td>電子</td><td>電洞</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="doping">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「矽摻磷和矽摻硼，分別是哪一型？從『幾個鍵』講起，再對應到能帶圖。」</p>
+    <textarea id="fy-doping"></textarea>
+    <div class="row"><button class="ghost" data-reveal="doping">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">矽有 4 個價電子，和 4 個鄰居形成 4 個共價鍵</label></li>
+      <li><label><input type="checkbox">磷 5 個：多 1 個電子不參與鍵結 → 施子能階在傳導帶下方 → n 型</label></li>
+      <li><label><input type="checkbox">硼 3 個：缺 1 個電子 → 受子能階在價帶上方 → 價帶留下電洞 → p 型</label></li>
+      <li><label><input type="checkbox">雜質能階離能帶只有幾十 meV，室溫 kT 就能激發</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>摻雜</div><div data-quiz="doping"></div></div>
+</section>
+
+<!-- ============ DEVICES ============ -->
+<section id="devices">
+  <div class="eyebrow">第 6 節 · 課本 10.7</div>
+  <h2>半導體元件：p-n 接面的應用</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>用「費米能階要對齊」解釋 p-n 接面的內建電位</li><li>說明順向、逆向偏壓下電流差很多的原因</li><li>知道 LED、穿隧二極體、齊納二極體、電晶體各利用了什麼</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>p 和 n 接在一起，電子從 n 擴散到 p，留下一個電位丘。順向偏壓把丘壓低，大量電子越過去；逆向偏壓把丘墊高，只剩極少的熱電流。所以二極體只讓電流單向通過。</div>
+
+  <h3>6.1 p-n 接面二極體</h3>
+  <p><b>無偏壓：</b>接觸後，n 區電子往 p 區擴散、和電洞復合，接面附近留下 n 側的正離子和 p 側的負離子，形成內建電場。平衡時兩邊的費米能階對齊，能帶在接面處彎一個「丘」。兩個方向的小電流（被熱激發越過丘的「復合電流」、少數載子被電場帶過去的「熱電流」）互相抵消，淨電流 0。</p>
+  <ul>
+    <li><b>逆向偏壓</b>（p 接負）：丘變高，越過去的電子更少，只剩很小、幾乎固定的熱電流。</li>
+    <li><b>順向偏壓</b>（p 接正）：丘變低，越過去的電子按指數增加（還記得 \(e^{-\Delta E/kT}\) 嗎），電流很大。</li>
+  </ul>
+  <figure class="fig"><svg id="figIV" viewBox="0 0 520 220" role="img" aria-label="二極體的電流電壓特性"></svg>
+    <figcaption>二極體 I–V：順向電流指數上升，逆向只有很小的飽和電流。</figcaption></figure>
+
+  <h3>6.2 其他元件</h3>
+  <div class="tbl"><table>
+    <tr><th>元件</th><th>做法</th><th>原理</th></tr>
+    <tr><td>LED、半導體雷射</td><td>順向偏壓的 p-n 接面</td><td>電子在接面掉進電洞，放出約 E<sub>g</sub> 的光子。選能隙就是選顏色（第 4 節的工具）。</td></tr>
+    <tr><td>穿隧二極體</td><td>p、n 都重摻雜，空乏區極薄</td><td>電子直接量子穿隧（第五章）過能隙，I–V 有一段負電阻。</td></tr>
+    <tr><td>齊納二極體</td><td>逆向偏壓到某電壓</td><td>電流突然大增而電壓幾乎固定，用來穩壓。</td></tr>
+    <tr><td>接面電晶體 n-p-n</td><td>射極–基極順偏、基極–集極逆偏</td><td>基極很薄，電子穿過基極到集極；小的輸入訊號控制大的輸出電流 → 放大。</td></tr>
+    <tr><td>場效電晶體 FET</td><td>閘極電壓控制通道</td><td>改變空乏區寬度，控制源極到汲極的電流。</td></tr>
+  </table></div>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「逆向偏壓完全沒有電流。」還是有很小的熱電流（少數載子被熱激發產生），只是幾乎不隨電壓改變。溫度升高時它會變大。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>內建電位</td><td>平衡時兩邊費米能階對齊 → 能帶彎曲</td></tr>
+    <tr><td>順向 / 逆向</td><td>丘變低 → 電流指數增加 / 丘變高 → 只剩小熱電流</td></tr>
+    <tr><td>LED</td><td>發光波長 ≈ hc/E<sub>g</sub></td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="devices">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「二極體為什麼只讓電流單向通過？順向偏壓時發生什麼事？」</p>
+    <textarea id="fy-devices"></textarea>
+    <div class="row"><button class="ghost" data-reveal="devices">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">接面處電子擴散、復合，留下離子 → 內建電位丘</label></li>
+      <li><label><input type="checkbox">順向（p 接正）：丘變低，越過的電子按指數增加</label></li>
+      <li><label><input type="checkbox">逆向（p 接負）：丘變高，只剩很小的熱電流</label></li>
+      <li><label><input type="checkbox">LED：電子和電洞在接面復合，放出能量約 E<sub>g</sub> 的光</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>半導體元件</div><div data-quiz="devices"></div></div>
+</section>
+
+<!-- ============ ZONES ============ -->
+<section id="zones">
+  <div class="eyebrow">第 7 節 · 課本 10.8（投影片沒有）· 作業第 3 題</div>
+  <h2>能帶的另一種看法：布拉格反射與布里淵區</h2>
+  <div class="goal"><b class="t">學習目標</b>
+    <ul><li>說明為什麼能隙出現在 \(k=\pm n\pi/a\)</li><li>知道布里淵區的定義：從原點出發，跨過幾條布拉格線</li><li>畫出二維正方晶格的第一、二、三布里淵區（作業第 3 題）</li></ul></div>
+  <div class="tldr"><span class="t">一句話版</span>電子是波。當它的波長剛好滿足布拉格條件，被每排原子反射的波全部同相，電子就變成駐波、走不動，能量在那裡被撕開一個缺口（能隙）。在 k 空間裡，這些「會被反射的 k」畫成一條條線，線把平面切成一塊塊的布里淵區。</div>
+
+  <h3>7.1 一維：能隙在 k = nπ/a</h3>
+  <p>第 4 節是從「原子靠近」看能帶，這節換成從「自由電子」看。自由電子 \(E=\hbar^2k^2/2m\)，k 什麼值都行。放進間距 a 的原子鏈，第 0 節 0.6 說過：\(k=\pm n\pi/a\) 時滿足布拉格條件，往右的波被反射成往左的波，兩者疊加成<b>駐波</b>。</p>
+  <p>駐波有兩種：\(\cos(\pi x/a)\) 的機率密度集中在<b>原子核上</b>（被正電吸引，能量較低），\(\sin(\pi x/a)\) 的集中在<b>原子之間</b>（能量較高）。同一個 k 有兩個不同能量，中間的能量就沒有對應的狀態，這就是<b>能隙</b>。</p>
+  <figure class="fig"><svg id="figEk" class="plot" role="img" aria-label="一維晶格中電子的能量對波數，在 k 等於 n pi over a 處出現能隙"></svg>
+    <figcaption>灰色虛線：自由電子的拋物線。彩色實線：晶格中的電子，在 k = ±π/a、±2π/a、±3π/a 斷開。每個顏色是一個布里淵區。</figcaption></figure>
+  <p>一維的布里淵區：<b>第一區</b> \(-\pi/a&lt;k&lt;\pi/a\)；<b>第二區</b> \(\pi/a&lt;|k|&lt;2\pi/a\)（左右兩段）；第三區 \(2\pi/a&lt;|k|&lt;3\pi/a\)。每一區的總長度都是 \(2\pi/a\)，每一區對應一條能帶。</p>
+
+  <h3>7.2 二維：布拉格線</h3>
+  <p>二維正方晶格（間距 a）的電子波 \(\vec k=(k_x,k_y)\)。會被某一組原子排反射的條件，寫成一條直線（\(\vec G\) 是「倒晶格向量」\(\vec G=\frac{2\pi}{a}(m,n)\)，m、n 是整數）：</p>
+  <div class="formula">\[ \vec k\cdot\hat G=\frac{|\vec G|}{2}\qquad\text{也就是原點和 }\vec G\text{ 連線的「垂直平分線」} \]</div>
+  <p>課本的寫法：\(n_1k_x+n_2k_y=\frac{\pi}{a}(n_1^2+n_2^2)\)。把整數代進去，就是一條條直線（以 π/a 為單位）：</p>
+  <div class="tbl"><table>
+    <tr><th>(n₁, n₂)</th><th>線</th><th>用途</th></tr>
+    <tr><td>(±1, 0)、(0, ±1)</td><td>\(k_x=\pm1\)、\(k_y=\pm1\)</td><td>第一區的邊（正方形）</td></tr>
+    <tr><td>(±1, ±1)</td><td>\(\pm k_x\pm k_y=2\)</td><td>第二區的外邊（菱形）</td></tr>
+    <tr><td>(±2, 0)、(0, ±2)</td><td>\(k_x=\pm2\)、\(k_y=\pm2\)</td><td>第三區的外邊</td></tr>
+    <tr><td>(±2, ±1)…</td><td>\(2k_x+k_y=5\) 等</td><td>更外面的區</td></tr>
+  </table></div>
+  <p><b>布里淵區的定義（最好用的版本）：</b>從原點出發，直線走到某點 k，<b>途中跨過幾條布拉格線</b>：跨過 0 條 → 第一區；1 條 → 第二區；2 條 → 第三區；以此類推。</p>
+  <p>這個定義有個等價說法，用來檢查很方便：點 k 在第 n 區 ⟺ 恰好有 n−1 個倒晶格點 G 比原點更靠近 k。（每跨過一條垂直平分線，就多一個 G 比原點近。）</p>
+
+  <div class="box" id="tool-bz">
+    <div class="hd"><span class="k">互動</span>二維正方晶格的布里淵區</div>
+    <div class="row"><label for="bzN">標出第</label><input type="range" id="bzN" min="1" max="6" step="1" value="1" style="flex:1;min-width:140px"><span class="chip" id="bzNv"></span>
+      <label><input type="checkbox" id="bzLines" checked> 畫布拉格線</label><label><input type="checkbox" id="bzFold"> 摺回第一區</label></div>
+    <canvas id="bzCanvas" width="520" height="520" style="width:100%;max-width:420px;display:block;margin:6px auto;border-radius:6px;background:#fbfaf6" role="img" aria-label="二維正方晶格的布里淵區著色圖"></canvas>
+    <div class="out" id="bzOut"></div>
+    <p class="cap">滑鼠移到圖上，會顯示那一點是第幾區、離原點最近的 G 有哪些。軸的單位是 π/a。<b>寫作業前先自己在紙上畫第三區，再來對照。</b></p>
+  </div>
+
+  <h3>7.3 每一區面積都一樣</h3>
+  <p>第一區是邊長 2π/a 的正方形，面積 \((2\pi/a)^2\)。第二區是菱形減掉正方形：菱形對角線 4π/a，面積 \(\frac12(4\pi/a)^2=8(\pi/a)^2\)，減掉 \(4(\pi/a)^2\)，剩 \(4(\pi/a)^2\)，<b>和第一區一樣</b>。這不是巧合：每一區都可以平移 G 拼回剛好一個第一區（勾「摺回第一區」看看），代表每一區裝的狀態數一樣，都對應一條能帶。畫完第三區後，用這個檢查面積對不對。</p>
+
+  <div class="miscon"><b class="t">常見誤解：</b>「第三區就是再往外一圈的大正方形或大菱形。」第三區不是一個完整的環，而是<b>好幾塊分開的碎片</b>。要一條一條布拉格線數，不能猜形狀。</div>
+  <div class="miscon"><b class="t">常見誤解：</b>「能隙代表電子在某些位置不能存在。」能隙是<b>能量</b>上的禁區，不是空間上的。它說的是：在晶體裡，某些能量的電子沒有對應的波動解。</div>
+
+  <h3>本節小結</h3>
+  <div class="tbl sumtbl"><table>
+    <tr><th>觀念</th><th>內容</th></tr>
+    <tr><td>能隙位置</td><td>布拉格條件 \(k=\pm n\pi/a\)：駐波 cos/sin 兩種能量</td></tr>
+    <tr><td>布拉格線</td><td>原點和 \(\vec G=\frac{2\pi}{a}(m,n)\) 的垂直平分線</td></tr>
+    <tr><td>第 n 區</td><td>從原點走過來跨過 n−1 條線</td></tr>
+    <tr><td>面積</td><td>每一區都是 \((2\pi/a)^2\)</td></tr>
+  </table></div>
+
+  <div class="box feyn" data-feyn="zones">
+    <div class="hd"><span class="k">換你講</span>用你自己的話解釋</div>
+    <p>「為什麼能隙會出現在 k = π/a？二維的第 n 布里淵區怎麼判斷？」</p>
+    <textarea id="fy-zones"></textarea>
+    <div class="row"><button class="ghost" data-reveal="zones">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">k = nπ/a 滿足布拉格條件 nλ = 2a，波被晶格反射</label></li>
+      <li><label><input type="checkbox">入射加反射形成駐波：cos 型在原子上（低能）、sin 型在原子間（高能）→ 能隙</label></li>
+      <li><label><input type="checkbox">二維布拉格線：\(n_1k_x+n_2k_y=\frac{\pi}{a}(n_1^2+n_2^2)\)</label></li>
+      <li><label><input type="checkbox">從原點走到 k 跨過 n−1 條線 → 第 n 區；每區面積 (2π/a)²</label></li>
+    </ul>
+  </div>
+  <div class="box"><div class="hd"><span class="k">小測驗</span>布里淵區</div><div data-quiz="zones"></div></div>
+</section>
+<!-- ============ HW ============ -->
+<section id="hw">
+  <div class="eyebrow">Homework 10 · 截止 2026/12/18（不收遲交）</div>
+  <h2>作業 10 實戰</h2>
+  <p>每題先自己寫在紙上。卡住就打開下一層提示，<b>一次只開一層</b>。數值題可以輸入答案檢查。最後一層是完整解答，用來對照，寫作業時請用自己的話重寫。助教要看<b>推導過程</b>，不能只寫答案。</p>
+
+  <div class="hw" id="hw1">
+    <div class="top"><div class="no">Problem 1 · 第 0、4 節</div>
+      (a) 為什麼有些固體對可見光透明，有些不透明？(b) 矽的能隙是 1.1 eV，鑽石是 6 eV。這兩種材料分別對哪些波長的光透明？</div>
+    <div class="steps">
+      <div class="row"><label for="h1a">矽 λ<sub>c</sub> =</label><input type="text" id="h1a" style="width:90px"><span class="cap">nm</span>
+        <label for="h1b">鑽石 λ<sub>c</sub> =</label><input type="text" id="h1b" style="width:90px"><span class="cap">nm</span>
+        <button data-check="1">檢查</button><span id="h1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>吸收光要什麼條件</span></div><div class="body" hidden>光子被吸收 = 某個電子拿走整個 hν，跳到一個<b>空的</b>能態。所以問題變成：這個材料裡，電子往上跳 hν 之後，有沒有空位可以去？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(a) 分兩種情況</span></div><div class="body" hidden>金屬：ε<sub>F</sub> 在能帶中間，正上方就是空態。絕緣體/半導體：價帶全滿，最近的空態在 E<sub>g</sub> 之上。把可見光的光子能量（1.8–3.1 eV）拿來比。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 換成波長</span></div><div class="body" hidden>透明 ⟺ \(h\nu&lt;E_g\) ⟺ \(\lambda&gt;hc/E_g\)。用 hc = 1240 eV·nm。注意答案是「比某個波長<b>長</b>的光都透明」，是一個範圍。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 固體吸收光子時，必須有電子吸收能量 hν 後躍遷到一個<b>未被佔據</b>的能態。</p>
+        <ul>
+          <li><b>金屬（導體）：</b>最高的有電子能帶只填一部分，費米能量上方緊鄰著空態，任何能量的光子都能被自由電子吸收，所以金屬對可見光不透明（吸收後再放出，表現為強烈反光）。</li>
+          <li><b>絕緣體與半導體：</b>價帶全滿，和空的傳導帶之間有能隙 E<sub>g</sub>。若光子能量 \(h\nu&lt;E_g\)，沒有任何電子能吸收它（能隙中沒有可去的狀態），光子穿透材料，材料對這個頻率透明。若 \(h\nu\ge E_g\)，價帶電子被激發到傳導帶，光被吸收。</li>
+        </ul>
+        <p>可見光光子能量約 1.8–3.1 eV（λ = 700–400 nm）。能隙大於約 3 eV 的固體對整個可見光透明；能隙小於 1.8 eV 的固體吸收全部可見光而不透明。（另外，晶粒邊界、雜質等造成的散射也會讓本來透明的材料看起來混濁，例如粉末。）</p>
+        <p>(b) 透明條件 \(h\nu&lt;E_g\)，即</p>
+        \[ \lambda&gt;\lambda_c=\frac{hc}{E_g},\qquad hc=1240\ \text{eV·nm} \]
+        <p><b>矽：</b>\(\lambda_c=\dfrac{1240\ \text{eV·nm}}{1.1\ \text{eV}}=1.13\times10^{3}\ \text{nm}=1.13\ \mu\text{m}\)。矽對 λ &gt; 1.13 μm 的光（紅外線）透明，可見光全部被吸收，所以矽看起來不透明。</p>
+        <p><b>鑽石：</b>\(\lambda_c=\dfrac{1240\ \text{eV·nm}}{6\ \text{eV}}=207\ \text{nm}\)。鑽石對 λ &gt; 207 nm 的光透明，涵蓋整個可見光和近紫外，所以鑽石透明。</p>
+        <p>（如果用 \(hc=6.626\times10^{-34}\times3.00\times10^8\) J·m 和 1 eV = 1.602×10⁻¹⁹ J 計算，結果一樣：1.13 μm 和 207 nm。）可以用第 4 節的能隙工具按「Si」和「鑽石」對照。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw2">
+    <div class="top"><div class="no">Problem 2 · 第 5 節</div>
+      (a) 鍺摻入鋁，得到的是 n 型還是 p 型半導體？(b) 為什麼？</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>數價電子</span></div><div class="body" hidden>鍺在 IV 族，有幾個價電子？鋁在哪一族？（第 0 節 0.3 的表）</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>數鍵</span></div><div class="body" hidden>鋁取代一個鍺原子，周圍有 4 個鍺鄰居，要形成 4 個共價鍵。鋁的電子夠不夠用？多還是少？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 要講到能帶</span></div><div class="body" hidden>缺的那個電子由誰來補？補完後價帶留下什麼？在能帶圖上，鋁的空能階在哪裡（靠近價帶還是傳導帶）？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) <b>p 型半導體。</b></p>
+        <p>(b) 鍺是 IV 族元素，每個原子有 4 個價電子，和 4 個最近鄰形成 4 個共價鍵（鑽石結構）。鋁是 III 族元素，只有 3 個價電子。鋁取代鍺的晶格位置後，只能和 4 個鍺鄰居形成 3 個完整的共價鍵，第 4 個鍵<b>缺少一個電子</b>。</p>
+        <p>這個缺口在能帶圖上是一個位於<b>價帶頂端正上方</b>的空能階（受子能階，離價帶只有約 0.01 eV）。室溫的熱能（kT ≈ 0.026 eV）就足以讓價帶中的電子跳上受子能階，被鋁「接受」，於是價帶中留下一個空位，也就是<b>電洞</b>。</p>
+        <p>在外加電場下，相鄰電子依序填入電洞，電洞就像一個帶正電的粒子往負極移動。因為多數載子是帶正電的電洞，所以是 p（positive）型。鋁這類雜質稱為受子（acceptor）。</p>
+        <p>對照：若摻入 V 族的磷、砷、銻，會多出一個電子，形成傳導帶下方的施子能階，得到 n 型。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw3">
+    <div class="top"><div class="no">Problem 3 · 第 7 節</div>
+      課本圖 10.41 畫出二維正方晶格（晶格常數 a）的第一、第二布里淵區：第一區是 \(|k_x|,|k_y|\le\pi/a\) 的正方形，第二區是它外面到 \(|k_x|+|k_y|=2\pi/a\) 菱形之間的四個三角形。請畫出<b>第三</b>布里淵區。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>先找線</span></div><div class="body" hidden>布拉格線：\(n_1k_x+n_2k_y=\frac{\pi}{a}(n_1^2+n_2^2)\)。除了已經用掉的 (1,0)、(0,1)、(1,1) 類，下一組是 (2,0)、(0,2)：得到 \(k_x=\pm2\pi/a\)、\(k_y=\pm2\pi/a\)。先把這些線和前兩區一起畫在 −2π/a 到 2π/a 的方框裡。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>數跨過幾條線</span></div><div class="body" hidden>第三區 = 從原點走過去<b>剛好跨過 2 條</b>布拉格線的地方。只看第一象限，菱形外面、\(k_x,k_y\le2\pi/a\) 的那個角落三角形（頂點 (2,0)、(2,2)、(0,2)，單位 π/a）。試兩個點：(1.8, 0.5) 和 (1.5, 1.5)，從原點走過去各跨過幾條線？別忘了 \(k_x=\pi/a\)、\(k_y=\pi/a\) 這兩條線延伸出去也算。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>形狀</span></div><div class="body" hidden>角落三角形會被 \(k_x=\pi/a\) 和 \(k_y=\pi/a\) 這兩條延長線切成三塊：兩個小三角形和一個小正方形。哪幾塊是第三區？最後用面積檢查：第三區總面積應該等於第一區 \((2\pi/a)^2\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p><b>方法：</b>第 n 布里淵區是從原點出發、跨過 n−1 條布拉格線才能到達的區域。二維正方晶格的布拉格線為 \(n_1k_x+n_2k_y=\frac{\pi}{a}(n_1^2+n_2^2)\)：</p>
+        <ul>
+          <li>(±1,0)、(0,±1)：\(k_x=\pm\pi/a\)、\(k_y=\pm\pi/a\)（第一區邊界）</li>
+          <li>(±1,±1)：\(|k_x|+|k_y|=2\pi/a\)（第二區外邊界）</li>
+          <li>(±2,0)、(0,±2)：\(k_x=\pm2\pi/a\)、\(k_y=\pm2\pi/a\)</li>
+        </ul>
+        <p><b>看第一象限</b>（以 π/a 為單位）。菱形 \(k_x+k_y=2\) 外、\(k_x\le2\)、\(k_y\le2\) 的角落三角形被 \(k_x=1\)、\(k_y=1\) 切成三塊：</p>
+        <ul>
+          <li>三角形 A：頂點 (1,1)、(2,1)、(2,0)。從原點走到其中一點（例 (1.8, 0.5)）跨過 \(k_x=1\) 和 \(k_x+k_y=2\) 兩條線 → <b>第三區</b>。</li>
+          <li>三角形 B：頂點 (1,1)、(1,2)、(0,2)，和 A 對 \(k_x=k_y\) 對稱 → <b>第三區</b>。</li>
+          <li>正方形：(1,1)、(2,1)、(2,2)、(1,2)。走到 (1.5, 1.5) 要跨過 \(k_x=1\)、\(k_y=1\)、\(k_x+k_y=2\) 三條線 → 第四區，不是第三區。</li>
+        </ul>
+        <p>而 \(k_x&gt;2\) 的地方還要再跨過 \(k_x=2\)，至少是第四區。所以第一象限的第三區就是 A、B 兩個小直角三角形。</p>
+        <p><b>結論：</b>第三布里淵區由 <b>8 個分開的等腰直角三角形</b>組成，緊貼在第二區菱形的外側，每邊 2 個。四個象限的頂點（單位 π/a）：</p>
+        <div class="tbl"><table><tr><th>位置</th><th>三角形頂點</th></tr>
+          <tr><td>+k<sub>x</sub> 側</td><td>(1,1)(2,1)(2,0)　與　(1,−1)(2,−1)(2,0)</td></tr>
+          <tr><td>+k<sub>y</sub> 側</td><td>(1,1)(1,2)(0,2)　與　(−1,1)(−1,2)(0,2)</td></tr>
+          <tr><td>−k<sub>x</sub> 側</td><td>(−1,1)(−2,1)(−2,0)　與　(−1,−1)(−2,−1)(−2,0)</td></tr>
+          <tr><td>−k<sub>y</sub> 側</td><td>(1,−1)(1,−2)(0,−2)　與　(−1,−1)(−1,−2)(0,−2)</td></tr></table></div>
+        <p>每個三角形的兩股長 π/a，邊界由 \(|k_x|+|k_y|=2\pi/a\)（內側斜邊）、\(k_x=\pm\pi/a\) 或 \(k_y=\pm\pi/a\)、以及 \(k_x=\pm2\pi/a\) 或 \(k_y=\pm2\pi/a\) 組成。在 \((\pm2\pi/a,0)\)、\((0,\pm2\pi/a)\) 兩兩相接，看起來像四個「箭頭」指向外面。</p>
+        <p><b>面積檢查：</b>每個三角形 \(\frac12(\pi/a)^2\)，8 個共 \(4(\pi/a)^2=(2\pi/a)^2\)，等於第一區面積，正確。</p>
+        <p>畫圖時：先畫第一區正方形、第二區菱形（可以照課本塗淺色），再把 8 個三角形塗另一個顏色，標出 \(\pm\pi/a\)、\(\pm2\pi/a\) 的刻度。可以用第 7 節的工具把滑桿拉到 3 對照。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="hw4">
+    <div class="top"><div class="no">Problem 4 · 第 0、1 節</div>
+      鑽石的四面體鍵之間的夾角，和立方體體對角線之間的夾角相同（見課本圖 10.8）。(a) 立方晶胞裡有幾個原子？它們在晶胞中的位置是？(b) 求四面體鍵之間的夾角。</div>
+    <div class="steps">
+      <div class="row"><label for="h4a">(a) 原子數</label><input type="text" id="h4a" style="width:60px">
+        <label for="h4b">(b) 鍵角</label><input type="text" id="h4b" style="width:80px"><span class="cap">度</span>
+        <button data-check="4">檢查</button><span id="h4r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>(a) 怎麼數</span></div><div class="body" hidden>鑽石 = fcc 的位置（8 角 + 6 面心）再加 4 個在晶胞內部的原子。角上的被 8 個晶胞共用，面上的被 2 個共用。可以用第 1 節的晶胞檢視器數數看。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(a) 位置</span></div><div class="body" hidden>只要列「屬於這個晶胞」的 8 個：fcc 的代表位置取 (0,0,0) 和三個面心 (0,½,½)、(½,0,½)、(½,½,0)，每個都再平移 (¼,¼,¼) 得到另外 4 個。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 選兩個鍵向量</span></div><div class="body" hidden>看 (¼,¼,¼) 的原子，它連到 (0,0,0) 和 (½,½,0)。兩個鍵向量是什麼？用內積算夾角。注意要從<b>同一個中心往外</b>指。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 鑽石結構的立方晶胞（晶格常數 a）由兩套 fcc 晶格組成，第二套沿體對角線平移 (¼,¼,¼)a。數原子：</p>
+        \[ N=\underbrace{8\times\tfrac18}_{\text{角}}+\underbrace{6\times\tfrac12}_{\text{面心}}+\underbrace{4\times1}_{\text{內部}}=1+3+4=8 \]
+        <p>屬於一個晶胞的 8 個原子位置（單位 a）：</p>
+        <div class="tbl"><table><tr><th>fcc 位置</th><th>平移 (¼,¼,¼) 後（晶胞內部）</th></tr>
+          <tr><td>(0, 0, 0)</td><td>(¼, ¼, ¼)</td></tr>
+          <tr><td>(0, ½, ½)</td><td>(¼, ¾, ¾)</td></tr>
+          <tr><td>(½, 0, ½)</td><td>(¾, ¼, ¾)</td></tr>
+          <tr><td>(½, ½, 0)</td><td>(¾, ¾, ¼)</td></tr></table></div>
+        <p>（若畫出整個立方體，看得到 8 角 + 6 面心 + 4 內部 = 18 個球，但角和面上的原子與鄰近晶胞共用，淨屬於這個晶胞的是 8 個。）圖中標示的鍵長 0.154 nm 是 (0,0,0) 到 (¼,¼,¼)a 的距離 \(\frac{\sqrt3}{4}a\)，所以 a = 0.356 nm。</p>
+        <p>(b) 位於 (¼,¼,¼)a 的原子有 4 個最近鄰：(0,0,0)、(½,½,0)、(½,0,½)、(0,½,½)。從中心指向鄰居的鍵向量（乘以 4/a 化簡）：</p>
+        \[ \vec b_1=(-1,-1,-1),\quad \vec b_2=(1,1,-1),\quad \vec b_3=(1,-1,1),\quad \vec b_4=(-1,1,1) \]
+        <p>它們正好是邊長 a/2 的小立方體從中心指向 4 個不相鄰頂點的體對角線方向。取任兩個：</p>
+        \[ \cos\theta=\frac{\vec b_1\cdot\vec b_2}{|\vec b_1||\vec b_2|}=\frac{(-1)(1)+(-1)(1)+(-1)(-1)}{\sqrt3\cdot\sqrt3}=\frac{-1}{3} \]
+        \[ \theta=\cos^{-1}\!\left(-\frac13\right)=109.47^\circ\approx109.5^\circ \]
+        <p>任選其他兩個鍵向量，內積都是 −1，所以 6 對鍵之間的夾角全部是 109.5°（正四面體角）。</p>
+        <p>注意：兩條體對角線<b>直線</b>相交時，另一個角是 180° − 109.47° = 70.53°。鍵角是從同一個原子往外指的兩個向量的夾角，取 109.47°。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="box feyn" data-feyn="hw">
+    <div class="hd"><span class="k">最後一關</span>寫完作業後</div>
+    <p>挑一題，用三句話向沒上過課的人解釋它在算什麼、為什麼這樣算。</p>
+    <textarea id="fy-hw"></textarea>
+    <div class="row"><button class="ghost" data-reveal="hw">對照重點</button></div>
+    <ul class="checks" hidden>
+      <li><label><input type="checkbox">說得出「透明」和「能隙」的關係，答案是一個波長範圍而不是一個數</label></li>
+      <li><label><input type="checkbox">n/p 型從「價電子比 4 多或少」講起，再接到施子/受子能階</label></li>
+      <li><label><input type="checkbox">第三布里淵區是 8 個三角形，面積和第一區相同</label></li>
+      <li><label><input type="checkbox">鍵角是兩個向外的鍵向量夾角 109.5°，不是 70.5°</label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="exam">
+  <div class="eyebrow">期末考古題 · 第十章相關</div>
+  <h2>考古題實戰</h2>
+  <p>這些是 2020、2021 期末考出過的固態題目（題目已改寫）。<b>先在紙上寫</b>，再一層一層開提示。有數值的可以輸入檢查。</p>
+
+  <div class="hw" id="x1">
+    <div class="top"><div class="no">X1 · 2020 · 第 1 節</div>
+      考慮 fcc、bcc、sc 和鑽石結構。(a) 各自的配位數是多少？(b) 把相同的實心球放在各結構的格點上，相鄰的球剛好接觸（緊密堆積）。若球本身密度為 1，各結構的平均密度（堆積密度）是多少？(c) 哪個最密、哪個最鬆？</div>
+    <div class="steps">
+      <div class="row"><label for="x1a">bcc 堆積密度</label><input type="text" id="x1a" style="width:80px">
+        <label for="x1b">鑽石堆積密度</label><input type="text" id="x1b" style="width:80px">
+        <button data-check="x1">檢查</button><span id="x1r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示</button><span>每種結構三步</span></div><div class="body" hidden>(1) 晶胞有幾個原子 N；(2) 最近鄰沿哪個方向碰在一起 → 半徑 r = 最近鄰距離 / 2；(3) 密度 = \(N\cdot\frac43\pi r^3/a^3\)。sc 沿邊、bcc 沿體對角線、fcc 沿面對角線、鑽石沿 (¼,¼,¼) 方向的鍵。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <div class="tbl"><table>
+          <tr><th>結構</th><th>配位數</th><th>N</th><th>接觸條件</th><th>r</th><th>堆積密度</th></tr>
+          <tr><td>sc</td><td>6</td><td>1</td><td>2r = a</td><td>a/2</td><td>\(\frac{\pi}{6}=0.524\)</td></tr>
+          <tr><td>bcc</td><td>8</td><td>2</td><td>4r = √3a</td><td>√3a/4</td><td>\(\frac{\sqrt3\pi}{8}=0.680\)</td></tr>
+          <tr><td>fcc</td><td>12</td><td>4</td><td>4r = √2a</td><td>√2a/4</td><td>\(\frac{\sqrt2\pi}{6}=0.740\)</td></tr>
+          <tr><td>鑽石</td><td>4</td><td>8</td><td>2r = √3a/4</td><td>√3a/8</td><td>\(\frac{\sqrt3\pi}{16}=0.340\)</td></tr>
+        </table></div>
+        <p>例如 bcc：\(\dfrac{2\cdot\frac43\pi(\sqrt3a/4)^3}{a^3}=\dfrac83\pi\cdot\dfrac{3\sqrt3}{64}=\dfrac{\sqrt3\pi}{8}\)。鑽石：\(\dfrac{8\cdot\frac43\pi(\sqrt3a/8)^3}{a^3}=\dfrac{32\pi}{3}\cdot\dfrac{3\sqrt3}{512}=\dfrac{\sqrt3\pi}{16}\)。</p>
+        <p>(c) 最密：fcc（0.74）；最鬆：鑽石（0.34）。配位數越大越密。鑽石只有 4 個鄰居（方向性很強的共價鍵），所以留下很多空隙。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x2">
+    <div class="top"><div class="no">X2 · 2020 · 第 1 節</div>
+      晶格常數 a 的簡單立方晶格，以原點 (0,0,0) 的原子為準，寫出 (a) 第一近鄰、(b) 第二近鄰、(c) 第三近鄰所有原子的座標。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示</button><span>按距離排</span></div><div class="body" hidden>sc 的格點是 (l, m, n)a，l、m、n 是整數。距離 \(a\sqrt{l^2+m^2+n^2}\)。最小的三個 \(l^2+m^2+n^2\) 是 1、2、3，各有幾種排列和正負號？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 第一近鄰，距離 a，共 <b>6</b> 個：\((\pm a,0,0)\)、\((0,\pm a,0)\)、\((0,0,\pm a)\)。</p>
+        <p>(b) 第二近鄰，距離 √2a，共 <b>12</b> 個（面對角線）：\((\pm a,\pm a,0)\)、\((\pm a,0,\pm a)\)、\((0,\pm a,\pm a)\)，每組 4 種正負號 × 3 組。</p>
+        <p>(c) 第三近鄰，距離 √3a，共 <b>8</b> 個（體對角線）：\((\pm a,\pm a,\pm a)\)，2³ = 8 種正負號。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x3">
+    <div class="top"><div class="no">X3 · 2021（兩個版本）· 第 3 節</div>
+      金屬中電子在電場 E 下的運動方程式為 \(m\dfrac{dv}{dt}+\dfrac{m}{\tau}v=-eE\)，τ 是鬆弛時間（代表電子和晶格的碰撞）。(a) 解這個方程式。(b) 求漂移速度。(c) 證明歐姆定律成立，並用 n、e、m、τ 表示電阻率。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>這是哪種方程式</span></div><div class="body" hidden>一階線性常微分方程，和「有空氣阻力的落體」一樣。整理成 \(\frac{dv}{dt}=-\frac1\tau\left(v+\frac{eE\tau}{m}\right)\)，令 \(u=v+eE\tau/m\) 就變成 \(du/dt=-u/\tau\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(b)(c)</span></div><div class="body" hidden>漂移速度 = t → ∞ 的穩態速度（指數項消失）。電流密度 \(J=-nev_d\)（電子帶 −e），看 J 和 E 是否成正比。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) 令 \(u=v+\dfrac{eE\tau}{m}\)，則 \(\dfrac{du}{dt}=-\dfrac u\tau\)，\(u=u_0e^{-t/\tau}\)。取初始條件 v(0) = 0（加電場前平均速度為 0）：</p>
+        \[ v(t)=-\frac{eE\tau}{m}\left(1-e^{-t/\tau}\right) \]
+        <p>（一般解：\(v(t)=-\frac{eE\tau}{m}+\left(v_0+\frac{eE\tau}{m}\right)e^{-t/\tau}\)。）</p>
+        <p>(b) 經過幾個 τ 之後指數項消失，速度趨於定值：</p>
+        \[ v_d=-\frac{eE\tau}{m} \]
+        <p>負號表示電子往電場的反方向漂移。</p>
+        <p>(c) 電流密度</p>
+        \[ J=n(-e)v_d=\frac{ne^2\tau}{m}E\equiv\sigma E \]
+        <p>J 正比於 E，比例常數 σ 和 E 無關，這就是歐姆定律。電阻率</p>
+        \[ \rho=\frac1\sigma=\frac{m}{ne^2\tau} \]
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x4">
+    <div class="top"><div class="no">X4 · 2021 · 第 3 節</div>
+      一塊金屬的費米能量為 ε<sub>F</sub>、電阻率 ρ、電子密度 n。用這些量和常數表示質量 m 的電子的平均自由徑。</div>
+    <div class="steps">
+      <div class="row"><label for="x4a">數值檢查：銅（ρ = 1.72×10⁻⁸ Ω·m、n = 8.48×10²⁸ m⁻³、ε<sub>F</sub> = 7.04 eV），λ =</label><input type="text" id="x4a" style="width:90px"><span class="cap">nm</span>
+        <button data-check="x4">檢查</button><span id="x4r"></span></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示</button><span>串起三個式子</span></div><div class="body" hidden>\(\rho=\dfrac{m}{ne^2\tau}\)、\(\lambda=v_F\tau\)、\(\varepsilon_F=\frac12mv_F^2\)。把 τ 和 v<sub>F</sub> 消掉。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>由電阻率 \(\tau=\dfrac{m}{ne^2\rho}\)；參與導電的是費米面附近的電子，速率 \(v_F=\sqrt{2\varepsilon_F/m}\)。平均自由徑</p>
+        \[ \lambda=v_F\tau=\sqrt{\frac{2\varepsilon_F}{m}}\cdot\frac{m}{ne^2\rho}=\frac{\sqrt{2m\varepsilon_F}}{ne^2\rho} \]
+        <p>銅：\(\sqrt{2(9.11\times10^{-31})(7.04\times1.602\times10^{-19})}=1.43\times10^{-24}\) kg·m/s，除以 \((8.48\times10^{28})(1.602\times10^{-19})^2(1.72\times10^{-8})=3.74\times10^{-17}\)，得 λ ≈ 3.8×10⁻⁸ m = 38 nm，和例 10.3 一致。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x5">
+    <div class="top"><div class="no">X5 · 2020 / 2021 · 第 2 節</div>
+      Lennard-Jones 位能 \(U(r)=U_0\left[\left(\frac ar\right)^{12}-2\left(\frac ar\right)^6\right]\)：(a) 用 a 表示平衡距離 r₀；(b) 求對應的位能。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示</button><span>和離子晶體同一招</span></div><div class="body" hidden>\(dU/dr=0\) 求 r₀，再代回 U。完整推導在 <a href="Ch8_study.html#e1">Ch8 考古題 E1</a>。答案：r₀ = a，U(r₀) = −U₀。</div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+const PREFIX='ch10:';
+const FEYN=['pre','crystal','bonds','metal','bands','doping','devices','zones'];
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const HB=1.0546e-34, H=6.626e-34, C=2.998e8, EV=1.602e-19, KB=1.381e-23, U_KG=1.6605e-27;
+const fmt=(x,d=3)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<=3)return x.toPrecision(d);const m=x/Math.pow(10,e);return m.toFixed(d-1)+'×10^'+e};
+const sup=s=>String(s).replace(/\^(-?\d+)/g,'<sup>$1</sup>');
+function parseNum(s){s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;
+  if(s.includes('/')){const [a,b]=s.split('/');return parseFloat(a)/parseFloat(b)}
+  s=s.replace(/[×x]10\^?/i,'e').replace(/\*10\^/,'e');return parseFloat(s)}
+const near=(v,t,tol)=>Math.abs(v-t)<=Math.abs(t)*tol;
+const OK='<span class="ok-t">✓</span>',NO='<span class="no-t">✗</span>';
+const typeset=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+
+function initCore(){
+/* ---------- Feynman boxes ---------- */
+function updateProgress(){
+  let n=0;
+  FEYN.concat(['hw']).forEach(k=>{
+    const box=document.querySelector('[data-feyn="'+k+'"]');if(!box)return;
+    const cb=[...box.querySelectorAll('.checks input')];
+    const done=cb.length&&cb.every(c=>c.checked);
+    const a=document.querySelector('nav.rail a[data-sec="'+k+'"]');if(a)a.classList.toggle('done',done);
+    if(done&&FEYN.includes(k))n++;
+  });
+  $('#progTxt').textContent=n+' / '+FEYN.length;$('#progBar').style.width=(100*n/FEYN.length)+'%';
+}
+$$('[data-feyn]').forEach(box=>{
+  const k=box.dataset.feyn, ta=box.querySelector('textarea'), list=box.querySelector('.checks'), btn=box.querySelector('[data-reveal]');
+  ta.value=store.get('fy-'+k,'');ta.addEventListener('input',()=>store.set('fy-'+k,ta.value));
+  const saved=store.get('ck-'+k,[]);const cbs=[...list.querySelectorAll('input')];
+  cbs.forEach((c,i)=>{c.id='ck-'+k+'-'+i;c.checked=!!saved[i];c.addEventListener('change',()=>{store.set('ck-'+k,cbs.map(x=>x.checked));updateProgress()})});
+  if(saved.some(Boolean)||store.get('rv-'+k,false)){list.hidden=false;btn.textContent='收起重點'}
+  btn.addEventListener('click',()=>{
+    if(list.hidden&&!ta.value.trim()){btn.textContent='先寫幾句再對照（再按一次強制打開）';if(!btn.dataset.warned){btn.dataset.warned=1;return}}
+    list.hidden=!list.hidden;store.set('rv-'+k,!list.hidden);btn.textContent=list.hidden?'對照重點':'收起重點';
+  });
+});
+updateProgress();
+
+/* ---------- Quizzes ---------- */
+$$('[data-quiz]').forEach(host=>{
+  const k=host.dataset.quiz;
+  QUIZ[k].forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<div class="stem">'+(qi+1)+'. '+it.q+'</div><div class="opts"></div><div class="fb" hidden></div>';
+    const opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+    it.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;
+      b.addEventListener('click',()=>{
+        [...opts.children].forEach(x=>x.classList.remove('right','wrong'));
+        const ok=i===it.a;b.classList.add(ok?'right':'wrong');
+        fb.hidden=false;fb.className='fb '+(ok?'ok':'no');
+        fb.querySelector('.r').textContent=ok?'答對了。':'再想想。';
+        fb.querySelector('.ex').hidden=!ok;
+      });opts.appendChild(b)});
+    fb.innerHTML='<span class="r"></span> <span class="ex">'+it.e+'</span>';
+    host.appendChild(d);
+  });
+});
+
+/* ---------- Hint layers ---------- */
+$$('.hw [data-hint]').forEach(b=>b.addEventListener('click',()=>{const body=b.closest('.step').querySelector('.body');body.hidden=!body.hidden;b.classList.toggle('ghost',body.hidden)}));
+}
+
+/* ---------- tiny SVG line plot ---------- */
+// opts: {W,H,x:[min,max],y:[min,max],xl,yl,xt:[ticks],yt:[ticks],series:[{f|pts,color,dash,w}],marks:[{x,label,color}]}
+function plot(svg,o){
+  const W=o.W||560,Hh=o.H||260,L=48,R=14,T=12,B=36;
+  const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R), Y=v=>T+(1-(v-o.y[0])/(o.y[1]-o.y[0]))*(Hh-T-B);
+  let h='';
+  (o.yt||[]).forEach(t=>{h+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${o.yf?o.yf(t):t}</text>`});
+  (o.xt||[]).forEach(t=>{h+=`<text x="${X(t)}" y="${Hh-B+16}" text-anchor="middle">${o.xf?o.xf(t):t}</text>`});
+  h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Hh-B}" y2="${Hh-B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${Hh-B}"/>`;
+  h+=`<text x="${W-R}" y="${Hh-4}" text-anchor="end">${o.xl||''}</text><text x="4" y="${T+4}">${o.yl||''}</text>`;
+  h+=`<defs><clipPath id="${svg.id}-clip"><rect x="${L}" y="${T}" width="${W-L-R}" height="${Hh-T-B}"/></clipPath></defs><g clip-path="url(#${svg.id}-clip)">`;
+  (o.series||[]).forEach(s=>{
+    let pts=s.pts;if(!pts){pts=[];const N=240;for(let i=0;i<=N;i++){const x=o.x[0]+(o.x[1]-o.x[0])*i/N;const y=s.f(x);if(isFinite(y))pts.push([x,y])}}
+    h+=`<polyline fill="none" stroke="${s.color}" stroke-width="${s.w||2.2}" ${s.dash?'stroke-dasharray="5 4"':''} points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(Math.max(Math.min(p[1],o.y[1]*3),o.y[0]-(o.y[1]-o.y[0]))).toFixed(1)).join(' ')}"/>`;
+  });
+  (o.marks||[]).forEach(m=>{h+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Hh-B}" stroke="${m.color||'var(--muted)'}" stroke-dasharray="3 3"/><text x="${X(m.x)+4}" y="${T+12+(m.dy||0)}" style="fill:${m.color||'var(--muted)'}">${m.label}</text>`});
+  h+='</g>';
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=h;
+}
+const QUIZ={
+ pre:[
+  {q:'波長 620 nm 的紅光，光子能量大約是？',o:['0.5 eV','2.0 eV','3.5 eV','6.2 eV'],a:1,e:'1240 / 620 = 2.0 eV。'},
+  {q:'向量 (1,1,1) 和 (1,1,−1) 的夾角餘弦是？',o:['1/3','−1/3','2/3','0'],a:0,e:'內積 1+1−1 = 1，長度都是 √3，cos θ = 1/3（θ = 70.5°）。注意這和作業的鍵角不是同一對向量。'},
+  {q:'下列哪一個是 V 族元素（5 個價電子）？',o:['鎵 Ga','鋁 Al','砷 As','鍺 Ge'],a:2,e:'第四週期：Ga（III）Ge（IV）As（V）。'}
+ ],
+ crystal:[
+  {q:'bcc 晶胞裡淨有幾個原子？',o:['1','2','4','9'],a:1,e:'8 個角各 ⅛ = 1，加中心 1 個 = 2。'},
+  {q:'fcc 的配位數是？',o:['6','8','12','4'],a:2,e:'每個原子有 12 個最近鄰（沿面對角線，距離 a/√2）。'},
+  {q:'鑽石的鍵長是 √3a/4。若 a = 0.543 nm（矽），鍵長是？',o:['0.235 nm','0.272 nm','0.384 nm','0.470 nm'],a:0,e:'√3 × 0.543 / 4 = 0.235 nm。'}
+ ],
+ bonds:[
+  {q:'石墨能導電，主要因為？',o:['有離子','每個碳只用 3 個電子成鍵，第 4 個可在平面內移動','層間的凡德瓦力','碳是金屬'],a:1,e:'平面內的 π 電子可以移動；鑽石 4 個電子全部用在共價鍵上，所以絕緣。'},
+  {q:'冰浮在水上，是因為？',o:['冰的分子比較輕','氫鍵讓冰排成開放的六角形結構，比液態水鬆','冰裡有空氣','凡德瓦力消失'],a:1,e:'液態水排得比較亂但更緊密，所以密度比冰大。'},
+  {q:'算 NaCl 每個原子的聚合能，除了庫侖位能還要加上什麼？',o:['重力位能','把 Na、Cl 變成離子所需的能量（游離能 + 電子親和力）','晶格振動能','費米能量'],a:1,e:'+5.14 − 3.61 = +1.53 eV 每對，每個原子 +0.77 eV。'}
+ ],
+ metal:[
+  {q:'銅線通 1 A（截面 1 mm²），電子的漂移速度數量級是？',o:['10⁶ m/s','10³ m/s','1 m/s','10⁻⁴ m/s'],a:3,e:'v_d = I/(neA) ≈ 7×10⁻⁵ m/s。'},
+  {q:'溫度升高，金屬的電阻變大，主要因為？',o:['自由電子變少','費米速率變大','晶格振動變大，平均自由徑變短','能隙變大'],a:2,e:'v_F 幾乎不隨溫度變，n 也不變；λ 變短 → τ 變短 → ρ = m/(ne²τ) 變大。'},
+  {q:'在電阻率公式 ρ = m v/(n e² λ) 裡，v 應該用？',o:['熱速率 √(8kT/πm)','漂移速度','費米速率 √(2ε_F/m)','光速'],a:2,e:'電子是費米子，參與散射的是費米面附近的電子。'}
+ ],
+ bands:[
+  {q:'鈉是金屬，用能帶的說法是因為？',o:['3s 能帶只填了一半','能隙很大','沒有價帶','3s 能帶全滿'],a:0,e:'每個原子 1 個 3s 電子，但 3s 帶可放 2N 個，只填一半，ε_F 在帶中間。'},
+  {q:'某材料 E_g = 2.3 eV，它看起來？',o:['完全透明無色','吸收藍綠端、讓紅黃光通過，帶顏色','全黑','反光像金屬'],a:1,e:'λ_c = 1240/2.3 = 539 nm：比 539 nm 短（藍綠紫）被吸收，紅黃穿過。GaP 就是黃橘色。'},
+  {q:'溫度升高，半導體的電阻？',o:['變大','變小','不變','先大後小'],a:1,e:'更多電子被熱激發到傳導帶（∝ e^{−E_g/2kT}），載子變多，電阻變小。和金屬相反。'}
+ ],
+ doping:[
+  {q:'矽摻入銻（Sb），得到？',o:['n 型','p 型','本質半導體','絕緣體'],a:0,e:'Sb 是 V 族，多一個電子 → 施子 → n 型。'},
+  {q:'受子能階在能帶圖的哪裡？',o:['傳導帶底部正下方','價帶頂部正上方','能隙正中間','傳導帶裡'],a:1,e:'受子要「接受」價帶電子，所以在價帶上方一點點。'},
+  {q:'外加電場時，p 型半導體的電洞往哪邊移動？',o:['正極','負極','不動','隨機'],a:1,e:'電子往正極跳進電洞，電洞就一格格往負極退，像正電荷。'}
+ ],
+ devices:[
+  {q:'p-n 接面順向偏壓是指？',o:['p 接正、n 接負','p 接負、n 接正','兩邊接地','只接 p'],a:0,e:'順向：電位丘降低，電流指數增加。'},
+  {q:'想做藍光 LED（約 450 nm），半導體的能隙大約要？',o:['1.1 eV','1.8 eV','2.8 eV','6 eV'],a:2,e:'1240 / 450 ≈ 2.8 eV。所以藍光 LED 要用 GaN 這類寬能隙材料，矽不行。'},
+  {q:'穿隧二極體的電流可以穿過能隙，靠的是？',o:['熱激發','量子穿隧','游離','超導'],a:1,e:'重摻雜讓空乏區非常薄，電子直接穿隧（第五章）。'}
+ ],
+ zones:[
+  {q:'一維晶格（間距 a）的能隙出現在哪些 k？',o:['k = n·2π/a','k = nπ/a','k = nπ/2a','任何 k'],a:1,e:'布拉格條件 nλ = 2a ⇔ k = 2π/λ = nπ/a。'},
+  {q:'k = π/a 的兩個駐波中，能量較低的是？',o:['sin 型，電子集中在原子之間','cos 型，電子集中在原子核上','兩個一樣','行進波'],a:1,e:'電子靠近帶正電的離子 → 位能較低。'},
+  {q:'二維正方晶格中，點 (1.5, 0.3)π/a 在第幾布里淵區？',o:['1','2','3','4'],a:1,e:'跨過 k_x = π/a 一條線，還沒到 k_x + k_y = 2π/a（1.8 < 2）→ 第二區。'}
+ ]
+};
+
+/* ---------- cube projection helper ---------- */
+const P3=(x,y,z,S,ox,oy)=>[ox+S*(x+0.42*y),oy-S*(z+0.28*y)];
+
+/* ---------- unit-cell viewer ---------- */
+const CELL={
+  sc:{name:'簡單立方 sc',cn:6,nn:'a',pf:Math.PI/6,pfs:'π/6',n:'8×⅛ = 1'},
+  bcc:{name:'體心立方 bcc',cn:8,nn:'√3a/2',pf:Math.sqrt(3)*Math.PI/8,pfs:'√3π/8',n:'8×⅛ + 1 = 2'},
+  fcc:{name:'面心立方 fcc',cn:12,nn:'a/√2',pf:Math.SQRT2*Math.PI/6,pfs:'√2π/6',n:'8×⅛ + 6×½ = 4'},
+  dia:{name:'鑽石',cn:4,nn:'√3a/4',pf:Math.sqrt(3)*Math.PI/16,pfs:'√3π/16',n:'8×⅛ + 6×½ + 4×1 = 8'}
+};
+let cellType='dia';
+function drawCell(){
+  const S=190,ox=150,oy=250,P=(x,y,z)=>P3(x,y,z,S,ox,oy);
+  const at=[];
+  for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])at.push({p:[x,y,z],k:'c'});
+  if(cellType==='bcc')at.push({p:[.5,.5,.5],k:'i'});
+  if(cellType==='fcc'||cellType==='dia')[[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]].forEach(p=>at.push({p,k:'f'}));
+  if(cellType==='dia')[[.25,.25,.25],[.75,.75,.25],[.75,.25,.75],[.25,.75,.75]].forEach(p=>at.push({p,k:'i'}));
+  let h='';
+  const V=[];for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])V.push([x,y,z]);
+  V.forEach((a,i)=>V.forEach((b,j)=>{if(j<=i)return;const d=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);if(d!==1)return;
+    const hid=(a[0]===0&&a[1]===1&&a[2]===0)||(b[0]===0&&b[1]===1&&b[2]===0);const A=P(...a),B=P(...b);
+    h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--muted)" stroke-width="1.2" ${hid?'stroke-dasharray="4 4"':''}/>`}));
+  if(cellType==='dia'&&$('#cellBonds').checked){
+    at.filter(a=>a.k==='i').forEach((a,ai)=>at.forEach(b=>{const d=Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1],a.p[2]-b.p[2]);
+      if(Math.abs(d-Math.sqrt(3)/4)<1e-6){const A=P(...a.p),B=P(...b.p);h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${ai===0?'var(--accent)':'var(--amber)'}" stroke-width="${ai===0?3:2}"/>`}}));
+  }
+  const col={c:'#8a8a8a',f:'#3f7ad1',i:'var(--accent)'};
+  at.slice().sort((a,b)=>b.p[1]-a.p[1]).forEach(a=>{const Q=P(...a.p);h+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="${a.k==='c'?8:9}" fill="${col[a.k]}" stroke="var(--surface)" stroke-width="1.5"/>`});
+  if(cellType==='dia'){const Q=P(.25,.25,.25);h+=`<text x="${Q[0]+12}" y="${Q[1]+16}">(¼,¼,¼)</text>`}
+  const O=P(0,0,0);h+=`<text x="${O[0]-14}" y="${O[1]+20}">(0,0,0)</text>`;
+  const X=P(1,0,0);h+=`<text x="${X[0]+4}" y="${X[1]+20}">x</text>`;const Y=P(0,1,0);h+=`<text x="${Y[0]-16}" y="${Y[1]+4}">y</text>`;const Z=P(0,0,1);h+=`<text x="${Z[0]-16}" y="${Z[1]}">z</text>`;
+  const svg=$('#cellSvg');svg.setAttribute('viewBox','0 0 560 300');svg.innerHTML=h;
+  const c=CELL[cellType];
+  $('#cellOut').innerHTML=c.name+'：畫出 <b>'+at.length+'</b> 個球，淨屬於晶胞 <b>'+c.n+'</b><br>配位數 <b>'+c.cn+'</b>　最近鄰距離 '+c.nn+'　堆積密度 '+c.pfs+' = <b>'+c.pf.toFixed(3)+'</b>'+(cellType==='dia'?'<br>橘色粗線：(¼,¼,¼) 的 4 個鍵，指向 (0,0,0)、(½,½,0)、(½,0,½)、(0,½,½)':'');
+  $$('[data-cell]').forEach(b=>b.classList.toggle('ghost',b.dataset.cell!==cellType));
+}
+$$('[data-cell]').forEach(b=>b.addEventListener('click',()=>{cellType=b.dataset.cell;drawCell()}));
+$('#cellBonds').addEventListener('change',drawCell);drawCell();
+
+/* ---------- tetrahedral bond figure ---------- */
+(function(){
+  const S=170,ox=60,oy=215,P=(x,y,z)=>P3(x,y,z,S,ox,oy);let h='';
+  const V=[];for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])V.push([x,y,z]);
+  V.forEach((a,i)=>V.forEach((b,j)=>{if(j<=i)return;const d=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);if(d!==1)return;
+    const hid=(a[0]===0&&a[1]===1&&a[2]===0)||(b[0]===0&&b[1]===1&&b[2]===0);const A=P(...a),B=P(...b);
+    h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--muted)" ${hid?'stroke-dasharray="4 4"':''}/>`}));
+  const C=P(.5,.5,.5),T=[[0,0,0],[1,1,0],[1,0,1],[0,1,1]];
+  T.forEach((t,i)=>{const Q=P(...t);h+=`<line x1="${C[0]}" y1="${C[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="${i<2?'var(--accent)':'var(--amber)'}" stroke-width="${i<2?3:2}"/>`});
+  T.forEach(t=>{const Q=P(...t);h+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="8" fill="#8a8a8a" stroke="var(--surface)" stroke-width="1.5"/>`});
+  h+=`<circle cx="${C[0]}" cy="${C[1]}" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  [['(0,0,0)',T[0],-30,22],['(1,1,0)',T[1],8,18],['(1,0,1)',T[2],10,-4],['(0,1,1)',T[3],-20,-12]].forEach(([s,t,dx,dy])=>{const Q=P(...t);h+=`<text x="${Q[0]+dx}" y="${Q[1]+dy}">${s}</text>`});
+  h+=`<text x="300" y="60">中心 (½,½,½) → 4 個不相鄰的角</text><text x="300" y="86">紅線：b₁ ∝ (−1,−1,−1)</text><text x="300" y="106">　　　b₂ ∝ (1,1,−1)</text><text x="300" y="134">cos θ = (−1−1+1)/3 = −1/3</text><text x="300" y="160" style="fill:var(--accent);font-weight:700">θ = 109.47°</text><text x="300" y="190">（單位：小立方體邊長 a/2）</text>`;
+  $('#figTet').innerHTML=h;
+})();
+
+/* ---------- drift velocity & mean free path ---------- */
+const METALS={cu:{n:8.48e28,rho:1.72e-8,EF:7.04,nm:'銅'},ag:{n:5.86e28,rho:1.59e-8,EF:5.51,nm:'銀'},al:{n:18.1e28,rho:2.65e-8,EF:11.7,nm:'鋁'},na:{n:2.65e28,rho:4.75e-8,EF:3.24,nm:'鈉'}};
+function drawDrift(){
+  const M=METALS[$('#drM').value],I=+$('#drI').value,me=9.109e-31,A=1e-6;
+  $('#drIv').textContent=I.toFixed(1)+' A';
+  const vd=I/(M.n*EV*A),vF=Math.sqrt(2*M.EF*EV/me),tau=me/(M.n*EV*EV*M.rho),lam=vF*tau;
+  $('#drOut').innerHTML=sup('漂移速度 v<sub>d</sub> = I/(neA) = <b>'+fmt(vd)+' m/s</b>（走 1 公尺要 '+fmt(1/vd/3600,2)+' 小時）<br>費米速率 v<sub>F</sub> = √(2ε<sub>F</sub>/m) = '+fmt(vF)+' m/s　v<sub>F</sub>/v<sub>d</sub> ≈ '+fmt(vF/vd,2)+'<br>碰撞間隔 τ = m/(ne²ρ) = '+fmt(tau)+' s<br>平均自由徑 λ = v<sub>F</sub>τ = <b>'+(lam*1e9).toFixed(1)+' nm</b>');
+}
+['#drM','#drI'].forEach(s=>$(s).addEventListener('input',drawDrift));drawDrift();
+
+/* ---------- level splitting ---------- */
+const SPN=[1,2,3,5,10,30,100];
+function drawSplit(){
+  const N=SPN[+$('#spN').value-1];$('#spNv').textContent=N;
+  const series=[];const t=r=>0.8*Math.exp(-1.7*(r-1)),ti=r=>0.06*Math.exp(-2.5*(r-1));
+  for(let i=1;i<=N;i++){const c=Math.cos(Math.PI*i/(N+1));
+    series.push({f:r=>2-2*t(r)*c,color:'var(--accent)',w:N>20?0.6:1.8});
+    series.push({f:r=>-2-2*ti(r)*c,color:'#3f7ad1',w:N>20?0.6:1.8});}
+  plot($('#splitSvg'),{x:[0.6,3.2],y:[-3.2,4.4],xl:'原子間距 r →',yl:'能量',xt:[1,2,3],yt:[],series,marks:[{x:1.3,label:'平衡間距',color:'var(--good)'}]});
+  $('#splitOut').innerHTML=N+' 個原子 → 每條原子能階分成 <b>'+N+'</b> 條，可放 '+(2*N)+' 個電子（s 能階）<br>'+(N>=30?'條數多到擠成一片連續的<b>能帶</b>。':'')+'橘：外層（例如 3s），波函數重疊多 → 展得寬；藍：內層，幾乎不分裂。';
+}
+$('#spN').addEventListener('input',drawSplit);drawSplit();
+
+/* ---------- band gap & transparency ---------- */
+function wlColor(nm){let r=0,g=0,b=0;
+  if(nm<440){r=-(nm-440)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=-(nm-510)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=-(nm-645)/65}else{r=1}
+  return `rgb(${Math.round(255*r)},${Math.round(255*g)},${Math.round(255*b)})`}
+function drawGap(){
+  const Eg=+$('#gE').value;$('#gEv').textContent=Eg.toFixed(2)+' eV';
+  const W=560,L=30,R=16,X=e=>L+e/8*(W-L-R);let h='';
+  h+=`<rect x="${L}" y="40" width="${W-L-R}" height="60" fill="var(--bg)" stroke="var(--line)"/>`;
+  for(let e=1.77;e<3.1;e+=0.02){h+=`<rect x="${X(e)}" y="40" width="${X(0.021)-X(0)+0.5}" height="60" fill="${wlColor(1240/e)}"/>`}
+  h+=`<rect x="${X(Math.min(Eg,8))}" y="34" width="${X(8)-X(Math.min(Eg,8))}" height="72" fill="#111" opacity=".72"/>`;
+  h+=`<line x1="${X(Eg)}" x2="${X(Eg)}" y1="26" y2="114" stroke="var(--accent)" stroke-width="2"/><text x="${X(Eg)+4}" y="24" style="fill:var(--accent)">Eg</text>`;
+  h+=`<text x="${(X(0)+X(Math.min(Eg,8)))/2}" y="76" text-anchor="middle" style="fill:var(--ink);font-weight:700">${Eg>0.9?'透明':''}</text>`;
+  if(Eg<7.2)h+=`<text x="${(X(Eg)+X(8))/2}" y="76" text-anchor="middle" style="fill:#fff;font-weight:700">吸收</text>`;
+  for(let e=0;e<=8;e++)h+=`<text x="${X(e)}" y="128" text-anchor="middle">${e}</text>`;
+  h+=`<text x="${W-R}" y="146" text-anchor="end">光子能量 (eV)</text>`;
+  [2000,1000,700,500,400,300,200].forEach(l=>{const e=1240/l;h+=`<line x1="${X(e)}" x2="${X(e)}" y1="34" y2="40" stroke="var(--muted)"/><text x="${X(e)}" y="30" text-anchor="middle" style="font-size:10px">${l}</text>`});
+  h+=`<text x="${L}" y="12">波長 (nm)</text>`;
+  const svg=$('#gapSvg');svg.setAttribute('viewBox','0 0 560 150');svg.innerHTML=h;
+  const lc=1240/Eg;let v;
+  if(Eg>3.1)v='E<sub>g</sub> &gt; 3.1 eV：可見光光子全部不夠力 → <b>對可見光透明、無色</b>';
+  else if(Eg<1.77)v='E<sub>g</sub> &lt; 1.8 eV：所有可見光都被吸收 → <b>不透明</b>（只有紅外線穿得過）';
+  else v='吸收波長 &lt; '+lc.toFixed(0)+' nm 的藍色端，讓紅色端通過 → <b>透明但帶顏色</b>';
+  $('#gapOut').innerHTML='λ<sub>c</sub> = 1240 / '+Eg.toFixed(2)+' = <b>'+lc.toFixed(0)+' nm</b>：λ &gt; λ<sub>c</sub> 的光穿得過<br>'+v;
+}
+$('#gE').addEventListener('input',drawGap);
+$$('[data-gap]').forEach(b=>b.addEventListener('click',()=>{$('#gE').value=b.dataset.gap;drawGap()}));drawGap();
+
+/* ---------- doping ---------- */
+const DOP={B:{g:3,Si:.045,Ge:.0104,nm:'硼'},Al:{g:3,Si:.057,Ge:.0102,nm:'鋁'},Ga:{g:3,Si:.065,Ge:.0108,nm:'鎵'},In:{g:3,Si:.16,Ge:.0112,nm:'銦'},
+           P:{g:5,Si:.045,Ge:.012,nm:'磷'},As:{g:5,Si:.054,Ge:.0127,nm:'砷'},Sb:{g:5,Si:.039,Ge:.0096,nm:'銻'}};
+function drawDope(show){
+  const host=$('#dpHost').value,X=$('#dpX').value,d=DOP[X],Eg=host==='Si'?1.1:0.67,n=d.g===5;
+  const W=560,svg=$('#dopeSvg');let h='';const top=30,cbB=80,vbT=200,bot=250;
+  h+=`<rect x="40" y="${top}" width="400" height="${cbB-top}" fill="#3f7ad1" opacity=".18"/><rect x="40" y="${vbT}" width="400" height="${bot-vbT}" fill="var(--accent)" opacity=".25"/>`;
+  h+=`<text x="450" y="${(top+cbB)/2+4}">傳導帶</text><text x="450" y="${(vbT+bot)/2+4}">價帶</text><text x="450" y="${(cbB+vbT)/2+4}">能隙 ${Eg} eV</text>`;
+  if(show){
+    const y=n?cbB+14:vbT-14;
+    h+=`<line x1="60" x2="420" y1="${y}" y2="${y}" stroke="${n?'#3f7ad1':'var(--accent)'}" stroke-dasharray="6 5" stroke-width="2"/><text x="60" y="${n?y+18:y-8}" style="fill:var(--ink)">${n?'施子能階（'+d.nm+'）':'受子能階（'+d.nm+'）'}：離${n?'傳導帶':'價帶'} ${(d[host]*1000).toFixed(d[host]<.02?1:0)} meV</text>`;
+    for(let i=0;i<6;i++){const x=90+i*58;
+      if(n){h+=`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#3f7ad1"/><circle cx="${x+18}" cy="${top+22+(i%2)*14}" r="5" fill="#3f7ad1"/><line x1="${x}" y1="${y-5}" x2="${x+14}" y2="${top+30+(i%2)*14}" stroke="#3f7ad1" stroke-width="1" opacity=".6"/>`}
+      else{h+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--accent)"/><circle cx="${x+18}" cy="${vbT+18+(i%2)*14}" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><line x1="${x+14}" y1="${vbT+12+(i%2)*14}" x2="${x}" y2="${y+5}" stroke="var(--accent)" stroke-width="1" opacity=".6"/>`}}
+  }
+  svg.setAttribute('viewBox','0 0 '+W+' 260');svg.innerHTML=h;
+  if(show)$('#dopeOut').innerHTML=d.nm+' 是 '+(n?'V':'III')+' 族（'+d.g+' 個價電子），'+(host==='Si'?'矽':'鍺')+' 要 4 個 → '+(n?'<b>多 1 個</b>':'<b>少 1 個</b>')+'<br>→ '+(n?'施子，多餘電子很容易進傳導帶（實心藍點）→ 多數載子是電子 → <b>n 型</b>':'受子，價帶電子跳上來補位，價帶留下電洞（空心圈）→ 多數載子是電洞 → <b>p 型</b>')+'<br>游離能 '+(d[host]*1000).toFixed(1)+' meV，室溫 kT = 26 meV，所以'+(d[host]<.03?'幾乎全部':'大部分')+'被激發。';
+  else $('#dopeOut').textContent='先自己判斷，再按「判斷」。';
+}
+$('#dpGo').addEventListener('click',()=>drawDope(true));['#dpHost','#dpX'].forEach(s=>$(s).addEventListener('change',()=>drawDope(false)));drawDope(false);
+
+/* ---------- diode I-V ---------- */
+plot($('#figIV'),{W:520,H:220,x:[-1,0.8],y:[-0.6,5],xl:'V (伏特)',yl:'I',xt:[-1,-0.5,0,0.5],yt:[0],
+  series:[{f:v=>0.15*(Math.exp(v/0.12)-1),color:'var(--accent)'}],marks:[{x:0,label:'',color:'var(--line)'}]});
+(function(){const s=$('#figIV');s.insertAdjacentHTML('beforeend','<text x="330" y="60">順向：電流指數上升</text><text x="70" y="168">逆向：只有很小的熱電流</text>')})();
+
+/* ---------- E(k) with gaps (1D nearly-free electron) ---------- */
+function eigSym(A){const n=A.length;A=A.map(r=>r.slice());
+  for(let sweep=0;sweep<60;sweep++){let off=0;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-12)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-14)continue;
+      const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}
+      for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}}}
+  return A.map((r,i)=>r[i]).sort((a,b)=>a-b)}
+function bandE(q,j){const M=5,U=0.35,H=[];
+  for(let a=-M;a<=M;a++){const r=[];for(let b=-M;b<=M;b++)r.push(a===b?(q+2*a)*(q+2*a):U);H.push(r)}
+  return eigSym(H)[j-1]}
+(function(){
+  const cols=['var(--accent)','#3f7ad1','var(--good)','#8a5cc7'],series=[];
+  for(let j=1;j<=4;j++)[1,-1].forEach(sg=>{const pts=[];for(let i=0;i<=40;i++){const q=(j-1)+(i/40)*0.999+0.0005;pts.push([sg*q,bandE(sg*q,j)])}
+    series.push({pts:sg<0?pts.reverse():pts,color:cols[j-1],w:2.6})});
+  series.unshift({f:k=>k*k,color:'var(--muted)',dash:1,w:1});
+  plot($('#figEk'),{x:[-3.6,3.6],y:[-0.5,14],xl:'k（單位 π/a）',yl:'E',xt:[-3,-2,-1,0,1,2,3],yt:[0],series,
+    marks:[-3,-2,-1,1,2,3].map(x=>({x,label:'',color:'var(--line)'}))});
+})();
+
+/* ---------- 2D Brillouin zones ---------- */
+(function(){
+  const cv=$('#bzCanvas'),ctx=cv.getContext('2d'),W=520,PX=80,R=3.25;
+  const Z=new Uint8Array(W*W),NG=new Int16Array(W*W*2);
+  for(let j=0;j<W;j++)for(let i=0;i<W;i++){const kx=(i+.5)/PX-R,ky=R-(j+.5)/PX,k2=kx*kx+ky*ky;let c=0,best=k2,bm=0,bn=0;
+    for(let m=-4;m<=4;m++)for(let n=-4;n<=4;n++){if(!m&&!n)continue;const dx=kx-2*m,dy=ky-2*n,d=dx*dx+dy*dy;if(d<k2)c++;if(d<best){best=d;bm=m;bn=n}}
+    Z[j*W+i]=Math.min(c+1,9);NG[2*(j*W+i)]=bm;NG[2*(j*W+i)+1]=bn}
+  const ZC=[[0,0,0],[233,120,84],[86,140,214],[90,170,105],[160,110,205],[220,170,60],[60,170,170],[200,90,150],[140,140,140],[110,110,110]];
+  const GC=(m,n)=>{const h=((m*7+n*13)%12+12)%12;return [[233,120,84],[86,140,214],[90,170,105],[160,110,205],[220,170,60],[60,170,170],[200,90,150],[120,160,60],[230,90,90],[90,110,200],[200,140,90],[100,190,140]][h]};
+  function draw(){
+    const N=+$('#bzN').value,fold=$('#bzFold').checked;$('#bzNv').textContent='第 '+N+' 區';
+    const img=ctx.createImageData(W,W),d=img.data;
+    for(let p=0;p<W*W;p++){const z=Z[p];let c=ZC[z],a=z===N?255:38;
+      if(fold){c=[200,200,200];a=z===1?40:25;if(z===N){c=GC(NG[2*p],NG[2*p+1]);a=255}}
+      d[4*p]=c[0];d[4*p+1]=c[1];d[4*p+2]=c[2];d[4*p+3]=a}
+    if(fold&&N>1)for(let p=0;p<W*W;p++){if(Z[p]!==N)continue;const m=NG[2*p],n=NG[2*p+1],i=p%W-m*2*PX,j=Math.floor(p/W)+n*2*PX;
+      if(i<0||j<0||i>=W||j>=W)continue;const q=j*W+i,c=GC(m,n);d[4*q]=c[0];d[4*q+1]=c[1];d[4*q+2]=c[2];d[4*q+3]=255}
+    ctx.putImageData(img,0,0);
+    const X=k=>(k+R)*PX,Y=k=>(R-k)*PX;
+    if($('#bzLines').checked){ctx.strokeStyle='rgba(60,60,60,.55)';ctx.lineWidth=1;
+      for(let m=-2;m<=2;m++)for(let n=-2;n<=2;n++){if(!m&&!n)continue;const gx=m,gy=n,c=m*m+n*n;ctx.beginPath();
+        if(n===0){ctx.moveTo(X(c/m),0);ctx.lineTo(X(c/m),W)}else{ctx.moveTo(0,Y((c-m*(-R))/n));ctx.lineTo(W,Y((c-m*R)/n))}ctx.stroke()}}
+    ctx.strokeStyle='rgba(20,20,20,.9)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),W);ctx.stroke();
+    ctx.fillStyle='rgba(20,20,20,.9)';ctx.font='12px sans-serif';
+    [-3,-2,-1,1,2,3].forEach(t=>{ctx.fillText(t,X(t)-4,Y(0)+14);ctx.fillText(t,X(0)+4,Y(t)+4)});
+    ctx.fillText('kx',W-18,Y(0)-6);ctx.fillText('ky',X(0)+6,12);
+    $('#bzOut').innerHTML=fold?(N===1?'第一區不用摺。':'第 '+N+' 區的每一塊（不同顏色）平移一個 G 之後，剛好拼滿中間的第一區 → 每區面積相同。'):
+      '第 '+N+' 區面積 = (2π/a)²。'+(N===1?'第一區：|k<sub>x</sub>|, |k<sub>y</sub>| &lt; π/a 的正方形。':N===2?'第二區：正方形外、菱形 |k<sub>x</sub>|+|k<sub>y</sub>| = 2 內的 4 個三角形。':'第 '+N+' 區由好幾塊分開的碎片組成，數數看有幾塊。');
+  }
+  cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*W),j=Math.floor((e.clientY-r.top)/r.height*W);
+    if(i<0||j<0||i>=W||j>=W)return;const kx=(i+.5)/PX-R,ky=R-(j+.5)/PX;
+    $('#bzOut').innerHTML='k = ('+kx.toFixed(2)+', '+ky.toFixed(2)+') π/a　→ <b>第 '+Z[j*W+i]+' 區</b>（有 '+(Z[j*W+i]-1)+' 個 G 比原點更近，等於從原點走來跨過 '+(Z[j*W+i]-1)+' 條線）'});
+  cv.addEventListener('mouseleave',draw);
+  ['#bzN','#bzLines','#bzFold'].forEach(s=>$(s).addEventListener('input',draw));draw();
+})();
+
+/* ---------- Homework / exam checks ---------- */
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.check;
+  if(k==='1'){const a=parseNum($('#h1a').value),c=parseNum($('#h1b').value);
+    let m=(near(a,1127,.03)?OK:NO)+' 矽　'+(near(c,206.7,.03)?OK:NO)+' 鑽石';
+    if(near(a,1.127,.03)||near(c,0.2067,.03))m+='　單位要用 nm（1.13 μm = 1130 nm）。';
+    if(near(a,1127/(2*Math.PI),.05))m+='　用的是 ħc 不是 hc？hc = 1240 eV·nm。';
+    if(near(a,1127,.03)&&near(c,206.7,.03))m+='　答案寫成範圍：矽對 λ &gt; 1.13 μm 透明，鑽石對 λ &gt; 207 nm 透明。';$('#h1r').innerHTML=m}
+  if(k==='4'){const a=parseNum($('#h4a').value),c=parseNum($('#h4b').value);
+    let m=(a===8?OK:NO)+' 原子數　'+(near(c,109.47,.003)?OK:NO)+' 鍵角';
+    if(a===18||a===14)m+='　角和面上的原子被別的晶胞共用，要乘 ⅛ 和 ½。';
+    if(a===4)m+='　4 是 fcc；鑽石還要加內部 4 個。';
+    if(near(c,70.53,.005))m+='　70.5° 是兩條直線的銳角；鍵是從中心往外的向量，cos θ = −1/3。';$('#h4r').innerHTML=m}
+  if(k==='x1'){const a=parseNum($('#x1a').value),c=parseNum($('#x1b').value);
+    let m=(near(a,0.680,.01)?OK:NO)+' bcc　'+(near(c,0.340,.01)?OK:NO)+' 鑽石';
+    if(near(c,0.680,.01))m+='　鑽石的原子沿 (¼,¼,¼) 碰，2r = √3a/4，比 bcc 小一半。';
+    if(near(a,0.524,.01))m+='　bcc 有 2 個原子，且沿體對角線碰：4r = √3a。';$('#x1r').innerHTML=m}
+  if(k==='x4'){const a=parseNum($('#x4a').value);let m=near(a,38.3,.04)?OK+' 對了，約 38 nm':NO;
+    if(near(a,38.3e-9,.04))m+=' 數值對了，單位請換成 nm。';
+    if(near(a,38.3/Math.SQRT2,.05)||near(a,38.3*Math.SQRT2,.05))m+=' 檢查 v_F = √(2ε_F/m) 的 2。';$('#x4r').innerHTML=m}
+}));
+initCore();
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
