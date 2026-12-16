@@ -1,49 +1,195 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>近代物理學習站</title>
+<meta name="robots" content="noindex,nofollow">
+<title>我的學習站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
+/* Layout: home = search + grid of illustrated subject cards + recent strip; #subject = banner + grouped page cards. One file, data-driven (SUBJECTS below). */
 :root{--bg:#f5f4ed;--surface:#fbfaf6;--ink:#2b2a26;--muted:#6b675c;--line:#e2ddd0;--accent:#c15f3c;--amber:#86691c;--good:#3f7a4a;
   --f-display:"Noto Serif TC",Georgia,serif;--f-body:"Noto Sans TC",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#262624;--surface:#30302e;--ink:#ece9e1;--muted:#a9a497;--line:#42413c;--accent:#d97757;--amber:#d6b765;--good:#8cc497;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#262624;--surface:#30302e;--ink:#ece9e1;--muted:#a9a497;--line:#42413c;--accent:#d97757;--amber:#d6b765;--good:#8cc497;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root{--bg:#262624;--surface:#30302e;--ink:#ece9e1;--muted:#a9a497;--line:#42413c;--accent:#d97757;--amber:#d6b765;--good:#8cc497;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7}
-main{max-width:760px;margin:0 auto;padding:48px 16px 80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.65}
+main{max-width:1040px;margin:0 auto;padding:40px 18px 80px}
+a{color:inherit}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
-h1{font-family:var(--f-display);font-size:clamp(28px,5vw,38px);margin:6px 0 8px;text-wrap:balance}
-.lead{color:var(--muted);margin:0 0 28px}
-.cards{display:grid;gap:14px}
-a.card{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none}
-a.card:hover{border-color:var(--accent)}
-a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.card .no{font-family:var(--f-mono);font-size:13px;color:var(--amber)}
-.card h2{font-family:var(--f-display);font-size:21px;margin:2px 0 4px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.card .meta{margin-top:8px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.card .meta b{color:var(--good);font-weight:600}
-.foot{margin-top:28px;font-size:13px;color:var(--muted)}
+h1{font-family:var(--f-display);font-size:clamp(28px,5vw,40px);margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px}
+.search{display:flex;gap:8px;margin:0 0 26px}
+.search input{flex:1;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+h2{font-family:var(--f-display);font-size:20px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+a.subj{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:transform .15s,border-color .15s}
+a.subj:hover{transform:translateY(-3px);border-color:var(--accent)}
+a.subj:focus-visible,a.item:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.art{display:block;width:100%;aspect-ratio:16/9}
+.subj .tx{padding:14px 18px 16px}
+.subj h3{font-family:var(--f-display);font-size:22px;margin:0}
+.subj .en{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.subj p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.subj .meta{margin-top:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.list{display:grid;gap:10px}
+a.item{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+a.item:hover{border-color:var(--accent)}
+.item .ic{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:600;color:#fff}
+.item .bd{min-width:0;flex:1}
+.item .t{font-weight:700}
+.item .d{display:block;color:var(--muted);font-size:14px;margin-top:1px}
+.item .m{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{padding:1px 7px;border-radius:5px;border:1px solid var(--line)}
+.badge.site{color:var(--good);border-color:currentColor}
+.badge.lg{color:var(--amber);border-color:currentColor}
+.badge.prog{color:var(--good)}
+.recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.banner{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
+.banner .art{aspect-ratio:auto;height:170px}
+.back{display:inline-block;font-family:var(--f-mono);font-size:13px;text-decoration:none;color:var(--muted);padding:4px 0}
+.back:hover{color:var(--accent)}
+.legend{font-size:13px;color:var(--muted);margin:26px 0 0;display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
+.empty{color:var(--muted);padding:12px 0}
+.hidden{display:none!important}
 </style>
 <main>
-  <div class="eyebrow">Modern Physics EE3015</div>
-  <h1>近代物理學習站</h1>
-  <p class="lead">每章同一套流程：一句話版 → 白話講解 → 換你講（費曼學習法）→ 小測驗 → 作業或考古題分層提示。</p>
-  <div class="cards">
-    <a class="card" href="Ch7_study.html" data-ch="ch7" data-n="7"><div class="no">Chapter 7</div><h2>多電子原子</h2><p>自旋、包立不相容、殼層與屏蔽、LS 耦合、項符號、朗德 g 因子</p><div class="meta">作業 7 · 截止 12/1</div></a>
-    <a class="card" href="Ch8_study.html" data-ch="ch8" data-n="7"><div class="no">Chapter 8</div><h2>分子</h2><p>先備知識（波函數、量子化、諧振子）→ 共價鍵與對稱波函數、H₂⁺ 與 H₂、轉動與振動能階、螢光與磷光</p><div class="meta">課本式自學版 · 作業 8 · 截止 12/5 · 期末考古題</div></a>
-    <a class="card" href="Ch9_study.html" data-ch="ch9" data-n="8"><div class="no">Chapter 9</div><h2>統計力學</h2><p>先備知識（機率、平均值、kT）→ MB / BE / FD 三種統計、Maxwell 速率、黑體輻射、受激放射、固體比熱、費米能量</p><div class="meta">課本式自學版 · 作業 9 · 截止 12/12 · 期末考古題</div></a>
-    <a class="card" href="Ch10_study.html" data-ch="ch10" data-n="8"><div class="no">Chapter 10</div><h2>固態</h2><p>先備知識（光子能量、向量夾角、價電子）→ 晶體結構與鍵角、四種鍵結、金屬導電、能帶與透明度、n/p 型摻雜、p-n 接面、布里淵區</p><div class="meta">課本式自學版 · 作業 10 · 截止 12/18 · 期末考古題</div></a>
-  </div>
-  <p class="foot">你在各章寫的「換你講」與勾選只存在這個瀏覽器裡。</p>
+  <section id="home">
+    <div class="eyebrow">2026 秋 · 大四上</div>
+    <h1>我的學習站</h1>
+    <p class="lead">所有科目的教學網頁都從這裡進去。點科目看章節，或直接在下面搜尋。</p>
+    <div class="search"><input id="q" type="search" placeholder="搜尋頁面，例如「紅黑樹」「費米」「Pitch」" aria-label="搜尋所有頁面"></div>
+    <div id="results" class="hidden"><h2>搜尋結果</h2><div class="list" id="resList"></div></div>
+    <div id="browse">
+      <h2>科目</h2>
+      <div class="grid" id="grid"></div>
+      <h2>最近更新</h2>
+      <div class="recent" id="recent"></div>
+    </div>
+    <div class="legend"><span class="badge site">免登入</span><span>放在這個網站，手機也能直接開</span><span class="badge lg">需登入</span><span>claude.ai Artifact，要登入你的帳號才看得到</span></div>
+  </section>
+  <section id="subject" class="hidden"></section>
 </main>
 <script>
-// show per-chapter progress saved by each page (localStorage, this browser only)
-document.querySelectorAll('a.card').forEach(a=>{
-  try{
-    const p=a.dataset.ch+':';let done=0;
-    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
-      if(k.startsWith(p+'ck-')&&!k.endsWith('ck-hw')){const v=JSON.parse(localStorage.getItem(k));if(v.length&&v.every(Boolean))done++}}
-    if(done)a.querySelector('.meta').insertAdjacentHTML('beforeend',' · <b>講會 '+done+' / '+a.dataset.n+'</b>');
-  }catch(e){}
+/* ---------- illustrations (self-drawn SVG, 320×180) ---------- */
+const ART={
+physics:`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#1d2a44"/>
+  <g fill="#fff" opacity=".5"><circle cx="30" cy="30" r="1"/><circle cx="280" cy="24" r="1.3"/><circle cx="260" cy="150" r="1"/><circle cx="50" cy="140" r="1.2"/><circle cx="300" cy="90" r="1"/><circle cx="18" cy="96" r="1"/></g>
+  <g fill="none" stroke="#9ec5ff" stroke-width="1.6" opacity=".9"><ellipse cx="160" cy="90" rx="92" ry="30"/><ellipse cx="160" cy="90" rx="92" ry="30" transform="rotate(60 160 90)"/><ellipse cx="160" cy="90" rx="92" ry="30" transform="rotate(-60 160 90)"/></g>
+  <circle cx="160" cy="90" r="13" fill="#ff8f6b"/><circle cx="155" cy="86" r="4" fill="#ffd0c0"/>
+  <circle cx="252" cy="90" r="6" fill="#ffd36e"/><circle cx="114" cy="31" r="6" fill="#ffd36e"/><circle cx="114" cy="152" r="6" fill="#ffd36e"/></svg>`,
+ds:`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#2a2234"/>
+  <g stroke="#c8b6e2" stroke-width="2" opacity=".8"><line x1="160" y1="34" x2="96" y2="80"/><line x1="160" y1="34" x2="224" y2="80"/><line x1="96" y1="80" x2="60" y2="130"/><line x1="96" y1="80" x2="132" y2="130"/><line x1="224" y1="80" x2="188" y2="130"/><line x1="224" y1="80" x2="262" y2="130"/><line x1="60" y1="130" x2="40" y2="166"/><line x1="262" y1="130" x2="284" y2="166"/></g>
+  <g font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">
+  <circle cx="160" cy="34" r="17" fill="#3a3a3a" stroke="#eee" stroke-width="1.5"/><text x="160" y="39">40</text>
+  <circle cx="96" cy="80" r="16" fill="#e05a4f"/><text x="96" y="85">20</text><circle cx="224" cy="80" r="16" fill="#3a3a3a" stroke="#eee" stroke-width="1.5"/><text x="224" y="85">60</text>
+  <circle cx="60" cy="130" r="15" fill="#3a3a3a" stroke="#eee" stroke-width="1.5"/><text x="60" y="135">10</text><circle cx="132" cy="130" r="15" fill="#3a3a3a" stroke="#eee" stroke-width="1.5"/><text x="132" y="135">30</text>
+  <circle cx="188" cy="130" r="15" fill="#e05a4f"/><text x="188" y="135">50</text><circle cx="262" cy="130" r="15" fill="#e05a4f"/><text x="262" y="135">70</text></g></svg>`,
+music:`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#173430"/>
+  <g stroke="#5fd3b8" stroke-width="3" stroke-linecap="round">${Array.from({length:38},(_,i)=>{const x=14+i*8,h=8+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*62;return `<line x1="${x}" y1="${(110-h/2).toFixed(1)}" x2="${x}" y2="${(110+h/2).toFixed(1)}" opacity="${(.45+.5*Math.abs(Math.sin(i*.55))).toFixed(2)}"/>`}).join('')}</g>
+  <g fill="#ffd36e"><ellipse cx="236" cy="56" rx="10" ry="7.5" transform="rotate(-20 236 56)"/><rect x="244" y="16" width="3" height="40"/><ellipse cx="270" cy="48" rx="10" ry="7.5" transform="rotate(-20 270 48)"/><rect x="278" y="8" width="3" height="40"/><rect x="244" y="10" width="37" height="7"/></g>
+  <text x="18" y="34" font-family="JetBrains Mono,monospace" font-size="13" fill="#bdeee2">speech → song</text></svg>`,
+algo:`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#33291b"/>
+  <g stroke="#a8977a" stroke-width="2"><line x1="40" y1="90" x2="110" y2="40"/><line x1="40" y1="90" x2="110" y2="140"/><line x1="110" y1="40" x2="190" y2="60"/><line x1="110" y1="140" x2="190" y2="120"/><line x1="110" y1="40" x2="110" y2="140"/><line x1="190" y1="60" x2="270" y2="90"/><line x1="190" y1="120" x2="270" y2="90"/><line x1="190" y1="60" x2="190" y2="120"/></g>
+  <g stroke="#ffb347" stroke-width="5" stroke-linecap="round"><line x1="40" y1="90" x2="110" y2="140"/><line x1="110" y1="140" x2="190" y2="120"/><line x1="190" y1="120" x2="270" y2="90"/></g>
+  <g fill="#f3ead8" stroke="#33291b" stroke-width="2"><circle cx="40" cy="90" r="12"/><circle cx="110" cy="40" r="12"/><circle cx="110" cy="140" r="12"/><circle cx="190" cy="60" r="12"/><circle cx="190" cy="120" r="12"/><circle cx="270" cy="90" r="12"/></g>
+  <g font-family="JetBrains Mono,monospace" font-size="11" fill="#e8d9bb"><text x="66" y="62">4</text><text x="64" y="126">2</text><text x="146" y="44">7</text><text x="146" y="142">1</text><text x="232" y="68">5</text><text x="232" y="118">3</text></g></svg>`,
+net:`<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#1b2c3a"/>
+  <g stroke="#7fb2d6" stroke-width="1.6" opacity=".75"><line x1="160" y1="90" x2="60" y2="40"/><line x1="160" y1="90" x2="60" y2="140"/><line x1="160" y1="90" x2="262" y2="40"/><line x1="160" y1="90" x2="262" y2="140"/><line x1="60" y1="40" x2="60" y2="140"/><line x1="262" y1="40" x2="262" y2="140"/></g>
+  <g fill="#cfe4f2"><rect x="46" y="28" width="28" height="22" rx="3"/><rect x="46" y="128" width="28" height="22" rx="3"/><rect x="248" y="28" width="28" height="22" rx="3"/><rect x="248" y="128" width="28" height="22" rx="3"/></g>
+  <path d="M160 54 L190 66 V92 C190 112 176 124 160 130 C144 124 130 112 130 92 V66 Z" fill="#4fae7b" stroke="#d9f2e3" stroke-width="2"/>
+  <path d="M147 92 L157 102 L175 82" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+/* ---------- data: add a page = add one line ---------- */
+const A='https://claude.ai/artifact/';
+const SUBJECTS=[
+ {id:'physics',name:'近代物理',en:'Modern Physics · EE3015',art:'physics',color:'#3f6fb5',desc:'課本式自學頁：先備知識 → 白話講解 → 換你講 → 作業與考古題分層提示',
+  groups:[{title:'章節',items:[
+   {t:'Ch7 多電子原子',d:'自旋、包立不相容、殼層與屏蔽、LS 耦合、項符號、朗德 g 因子',href:'Ch7_study.html',site:1,date:'2026-11-28',tag:'作業 7',prog:['ch7',7],ic:'7'},
+   {t:'Ch8 分子',d:'共價鍵與對稱波函數、H₂⁺ 與 H₂、轉動與振動能階、螢光與磷光',href:'Ch8_study.html',site:1,date:'2026-12-10',tag:'作業 8 · 期末考古題',prog:['ch8',7],ic:'8'},
+   {t:'Ch9 統計力學',d:'MB / BE / FD 三種統計、Maxwell 速率、黑體輻射、固體比熱、費米能量',href:'Ch9_study.html',site:1,date:'2026-12-10',tag:'作業 9 · 期末考古題',prog:['ch9',8],ic:'9'},
+   {t:'Ch10 固態',d:'晶體結構與鍵角、能帶與透明度、n/p 型摻雜、p-n 接面、布里淵區',href:'Ch10_study.html',site:1,date:'2026-12-11',tag:'作業 10 · 截止 12/18 · 期末考古題',prog:['ch10',8],ic:'10'}]}]},
+ {id:'ds',name:'資料結構',en:'Data Structures',art:'ds',color:'#7a5aa8',desc:'樹的各種平衡方法、互斥集合，加上作業與期末複習',
+  groups:[
+   {title:'章節講義',items:[
+    {t:'BST 與 AVL 複習講義',d:'二元搜尋樹與 AVL 樹',href:A+'5HYL2UxFgLMjACNoH1Aoa7',date:'2026-11-05',ic:'BST'},
+    {t:'第 7 章 Splay Tree',d:'伸展樹',href:A+'Lzt4NaAAZxamtSJEBXEKcv',date:'2026-12-04',ic:'7'},
+    {t:'第 8 章 紅黑樹與 AA 樹',d:'紅黑樹、AA 樹',href:A+'KmbhJHhW1XkNradMxmcwV3',date:'2026-12-04',ic:'8'},
+    {t:'第 14 章 互斥集合',d:'Disjoint Set / Union-Find',href:A+'EHCpEQzmqckYccAHnY6eTW',date:'2026-12-04',ic:'14'}]},
+   {title:'作業',items:[
+    {t:'PA3 教學：2-4 樹',d:'程式作業 3',href:A+'66LSQZtUApFYQyPHAm3DD8',date:'2026-12-01',ic:'PA3'},
+    {t:'DS HW4 學習站',d:'作業 4',href:A+'Q7kYzvjS3BXL2jBtSw82RS',date:'2026-12-05',ic:'HW4'}]},
+   {title:'考試',items:[
+    {t:'DS 期末教學站',d:'期末複習',href:A+'HPU6SCnpJCdVpE3MBidXvx',date:'2026-11-28',ic:'期末'}]}]},
+ {id:'music',name:'深度學習與音樂',en:'Deep Learning in Music',art:'music',color:'#2f8f7a',desc:'期末專題（讓電腦唱歌）、論文導讀、作業與 PyTorch 入門',
+  groups:[
+   {title:'期末專題：說話變唱歌',items:[
+    {t:'說話變唱歌專案導覽',d:'專案整體架構',href:A+'CbeyxCMdwfsR1pgrBMph3q',date:'2026-12-15',ic:'導覽'},
+    {t:'說話變唱歌 demo',d:'展示頁',href:A+'QeibKVTpBaJLckdHefjkeu',date:'2026-12-15',ic:'demo'},
+    {t:'期末專題地圖',d:'題目與進度地圖',href:A+'Vw4kdjTva9rmiCL9C6hPJA',date:'2026-11-29',ic:'地圖'}]},
+   {title:'期末專題：DDPM vs RF 歌聲',items:[
+    {t:'DDPM vs RF 歌聲專案導覽',d:'兩種生成模型的比較專案',href:A+'DhW4r6BhusHPcsfvobqPG4',date:'2026-11-19',ic:'導覽'},
+    {t:'期末專案入門教學：讓電腦唱歌',d:'入門文件',href:A+'FsR6F1VAjs1B4AVxX2whvQ',date:'2026-11-06',ic:'文件'},
+    {t:'DDPM vs RF 分工板',d:'組員分工',href:A+'CLChN9ixKoQDByxMVjL5ss',date:'2026-11-04',ic:'分工'},
+    {t:'讓電腦唱歌：DDPM vs RF 進度報告',d:'投影片',href:A+'Cj8sc1DaN7v5BYJEYXPcwM',date:'2026-11-12',ic:'簡報'},
+    {t:'W12 Pitch 準備包',d:'第 12 週 Pitch',href:A+'QCoh3okhc8mdsLKLTfNfdB',date:'2026-11-19',ic:'W12'},
+    {t:'DDPM vs RF 期末 Pitch',d:'投影片',href:A+'1Zi2Bx3DAuoB6PEyBH6Ybo',date:'2026-11-23',ic:'簡報'}]},
+   {title:'論文導讀',items:[
+    {t:'SVS 論文導讀',d:'歌聲合成（Singing Voice Synthesis）',href:A+'WL1PQbyYcTmZg91dSuBVRF',date:'2026-11-19',ic:'SVS'},
+    {t:'AlignSTS 導讀',d:'說話轉歌聲（Speech-to-Singing）',href:A+'8TKkcZjvm3h29pAN5cMfR1',date:'2026-11-28',ic:'STS'}]},
+   {title:'作業與基礎',items:[
+    {t:'HW3 一小時讀懂',d:'作業 3 導讀',href:A+'8x21xhbGtm6cf4v4doRjoc',date:'2026-11-15',ic:'HW3'},
+    {t:'PyTorch for Music',d:'PyTorch 入門',href:A+'B52JUUYdSi2qmiraszTZFh',date:'2026-12-09',ic:'Py'}]}]},
+ {id:'algo',name:'演算法',en:'Algorithms',art:'algo',color:'#b07a2a',desc:'作業解題工作台',
+  groups:[{title:'作業',items:[
+    {t:'HW4 解題工作台',d:'作業 4',href:A+'4NcbMexnQRQEJPV9AG8jQD',date:'2026-12-02',ic:'HW4'}]}]},
+ {id:'net',name:'網路實驗',en:'Network Experiment',art:'net',color:'#3b7fa8',desc:'期末專題：資安事件分析與通報代理框架',
+  groups:[{title:'期末專題',items:[
+    {t:'AgentShield 題目說明',d:'資安事件分析與通報代理框架',href:A+'HxSWuM6JTZ6o7AJfRX27uA',date:'2026-12-09',ic:'AS'}]}]}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=d=>d.slice(5).replace('-','/');
+const allItems=()=>SUBJECTS.flatMap(s=>s.groups.flatMap(g=>g.items.map(it=>({...it,subj:s}))));
+// "講會 x / n": progress the physics chapter pages save in localStorage (same site, so readable here)
+function progress(pre,n){try{let done=0;const p=pre+':';
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+    if(k.startsWith(p+'ck-')&&!k.endsWith('ck-hw')){const v=JSON.parse(localStorage.getItem(k));if(v.length&&v.every(Boolean))done++}}
+  return done?`講會 ${done} / ${n}`:''}catch(e){return ''}}
+function itemHTML(it,showSubj){
+  const pr=it.prog?progress(...it.prog):'';
+  return `<a class="item" href="${esc(it.href)}"${it.site?'':' target="_blank" rel="noopener"'}>
+    <span class="ic" style="background:${it.subj.color}">${esc(it.ic)}</span>
+    <span class="bd"><span class="t">${esc(it.t)}</span><span class="d">${esc(it.d)}</span>
+    <span class="m">${showSubj?`<span>${esc(it.subj.name)}</span>`:''}<span class="badge ${it.site?'site':'lg'}">${it.site?'免登入':'需登入'}</span><span>更新 ${md(it.date)}</span>${it.tag?`<span>${esc(it.tag)}</span>`:''}${pr?`<span class="badge prog">${pr}</span>`:''}</span></span></a>`}
+
+/* ---------- views ---------- */
+function renderHome(){
+  $('#grid').innerHTML=SUBJECTS.map(s=>{const items=s.groups.flatMap(g=>g.items),last=items.map(i=>i.date).sort().pop();
+    return `<a class="subj" href="#${s.id}">${ART[s.art]}<div class="tx"><h3>${s.name}</h3><div class="en">${s.en}</div><p>${s.desc}</p>
+      <div class="meta"><span>${items.length} 個頁面</span><span>最近更新 ${md(last)}</span></div></div></a>`}).join('');
+  $('#recent').innerHTML=allItems().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(it=>itemHTML(it,true)).join('');
+}
+function renderSubject(s){
+  const n=s.groups.reduce((a,g)=>a+g.items.length,0);
+  $('#subject').innerHTML=`<a class="back" href="#">← 所有科目</a>
+    <div class="banner" style="background:${ART[s.art].match(/fill="(#[0-9a-f]+)"/)[1]}">${ART[s.art].replace('xMidYMid slice','xMidYMid meet')}</div>
+    <div class="eyebrow">${s.en} · ${n} 個頁面</div><h1>${s.name}</h1><p class="lead">${s.desc}</p>
+    ${s.groups.map(g=>`<h2>${g.title}</h2><div class="list">${g.items.map(it=>itemHTML({...it,subj:s},false)).join('')}</div>`).join('')}
+    <div class="legend"><span class="badge site">免登入</span><span>這個網站上的頁面</span><span class="badge lg">需登入</span><span>claude.ai Artifact，會開新分頁</span></div>`;
+}
+function route(){
+  const id=location.hash.slice(1),s=SUBJECTS.find(x=>x.id===id);
+  $('#home').classList.toggle('hidden',!!s);$('#subject').classList.toggle('hidden',!s);
+  if(s){renderSubject(s);document.title=s.name+' · 我的學習站'}else{renderHome();document.title='我的學習站'}
+  window.scrollTo(0,0);
+}
+$('#q').addEventListener('input',()=>{
+  const q=$('#q').value.trim().toLowerCase();
+  $('#results').classList.toggle('hidden',!q);$('#browse').classList.toggle('hidden',!!q);
+  if(!q)return;
+  const hits=allItems().filter(it=>(it.t+' '+it.d+' '+it.subj.name+' '+it.subj.en+' '+(it.tag||'')).toLowerCase().includes(q));
+  $('#resList').innerHTML=hits.length?hits.map(it=>itemHTML(it,true)).join(''):'<div class="empty">找不到。試試科目名稱或章節名稱。</div>';
 });
+window.addEventListener('hashchange',route);route();
 </script>
