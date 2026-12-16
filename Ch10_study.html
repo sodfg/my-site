@@ -761,21 +761,21 @@ h4{font-family:var(--f-display);font-size:16px;margin:20px 0 6px}
       <div class="row"><label for="h1a">矽 λ<sub>c</sub> =</label><input type="text" id="h1a" style="width:90px"><span class="cap">nm</span>
         <label for="h1b">鑽石 λ<sub>c</sub> =</label><input type="text" id="h1b" style="width:90px"><span class="cap">nm</span>
         <button data-check="1">檢查</button><span id="h1r"></span></div>
-      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>吸收光要什麼條件</span></div><div class="body" hidden>光子被吸收 = 某個電子拿走整個 hν，跳到一個<b>空的</b>能態。所以問題變成：這個材料裡，電子往上跳 hν 之後，有沒有空位可以去？</div></div>
-      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(a) 分兩種情況</span></div><div class="body" hidden>金屬：ε<sub>F</sub> 在能帶中間，正上方就是空態。絕緣體/半導體：價帶全滿，最近的空態在 E<sub>g</sub> 之上。把可見光的光子能量（1.8–3.1 eV）拿來比。</div></div>
-      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 3</button><span>(b) 換成波長</span></div><div class="body" hidden>透明 ⟺ \(h\nu&lt;E_g\) ⟺ \(\lambda&gt;hc/E_g\)。用 hc = 1240 eV·nm。注意答案是「比某個波長<b>長</b>的光都透明」，是一個範圍。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>吸收光要什麼條件</span></div><div class="body" hidden>電子吃掉整個 hν，跳到一個<b>空位</b>。上面 hν 處有空位嗎？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>(b) 換成波長</span></div><div class="body" hidden>透明 ⟺ \(h\nu&lt;E_g\) ⟺ \(\lambda&gt;1240/E_g\)（nm）。答案是一個範圍。</div></div>
       <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
-        <p>(a) 固體吸收光子時，必須有電子吸收能量 hν 後躍遷到一個<b>未被佔據</b>的能態。</p>
+        <p><b>(a)</b> 光被吸收 = 電子吸收 hν，跳到<b>空的</b>能態。</p>
         <ul>
-          <li><b>金屬（導體）：</b>最高的有電子能帶只填一部分，費米能量上方緊鄰著空態，任何能量的光子都能被自由電子吸收，所以金屬對可見光不透明（吸收後再放出，表現為強烈反光）。</li>
-          <li><b>絕緣體與半導體：</b>價帶全滿，和空的傳導帶之間有能隙 E<sub>g</sub>。若光子能量 \(h\nu&lt;E_g\)，沒有任何電子能吸收它（能隙中沒有可去的狀態），光子穿透材料，材料對這個頻率透明。若 \(h\nu\ge E_g\)，價帶電子被激發到傳導帶，光被吸收。</li>
+          <li><b>金屬：</b>費米能量正上方就有空態，任何光子都吸得走 → <b>不透明</b>。</li>
+          <li><b>絕緣體／半導體：</b>價帶全滿，最近的空態在能隙 E<sub>g</sub> 之上。\(h\nu&lt;E_g\) 的光沒人吸得了 → <b>穿透</b>。</li>
         </ul>
-        <p>可見光光子能量約 1.8–3.1 eV（λ = 700–400 nm）。能隙大於約 3 eV 的固體對整個可見光透明；能隙小於 1.8 eV 的固體吸收全部可見光而不透明。（另外，晶粒邊界、雜質等造成的散射也會讓本來透明的材料看起來混濁，例如粉末。）</p>
-        <p>(b) 透明條件 \(h\nu&lt;E_g\)，即</p>
-        \[ \lambda&gt;\lambda_c=\frac{hc}{E_g},\qquad hc=1240\ \text{eV·nm} \]
-        <p><b>矽：</b>\(\lambda_c=\dfrac{1240\ \text{eV·nm}}{1.1\ \text{eV}}=1.13\times10^{3}\ \text{nm}=1.13\ \mu\text{m}\)。矽對 λ &gt; 1.13 μm 的光（紅外線）透明，可見光全部被吸收，所以矽看起來不透明。</p>
-        <p><b>鑽石：</b>\(\lambda_c=\dfrac{1240\ \text{eV·nm}}{6\ \text{eV}}=207\ \text{nm}\)。鑽石對 λ &gt; 207 nm 的光透明，涵蓋整個可見光和近紫外，所以鑽石透明。</p>
-        <p>（如果用 \(hc=6.626\times10^{-34}\times3.00\times10^8\) J·m 和 1 eV = 1.602×10⁻¹⁹ J 計算，結果一樣：1.13 μm 和 207 nm。）可以用第 4 節的能隙工具按「Si」和「鑽石」對照。</p>
+        <p>可見光 1.8–3.1 eV：E<sub>g</sub> &gt; 3.1 eV 就整個可見光都透明。</p>
+        <p><b>(b)</b> \(\displaystyle \lambda&gt;\lambda_c=\frac{hc}{E_g}=\frac{1240\ \text{eV·nm}}{E_g}\)</p>
+        <div class="tbl"><table>
+          <tr><th></th><th>E<sub>g</sub></th><th>λ<sub>c</sub></th><th>透明範圍</th><th>可見光</th></tr>
+          <tr><td>矽</td><td>1.1 eV</td><td>1240/1.1 ≈ 1130 nm</td><td>λ &gt; 1.13 μm（紅外）</td><td>不透明</td></tr>
+          <tr><td>鑽石</td><td>6 eV</td><td>1240/6 ≈ 207 nm</td><td>λ &gt; 207 nm</td><td>透明</td></tr>
+        </table></div>
       </div></div>
     </div>
   </div>
