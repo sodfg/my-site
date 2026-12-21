@@ -149,6 +149,7 @@ nav.rail .chap a.on{background:var(--accent);border-color:var(--accent);color:va
   <a href="#lande" data-sec="lande"><span class="dot"></span>朗德 g 因子<span class="hwtag">HW5</span></a>
   <a href="#hw" data-sec="hw"><span class="dot"></span>作業 7 實戰</a>
   <a href="#extra" data-sec="extra"><span class="dot"></span>其他（考試用）</a>
+  <a href="#exam" data-sec="exam"><span class="dot"></span>考古題實戰</a>
   <div class="prog">講會的段落 <span id="progTxt">0 / 7</span><div class="bar"><i id="progBar"></i></div></div>
 </nav>
 
@@ -726,6 +727,60 @@ nav.rail .chap a.on{background:var(--accent);border-color:var(--accent);color:va
       <li><label><input type="checkbox">K 層原本 2 個電子，空了一個，剩下 1 個屏蔽核電荷</label></li>
       <li><label><input type="checkbox">所以掉下來的電子感受到約 (Z−1)e，套類氫公式 \(E\propto(Z-1)^2(1-\tfrac14)\)</label></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section id="exam">
+  <div class="eyebrow">期末考古題 · 第七章相關</div>
+  <h2>考古題實戰</h2>
+  <p>第七章只出現在期末考（2018、2020、2021），期中沒考。題目已改寫。<b>先在紙上寫</b>，再一層一層開提示。「包立原理 → 反對稱」連兩年都考，最值得先練。</p>
+
+  <div class="hw" id="x1">
+    <div class="top"><div class="no">X1 · 2020 / 2021 · 包立不相容</div>
+      兩個電子組成的系統遵守包立不相容原理。請說明為什麼它的總波函數一定是反對稱的。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>交換兩個電子會怎樣</span></div><div class="body" hidden>電子無法分辨，所以交換之後機率 \(|\psi|^2\) 不能變，波函數只能變成 \(\psi(2,1)=\pm\psi(1,2)\)，也就是對稱（+）或反對稱（−）兩種。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>放進同一個態</span></div><div class="body" hidden>寫出 \(\psi_S=\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)\) 和 \(\psi_A=\psi_a(1)\psi_b(2)-\psi_a(2)\psi_b(1)\)，再令 a = b（兩個電子在同一個量子態）。哪一個變成 0？「變成 0」代表什麼？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(1) 電子是全同粒子，交換標號後物理狀態不變：\(|\psi(2,1)|^2=|\psi(1,2)|^2\)，所以 \(\psi(2,1)=\pm\psi(1,2)\)。</p>
+        <p>(2) 用單粒子態 a、b 組出兩種可能：</p>
+        \[ \psi_S=\tfrac{1}{\sqrt2}[\psi_a(1)\psi_b(2)+\psi_a(2)\psi_b(1)],\qquad \psi_A=\tfrac{1}{\sqrt2}[\psi_a(1)\psi_b(2)-\psi_a(2)\psi_b(1)] \]
+        <p>(3) 令 a = b：\(\psi_S=\sqrt2\,\psi_a(1)\psi_a(2)\neq0\)，但 \(\psi_A=0\)。反對稱波函數自動保證「兩個電子不能處在同一個量子態」，這正是包立原理。對稱的不會擋，所以不符合。</p>
+        <p>(4) 實驗上電子確實遵守包立原理（週期表、殼層結構就是證據），所以電子（費米子）的總波函數必須反對稱。</p>
+        <p>補充（2021 解答有寫）：總波函數 = 空間部分 × 自旋部分。空間對稱就要配自旋反對稱的單態（S = 0）；空間反對稱就配自旋對稱的三重態（S = 1）。回顧 <a href="#pauli">包立不相容</a>。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x2">
+    <div class="top"><div class="no">X2 · 2020 · 異常塞曼效應</div>
+      異常塞曼效應中，外加磁場遠弱於電子因軌道運動感受到的內部磁場。向量模型裡，L 和 S 因內部場繞 J 快速進動，J 再繞外加場慢慢進動。(a) 求磁矩在 J 方向的分量 μ<sub>J</sub>，用 μ<sub>B</sub>、J、S、L 表示。(b) 求它在 B（z）方向的分量 μ<sub>z</sub>，用 μ<sub>B</sub>、J<sub>z</sub>、J、S、L 表示。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>總磁矩長什麼樣</span></div><div class="body" hidden>軌道 g = 1、自旋 g ≈ 2：\(\boldsymbol\mu=-\dfrac{\mu_B}{\hbar}(\mathbf L+2\mathbf S)\)。因為多了那個 2，μ 不和 J 平行，所以才要「先投影到 J」。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>內積怎麼算</span></div><div class="body" hidden>\(\mu_J=\boldsymbol\mu\cdot\mathbf J/|\mathbf J|\)。用 \(\mathbf S=\mathbf J-\mathbf L\) 兩邊平方得 \(\mathbf L\cdot\mathbf J=\frac12(J^2+L^2-S^2)\)，同理 \(\mathbf S\cdot\mathbf J=\frac12(J^2+S^2-L^2)\)。(b) 再乘 \(J_z/|\mathbf J|\)。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>(a) \(\mathbf L\cdot\mathbf J+2\,\mathbf S\cdot\mathbf J=\frac12(J^2+L^2-S^2)+(J^2+S^2-L^2)=\frac12(3J^2+S^2-L^2)\)，所以</p>
+        \[ \mu_J=-\frac{\mu_B}{\hbar}\,\frac{3J^2+S^2-L^2}{2|\mathbf J|} \]
+        <p>(b) 快速進動把垂直 J 的部分平均掉，只剩 μ<sub>J</sub> 沿 J。再投影到 z：</p>
+        \[ \mu_z=\mu_J\frac{J_z}{|\mathbf J|}=-\frac{\mu_B J_z}{\hbar}\,\frac{3J^2+S^2-L^2}{2J^2}=-g\,\frac{\mu_B}{\hbar}J_z,\qquad g=1+\frac{J^2+S^2-L^2}{2J^2} \]
+        <p>代入 \(J^2=j(j+1)\hbar^2\) 等量子化值、\(J_z=m_j\hbar\)，能量 \(U=-\mu_zB=g\,m_j\,\mu_BB\)：每個能階分裂成 2j+1 條，間距 \(g\mu_BB\)。和 <a href="#hw5">作業第 5 題</a>是同一個推導。</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hw" id="x3">
+    <div class="top"><div class="no">X3 · 2018 · 項符號</div>
+      4²D<sub>1/2</sub> 這個態存在嗎？如果存在，列出它可能的量子數 n、l、j、m<sub>j</sub>；如果不存在，說明原因。</div>
+    <div class="steps">
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 1</button><span>先讀項符號</span></div><div class="body" hidden>\(n\,{}^{2S+1}L_J\)：前面的 4 是 n，左上 2 = 2S+1，字母 D 代表 L = ?，右下是 J。</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>提示 2</button><span>J 能取哪些值</span></div><div class="body" hidden>J 從 |L−S| 到 L+S，每次加 1。題目給的 J 在不在這個範圍裡？</div></div>
+      <div class="step"><div class="sh"><button class="ghost" data-hint>完整解答</button><span>寫完再看</span></div><div class="body" hidden>
+        <p>n = 4；2S+1 = 2 → S = ½；D → L = 2；題目給 J = ½。</p>
+        <p>L = 2、S = ½ 時，J 只能是 |2−½| = 3/2 或 2+½ = 5/2。J = ½ 不在範圍內，所以 <b>4²D<sub>1/2</sub> 不存在</b>。（n = 4 允許 l = 2，問題出在 J。）</p>
+        <p>對照：存在的是 4²D<sub>3/2</sub>（n = 4、l = 2、j = 3/2、m<sub>j</sub> = ±½, ±3/2）和 4²D<sub>5/2</sub>（j = 5/2、m<sub>j</sub> = ±½, ±3/2, ±5/2）。回顧 <a href="#term">項符號</a>。</p>
+      </div></div>
+    </div>
   </div>
 </section>
 </main>
