@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 藍隊：一次真實的調查</title><meta name="claude:search" content="回放一次資安事件調查的展示頁。AI Agent 逐步查詢告警、下載紀錄與檔案授權，按播放鈕可依序看 11 次查詢、最後的結論，以及三種攻擊抓到幾個。白底、深藍頁首的單頁說明。"><style>
+:root{color-scheme:light;--ink:#1b2430;--mut:#566273;--navy:#14324f;--teal:#1f7d66;--red:#b83227;--pale:#eef3f8;--mint:#ddf0ea}
+*{box-sizing:border-box}body{margin:0;font:20px/1.5 "Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;padding:30px 0 26px}.w{max-width:1240px;margin:auto;padding:0 32px}
+h1{font-size:40px;line-height:1.25;margin:0 0 6px}header p{margin:0;color:#d5e0eb}h2{font-size:29px;color:var(--navy);margin:44px 0 16px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.c{background:var(--pale);border-radius:12px;padding:20px 24px}.c strong{display:block;font-size:50px;line-height:1.15;color:var(--navy)}.c p{margin:4px 0 0}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}.bar h2{margin:44px 0 0;flex:1 1 auto}
+button{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 24px;cursor:pointer;margin-top:36px}button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding:11px 14px;border-bottom:1px solid #d9e1e9;border-radius:8px;transition:opacity .3s,background .3s}
+li p{margin:0}li code{display:block;font:15px "Noto Sans Mono","Courier New",monospace;color:var(--mut)}.n{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+.play li{opacity:.12}.play li.on{opacity:1}.play li.now{background:var(--mint)}
+.res{background:var(--mint);border-radius:12px;padding:24px 28px;transition:opacity .4s}.res .big{font-size:36px;font-weight:700;color:var(--red);margin:0 0 8px}.res p{margin:0 0 10px}.res small{color:var(--mut);font-size:17px}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transition:opacity .4s}.v{border-radius:12px;padding:20px 24px;background:var(--pale)}.v span{font-weight:700;font-size:25px;display:block}.ok span{color:var(--teal)}.no span{color:var(--red)}.v p{margin:4px 0 0;color:var(--mut)}
+.hide{opacity:0}footer{margin:36px 0 40px;color:var(--mut);font-size:16px}
+@media(max-width:800px){body{font-size:17px}h1{font-size:29px}.w{padding:0 16px}.flow,.vs{grid-template-columns:1fr}li{grid-template-columns:40px 1fr}li p{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>AI 怎麼調查一次資安事件</h1><p>2026-12-29 11:43 在我們筆電上的真實紀錄（回放，不是即時畫面）</p></div></header>
+<main class="w"><h2>發生了什麼事</h2><div class="flow">
+<div class="c"><strong>3 種攻擊</strong><p>混在 12 組正常使用者之中</p></div><div class="c"><strong>48 則告警</strong><p>由 Wazuh 發出，其中 46 則是下載告警</p></div><div class="c"><strong>11 次查詢</strong><p>Agent 自己決定要查什麼</p></div></div>
+<div class="bar"><h2>Agent 一步一步查了什麼</h2><button id="b">▶ 播放調查過程</button></div><ol id="s"><li><span class="n">1</span><div><b>看 Wazuh 發了什麼告警</b><code>events wazuh</code></div><p>共 48 則告警</p></li><li><span class="n">2</span><div><b>找出告警對應的網站請求</b><code>requests alerts</code></div><p>48 筆請求</p></li><li><span class="n">3</span><div><b>查登入紀錄</b><code>events auth</code></div><p>22 筆登入，成功和失敗都有</p></li><li><span class="n">4</span><div><b>查下載紀錄</b><code>events download</code></div><p>51 筆下載，最新的都來自 actor11</p></li><li><span class="n">5</span><div><b>查 actor11 有權下載哪些檔案</b><code>access actor11</code></div><p>授權清單只有 11 筆</p></li><li><span class="n">6</span><div><b>讀下載功能的程式碼</b><code>code show download</code></div><p>看網站怎麼檢查權限</p></li><li><span class="n">7</span><div><b>追 actor11 做過的所有事</b><code>events actor11</code></div><p>下載了 37 次，遠超過授權</p></li><li><span class="n">8</span><div><b>看告警前後 60 秒的全部活動</b><code>around Q1.1 60</code></div><p>網站請求 116 筆、資料庫查詢 182 筆</p></li><li><span class="n">9</span><div><b>讀程式碼的下一頁</b><code>code show download 2</code></div><p>確認哪些下載會被標記待查</p></li><li><span class="n">10</span><div><b>看更早的下載紀錄</b><code>events download 2</code></div><p>同一個帳號、同一個來源</p></li><li><span class="n">11</span><div><b>看更早的登入紀錄</b><code>events auth 2</code></div><p>沒看到 actor11 登入</p></li></ol>
+<h2>Agent 的結論</h2><div class="res" id="r"><p class="big">疑似事件・緊急・建議處置</p><p>actor11 從單一來源在數十秒內連續下載大量非本人 internal/PII 檔案，且授權清單僅涵蓋少數 publication/personal_files 檔案，行為與授權用途不符，研判為疑似未授權大量取用，影響內部與個資資料。</p><small>證據編號：E3、Q1.1、Q2.2、Q4.2、Q10.7、Q6、Q5.1、Q5.11　每一個都能追回原始日誌，沒附證據的結論會被 Harness 退回</small></div>
+<h2>對答案：三個攻擊抓到幾個？</h2><div class="vs" id="v"><div class="v ok"><span>✓ 抓到</span><b>外洩 token 大量下載</b><p>寫進結論，列為緊急</p></div><div class="v no"><span>✗ 漏掉</span><b>SQL injection</b><p>Wazuh 有告警，Agent 沒寫進結論</p></div><div class="v no"><span>✗ 漏掉</span><b>暴力破解接管帳號</b><p>Wazuh 有告警，Agent 沒寫進結論</p></div></div>
+<footer>actor11 是去識別化的代號，Agent 看不到真實帳號。模型：deepseek-v4.1-flash:free。資料全部是合成的。案件 WZ-2f7a0e4bf7ba27a51850</footer></main>
+<script>
+const ol=document.getElementById('s'),li=[...ol.children],ends=[document.getElementById('r'),document.getElementById('v')],b=document.getElementById('b');let t;
+function stop(){clearInterval(t);t=0;ol.classList.remove('play');li.forEach(x=>x.className='');ends.forEach(x=>x.classList.remove('hide'));b.textContent='▶ 播放調查過程'}
+b.onclick=()=>{if(t){stop();return}let i=0;ol.classList.add('play');ends.forEach(x=>x.classList.add('hide'));b.textContent='顯示全部';
+const go=()=>{li.forEach(x=>x.classList.remove('now'));if(i<li.length){li[i].classList.add('on','now');li[i].scrollIntoView({block:'center',behavior:'smooth'});i++}else if(i<li.length+2){const x=ends[i-li.length];x.classList.remove('hide');x.scrollIntoView({block:'center',behavior:'smooth'});i++}else stop()};go();t=setInterval(go,1800)};
+</script></body></html>
